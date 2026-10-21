@@ -20,14 +20,13 @@ Le conte du Coupeur de bambou raconte l’histoire d’un vieil homme qui décou
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | La lumière du bambou | Un vieux coupeur de bambou découvre une étrange lumière dans une tige. À l’intérieur se trouve une minuscule fille. | La lumière du bambou s'intensifie au défilement. | [CSS au défilement] | Illustration du bambou en 3 calques, halo lumineux | [Prénom] |
-| 2 | Une enfant extraordinaire | La petite fille grandit rapidement et devient une jeune femme d’une beauté exceptionnelle. Sa présence transforme la vie du couple. | La silhouette de Kaguya grandit progressivement. | Séquence d’images au défilement | Illustrations des différentes étapes de sa croissance | À définir |
-| 3 | L’or dans la forêt | Le coupeur découvre de l’or dans les bambous. La famille devient riche et Kaguya grandit dans le luxe, sans perdre sa mélancolie. | Des particules dorées apparaissent autour des bambous. | CSS au défilement | Bambous, poussière dorée, maison traditionnelle | À définir |
-| 4 | Les cinq prétendants | Cinq hommes nobles demandent Kaguya en mariage. Elle leur impose des quêtes impossibles pour éprouver leur sincérité. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | À définir |
-| 5 | Un amour impossible | L’empereur rencontre Kaguya et tombe amoureux d’elle. Malgré son affection, elle refuse de l’épouser, car elle sait qu’elle ne pourra pas rester sur Terre. | Les lettres de l’empereur se dévoilent au fil du scroll. | CSS au défilement | Lettres, palais impérial, portrait de Kaguya | À définir |
-| 6 | La nostalgie de la Lune |Kaguya devient de plus en plus triste en regardant la Lune. Elle révèle à ses parents adoptifs qu’elle vient du royaume céleste et qu’elle devra bientôt repartir. | La Lune s’élève derrière Kaguya. | Section épinglée et parallaxe | Kaguya, ciel nocturne, Lune en plusieurs plans | À définir |
-| 7 | La nuit du départ | L’empereur envoie des soldats pour protéger Kaguya, mais les êtres célestes arrivent malgré tout. Elle doit quitter ses parents adoptifs. | Le voile céleste descend lentement sur Kaguya. | Section épinglée | Illustration panoramique, voile en calque animé | À définir |
-| 8 | Le souvenir éternel | Avant de partir, Kaguya laisse une lettre et un élixir d’immortalité à l’empereur. Accablé par le chagrin, il fait brûler l’élixir au sommet de la montagne la plus proche du ciel. | La fumée s’élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | À définir |
+| 1 | La lumière du bambou | Sora, un petit garçon de sept ans, découvre une tige de bambou qui brille dans la forêt. À l’intérieur se trouve une minuscule fille. | La lumière du bambou s'intensifie au défilement. | [CSS au défilement] | Illustration du bambou en 3 calques, halo lumineux | [Prénom] |
+| 2 | Une enfant extraordinaire | La petite fille, appelée Kaguya, grandit avec Sora. Ils deviennent inséparables, mais le soir, elle regarde souvent la lune en silence. | La silhouette de Kaguya grandit progressivement. | Séquence d’images au défilement | Illustrations des différentes étapes de sa croissance | À définir |
+| 3 | Les cinq prétendants | Devenue une jeune femme, Kaguya refuse cinq nobles en leur donnant des épreuves impossibles. Elle confie à Sora qu’ils ne la connaissent pas vraiment. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | À définir |
+| 4 | Un amour impossible | Kaguya refuse même l’empereur pour rester près de Sora. Sous l’érable rouge, ils comprennent qu’ils s’aiment. | Les lettres de l’empereur se dévoilent au fil du scroll. | CSS au défilement | Lettres, palais impérial, portrait de Kaguya | À définir |
+| 5 | La nostalgie de la Lune | Kaguya avoue à Sora qu’elle vient de la lune et qu’elle devra repartir à la prochaine pleine lune. | La Lune s’élève derrière Kaguya. | Section épinglée et parallaxe | Kaguya, ciel nocturne, Lune en plusieurs plans | À définir |
+| 6 | La nuit du départ | Malgré les soldats et Sora, les êtres célestes emmènent Kaguya. Avant de partir, elle laisse à Sora une lettre et l’élixir de vie éternelle. | Le voile céleste descend lentement sur Kaguya. | Section épinglée | Illustration panoramique, voile en calque animé | À définir |
+| 7 | Le souvenir éternel | Sora refuse de vivre éternellement sans elle. Il brûle la lettre et l’élixir au sommet du mont Fuji, dont la fumée monte encore vers la lune. | La fumée s’élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | À définir |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
@@ -65,10 +64,10 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : [numéro]
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
-- **Pistes d'API, si vous en avez trouvé** : [facultatif]
+- **Chapitre** : [5]
+- **Genre de données souhaitées** : Phase de la lune
+- **Ce qu'elles racontent dans le récit** : L’API des phases de la Lune affichera la phase lunaire actuelle dans le récit, en lien avec le moment où Kaguya révèle ses origines célestes. Elle renforcera l’ambiance mystérieuse du conte en reliant son histoire à la vraie Lune.
+- **Pistes d'API, si vous en avez trouvé** : [Phase de la lune](https://github.com/FreeAstroApi/freeastro-api-spec?utm_source=chatgpt.com)
 
 ## 7. L'inventaire des médias
 
