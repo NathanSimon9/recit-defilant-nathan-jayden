@@ -7,9 +7,8 @@
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
-
-**En une phrase** : [votre récit résumé en une seule phrase]
+Le conte du Coupeur de bambou raconte l’histoire d’un vieil homme qui découvre une petite fille mystérieuse dans une tige de bambou. Nommée Kaguya, elle grandit et devient une femme d’une beauté extraordinaire, attirant de nombreux prétendants, mais elle leur impose des épreuves impossibles. Elle révèle finalement qu’elle vient de la Lune et doit retourner auprès des siens, laissant derrière elle ceux qui l’aiment. Le récit transmet un sentiment de mélancolie et rappelle que certaines choses précieuses sont éphémères et ne peuvent être retenues éternellement. Il s’adresse aux amateurs de contes traditionnels, de fantastique et d’histoires poétiques qui font réfléchir sur l’amour, la séparation et le passage du temps.
+**En une phrase** : Le conte raconte l’histoire de Kaguya, une mystérieuse princesse venue de la Lune, dont le départ rappelle la beauté éphémère des choses et la tristesse de la séparation.
 
 ## 2. Le storyboard
 
@@ -21,14 +20,14 @@
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | [Ex. La forêt s'éveille] | [Ex. On découvre le lieu, au lever du jour] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom] |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
+| 1 | La lumière du bambou | Un vieux coupeur de bambou découvre une étrange lumière dans une tige. À l’intérieur se trouve une minuscule fille. | La lumière du bambou s'intensifie au défilement. | [CSS au défilement] | Illustration du bambou en 3 calques, halo lumineux | [Prénom] |
+| 2 | Une enfant extraordinaire | La petite fille grandit rapidement et devient une jeune femme d’une beauté exceptionnelle. Sa présence transforme la vie du couple. | La silhouette de Kaguya grandit progressivement. | Séquence d’images au défilement | Illustrations des différentes étapes de sa croissance | À définir |
+| 3 | L’or dans la forêt | Le coupeur découvre de l’or dans les bambous. La famille devient riche et Kaguya grandit dans le luxe, sans perdre sa mélancolie. | Des particules dorées apparaissent autour des bambous. | CSS au défilement | Bambous, poussière dorée, maison traditionnelle | À définir |
+| 4 | Les cinq prétendants | Cinq hommes nobles demandent Kaguya en mariage. Elle leur impose des quêtes impossibles pour éprouver leur sincérité. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | À définir |
+| 5 | Un amour impossible | L’empereur rencontre Kaguya et tombe amoureux d’elle. Malgré son affection, elle refuse de l’épouser, car elle sait qu’elle ne pourra pas rester sur Terre. | Les lettres de l’empereur se dévoilent au fil du scroll. | CSS au défilement | Lettres, palais impérial, portrait de Kaguya | À définir |
+| 6 | La nostalgie de la Lune |Kaguya devient de plus en plus triste en regardant la Lune. Elle révèle à ses parents adoptifs qu’elle vient du royaume céleste et qu’elle devra bientôt repartir. | La Lune s’élève derrière Kaguya. | Section épinglée et parallaxe | Kaguya, ciel nocturne, Lune en plusieurs plans | À définir |
+| 7 | La nuit du départ | L’empereur envoie des soldats pour protéger Kaguya, mais les êtres célestes arrivent malgré tout. Elle doit quitter ses parents adoptifs. | Le voile céleste descend lentement sur Kaguya. | Section épinglée | Illustration panoramique, voile en calque animé | À définir |
+| 8 | Le souvenir éternel | Avant de partir, Kaguya laisse une lettre et un élixir d’immortalité à l’empereur. Accablé par le chagrin, il fait brûler l’élixir au sommet de la montagne la plus proche du ciel. | La fumée s’élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | À définir |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
