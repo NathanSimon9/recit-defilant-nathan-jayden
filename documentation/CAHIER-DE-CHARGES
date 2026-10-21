@@ -50,16 +50,18 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 ```json
 {
   "id": 1,
-  "titre": "La forêt s'éveille",
-  "texte": "...",
+  "titre": "La lumière du bambou",
+  "texte": "Un vieux coupeur de bambou découvre une petite fille lumineuse dans une tige de bambou et la ramène chez lui.",
   "medias": [
-    { "type": "image", "src": "assets/images/foret-fond.webp", "alt": "..." }
+    {
+      "type": "image",
+      "src": "assets/images/bambou.webp",
+      "alt": "Un bambou lumineux dans une forêt japonaise"
+    }
   ]
 }
 ```
-
-[Ajoutez ou retirez des propriétés selon vos besoins, et expliquez en 1 ou 2 phrases vos choix.]
-
+J’ai conservé les propriétés essentielles pour présenter le chapitre et son illustration. L’image du bambou lumineux permettra d’introduire le mystère et d’attirer l’attention du visiteur dès le début du récit.
 ## 6. La dataviz
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
