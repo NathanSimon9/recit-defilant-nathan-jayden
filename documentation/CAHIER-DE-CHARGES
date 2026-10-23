@@ -1,18 +1,18 @@
-# Cahier de charges : [Titre du récit]
+# Cahier de charges : Le Conte du Coupeur de bambou
 
 **Équipe** : Nathan Simon, Jayden Ferdinand <br>
-**Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction] <br>
+**Thème** : un conte <br>
 **Brainstorm FigJam** : [lien](https://www.figma.com/board/gQOwBF8wkWnNoi0adhx56l/recit-defilant-brainstorm?node-id=0-1&p=f&t=477RfG3Z3gjPSt4H-0)<br>
-**Storyboard Figma** : [lien]
+**Storyboard Figma** : [lien](https://www.figma.com/design/G1iSvRPgzitT9O2Ata3BdQ/download--1-?node-id=2-280&p=f&t=m8jOoQTSq75rklK6-0)
 
 ## 1. Le concept
 
-Le conte du Coupeur de bambou raconte l’histoire d’un vieil homme qui découvre une petite fille mystérieuse dans une tige de bambou. Nommée Kaguya, elle grandit et devient une femme d’une beauté extraordinaire, attirant de nombreux prétendants, mais elle leur impose des épreuves impossibles. Elle révèle finalement qu’elle vient de la Lune et doit retourner auprès des siens, laissant derrière elle ceux qui l’aiment. Le récit transmet un sentiment de mélancolie et rappelle que certaines choses précieuses sont éphémères et ne peuvent être retenues éternellement. Il s’adresse aux amateurs de contes traditionnels, de fantastique et d’histoires poétiques qui font réfléchir sur l’amour, la séparation et le passage du temps.<br>
+Le conte du Coupeur de bambou raconte l’histoire d’un garçon qui découvre une petite fille mystérieuse dans une tige de bambou. Nommée Kaguya, elle grandit et devient une femme d’une beauté extraordinaire, attirant de nombreux prétendants, mais elle leur impose des épreuves impossibles. Elle révèle finalement qu’elle vient de la Lune et doit retourner auprès des siens, laissant derrière elle ceux qui l’aiment. Le récit transmet un sentiment de mélancolie et rappelle que certaines choses précieuses sont éphémères et ne peuvent être retenues éternellement. Il s’adresse aux amateurs de contes traditionnels, de fantastique et d’histoires poétiques qui font réfléchir sur l’amour, la séparation et le passage du temps.<br>
 **En une phrase** : Le conte raconte l’histoire de Kaguya, une mystérieuse princesse venue de la Lune, dont le départ rappelle la beauté éphémère des choses et la tristesse de la séparation.
 
 ## 2. Le storyboard
 
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
+[Storyboard figma](https://www.figma.com/design/G1iSvRPgzitT9O2Ata3BdQ/download--1-?node-id=2-280&p=f&t=m8jOoQTSq75rklK6-0), Le récit commence lorsqu’un garçon découvre Kaguya, une petite fille mystérieuse qui grandit rapidement et attire l’attention de nombreux prétendants. Le point culminant survient lorsque Kaguya révèle ses origines lunaires et doit quitter la Terre malgré les efforts de ses proches pour la retenir. Le récit se termine lorsque l’empereur, accablé par son départ, fait brûler l’élixir d’immortalité, laissant la fumée s’élever vers la Lune.
 
 ## 3. Les chapitres
 
@@ -20,13 +20,13 @@ Le conte du Coupeur de bambou raconte l’histoire d’un vieil homme qui décou
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | La lumière du bambou | Sora, un petit garçon de sept ans, découvre une tige de bambou qui brille dans la forêt. À l’intérieur se trouve une minuscule fille. | La lumière du bambou s'intensifie au défilement. | [CSS au défilement] | Illustration du bambou en 3 calques, halo lumineux | [Prénom] |
-| 2 | Une enfant extraordinaire | La petite fille, appelée Kaguya, grandit avec Sora. Ils deviennent inséparables, mais le soir, elle regarde souvent la lune en silence. | La silhouette de Kaguya grandit progressivement. | Séquence d’images au défilement | Illustrations des différentes étapes de sa croissance | À définir |
-| 3 | Les cinq prétendants | Devenue une jeune femme, Kaguya refuse cinq nobles en leur donnant des épreuves impossibles. Elle confie à Sora qu’ils ne la connaissent pas vraiment. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | À définir |
-| 4 | Un amour impossible | Kaguya refuse même l’empereur pour rester près de Sora. Sous l’érable rouge, ils comprennent qu’ils s’aiment. | Les lettres de l’empereur se dévoilent au fil du scroll. | CSS au défilement | Lettres, palais impérial, portrait de Kaguya | À définir |
-| 5 | La nostalgie de la Lune | Kaguya avoue à Sora qu’elle vient de la lune et qu’elle devra repartir à la prochaine pleine lune. | La Lune s’élève derrière Kaguya. | Section épinglée et parallaxe | Kaguya, ciel nocturne, Lune en plusieurs plans | À définir |
-| 6 | La nuit du départ | Malgré les soldats et Sora, les êtres célestes emmènent Kaguya. Avant de partir, elle laisse à Sora une lettre et l’élixir de vie éternelle. | Le voile céleste descend lentement sur Kaguya. | Section épinglée | Illustration panoramique, voile en calque animé | À définir |
-| 7 | Le souvenir éternel | Sora refuse de vivre éternellement sans elle. Il brûle la lettre et l’élixir au sommet du mont Fuji, dont la fumée monte encore vers la lune. | La fumée s’élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | À définir |
+| 1 | La lumière du bambou | Sora, un petit garçon de sept ans, découvre une tige de bambou qui brille dans la forêt. À l’intérieur se trouve une minuscule fille. | La lumière du bambou s'intensifie au défilement. | [CSS au défilement] | Illustration du bambou en 3 calques, halo lumineux | Nathan |
+| 2 | Une enfant extraordinaire | La petite fille, appelée Kaguya, grandit avec Sora. Ils deviennent inséparables, mais le soir, elle regarde souvent la lune en silence. | La silhouette de Kaguya grandit progressivement. | Séquence d’images au défilement | Illustrations des différentes étapes de sa croissance | Jayden |
+| 3 | Les cinq prétendants | Devenue une jeune femme, Kaguya refuse cinq nobles en leur donnant des épreuves impossibles. Elle confie à Sora qu’ils ne la connaissent pas vraiment. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | Nathan |
+| 4 | Un amour impossible | Kaguya refuse même l’empereur pour rester près de Sora. Sous l’érable rouge, ils comprennent qu’ils s’aiment. | Les lettres de l’empereur se dévoilent au fil du scroll. | CSS au défilement | Lettres, palais impérial, portrait de Kaguya | Jayden |
+| 5 | La nostalgie de la Lune | Kaguya avoue à Sora qu’elle vient de la lune et qu’elle devra repartir à la prochaine pleine lune. | La Lune s’élève derrière Kaguya. | Section épinglée et parallaxe | Kaguya, ciel nocturne, Lune en plusieurs plans | Nathan |
+| 6 | La nuit du départ | Malgré les soldats et Sora, les êtres célestes emmènent Kaguya. Avant de partir, elle laisse à Sora une lettre et l’élixir de vie éternelle. | Le voile céleste descend lentement sur Kaguya. | Section épinglée | Illustration panoramique, voile en calque animé | Jayden |
+| 7 | Le souvenir éternel | Sora refuse de vivre éternellement sans elle. Il brûle la lettre et l’élixir au sommet du mont Fuji, dont la fumée monte encore vers la lune. | La fumée s’élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | Nathan et Jayden |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
@@ -34,14 +34,14 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 
 | Élément | Responsable | Ce que ça comprend |
 |---|---|---|
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Média animable 1 : [format] | [Prénom] | Préparation et intégration |
-| Média animable 2 : [format] | [Prénom] | Préparation et intégration |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom] | |
-| *Fetch* externe et dataviz | [Prénom] | |
-| Chargement des chapitres (JSON) | [Prénom] | |
-| Structure commune (HTML, CSS de base, mise en page) | [Ensemble ou Prénom] | |
+| Chapitres [1,3,5,7] | [Nathan] | Contenu, intégration, animations |
+| Chapitres [2,4,6,7] | [Jayden] | Contenu, intégration, animations |
+| Média animable 1 : [format] | [Nathan] | Préparation et intégration |
+| Média animable 2 : [format] | [Jayden] | Préparation et intégration |
+| Composant Vue : [navigateur de chapitres ou barre de progression] | [Nathan] | |
+| *Fetch* externe et dataviz | [Enssemble] | |
+| Chargement des chapitres (JSON) | [Jayden] | |
+| Structure commune (HTML, CSS de base, mise en page) | [Ensemble] | |
 
 ## 5. Le modèle de données
 
