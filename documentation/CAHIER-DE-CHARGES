@@ -86,10 +86,10 @@ Médias animables choisis :
 
 [Pour chaque outil, 1 ou 2 phrases : pourquoi lui, pour ce projet.]
 
-- **GSAP + ScrollTrigger** : [...]
-- **Vue.js (CDN)** : [...]
-- **Hébergement** : [...]
-- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : [...]
+- **GSAP + ScrollTrigger** : Permet de synchroniser les animations avec le défilement, notamment l’apparition de la Lune et les transitions entre les chapitres.
+- **Vue.js (CDN)** : Permet d’organiser les chapitres à partir des données JSON et d’afficher facilement les textes et les images.
+- **Hébergement** : GitHub Pages permettra d’héberger gratuitement le récit en ligne et de le rendre accessible par un lien.
+- **Autres** API lunaire : Une API astronomique permettra d’afficher la phase actuelle de la Lune pour renforcer le lien entre le récit de Kaguya et son origine céleste.
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
