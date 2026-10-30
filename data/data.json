@@ -1,13 +1,14 @@
 {
-  "id": "la-foret",
+  "id": "lumiere-du-bambou",
   "numero": 1,
-  "titre": "Dans la forêt",
-  "responsable": "Zoé",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "titre": "La lumière du bambou",
+  "responsable": "Nathan",
+  "auteur": "Nathan",
+  "texte": ["Un vieux coupeur de bambou découvre une petite fille lumineuse dans une tige de bambou et la ramène chez lui."],
   "contenu": {
     "calques": [
-      { "src": "assets/images/foret-fond.webp", "vitesse": "lente" },
-      { "src": "assets/images/foret-avant.webp", "vitesse": "rapide" }
+      { "src": "assets/images/bambou-fond.webp", "vitesse": "lente" },
+      { "src": "assets/images/bambou-avant.webp", "vitesse": "rapide" }
     ]
   }
 }
