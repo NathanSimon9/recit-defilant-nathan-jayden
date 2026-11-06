@@ -1,0 +1,14 @@
+.chapitre {
+    height: 100vh;
+}
+
+html {
+    position: absolute;
+    width: 100vw;
+    box-shadow: 2px 3px 20px black, 0 0 130px #8a4d0f inset;
+    background:url(../documentation/medias/clean-gray-paper.png);
+    background-color: #EDE6D6;
+    filter: sepia(20%) contrast(110%) brightness(95%);
+    
+}
+
