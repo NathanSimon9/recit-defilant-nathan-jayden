@@ -1,14 +1,70 @@
-{
-  "id": "lumiere-du-bambou",
-  "numero": 1,
-  "titre": "La lumière du bambou",
-  "responsable": "Nathan",
-  "auteur": "Nathan",
-  "texte": ["Un vieux coupeur de bambou découvre une petite fille lumineuse dans une tige de bambou et la ramène chez lui."],
-  "contenu": {
-    "calques": [
-      { "src": "assets/images/bambou-fond.webp", "vitesse": "lente" },
-      { "src": "assets/images/bambou-avant.webp", "vitesse": "rapide" }
-    ]
+[
+  {
+    "id": "lumiere-du-bambou",
+    "numero": 1,
+    "titre": "La lumière du bambou",
+    "responsable": "Nathan",
+    "auteur": "Nathan",
+    "texte": ["Shin, un petit garçon de sept ans, découvre une tige de bambou qui brille dans la forêt. Il en sort une fille de sa taille, que la vieille Ume adopte et nomme Kiyo, « pure et claire »."],
+    "contenu": {
+      "calques": [
+        { "src": "assets/images/bambou-fond.webp", "vitesse": "lente" },
+        { "src": "assets/images/bambou-avant.webp", "vitesse": "rapide" }
+      ]
+    }
+  },
+  {
+    "id": "une-enfant-extraordinaire",
+    "numero": 2,
+    "titre": "Une enfant extraordinaire",
+    "responsable": "Jayden",
+    "auteur": "Jayden",
+    "texte": ["Kiyo ne ressent aucune émotion. Shin lui fait découvrir les pétales de cerisier, l’eau froide et une prune acide. Pendant un orage, elle rit pour la première fois, puis regarde la lune en silence."],
+    "contenu": {}
+  },
+  {
+    "id": "les-cinq-pretendants",
+    "numero": 3,
+    "titre": "Les cinq prétendants",
+    "responsable": "Nathan",
+    "auteur": "Nathan",
+    "texte": ["Devenue une jeune femme, Kiyo refuse cinq nobles en leur donnant des épreuves impossibles. Au bord de la rivière, elle confie à Shin qu’aucun d’eux ne la connaît vraiment."],
+    "contenu": {}
+  },
+  {
+    "id": "un-amour-impossible",
+    "numero": 4,
+    "titre": "Un amour impossible",
+    "responsable": "Jayden",
+    "auteur": "Jayden",
+    "texte": ["Kiyo refuse même l’empereur. Sous l’érable rouge, elle retire une feuille des cheveux de Shin. Ils rentrent par le chemin le plus long, sans rien dire."],
+    "contenu": {}
+  },
+  {
+    "id": "la-nostalgie-de-la-lune",
+    "numero": 5,
+    "titre": "La nostalgie de la Lune",
+    "responsable": "Nathan",
+    "auteur": "Nathan",
+    "texte": ["Kiyo avoue à Shin qu’elle vient de la lune, où l’on ne ressent rien. Elle a été envoyée sur Terre en punition, mais c’est Shin qui lui a appris à ressentir. Elle doit repartir à la prochaine pleine lune."],
+    "contenu": {}
+  },
+  {
+    "id": "la-nuit-du-depart",
+    "numero": 6,
+    "titre": "La nuit du départ",
+    "responsable": "Jayden",
+    "auteur": "Jayden",
+    "texte": ["Ume, Shin et tout le village protègent la maison avec des torches. Les êtres célestes figent tout le monde et emmènent Kiyo. Avant de partir, elle laisse à Shin une lettre et l’élixir de vie éternelle."],
+    "contenu": {}
+  },
+  {
+    "id": "le-souvenir-eternel",
+    "numero": 7,
+    "titre": "Le souvenir éternel",
+    "responsable": "Nathan et Jayden",
+    "auteur": "Nathan et Jayden",
+    "texte": ["Shin refuse de vivre éternellement sans elle. Il brûle la lettre et l’élixir au sommet du mont Fuji, dont la fumée monte encore vers la lune."],
+    "contenu": {}
   }
-}
+]

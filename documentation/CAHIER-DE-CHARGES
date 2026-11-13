@@ -20,14 +20,13 @@ Le conte du Coupeur de bambou raconte l’histoire d’un garçon qui découvre 
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | La lumière du bambou | Sora, un petit garçon de sept ans, découvre une tige de bambou qui brille dans la forêt. À l’intérieur se trouve une minuscule fille. | La lumière du bambou s'intensifie au défilement. | [CSS au défilement] | Illustration du bambou en 3 calques, halo lumineux | Nathan |
-| 2 | Une enfant extraordinaire | La petite fille, appelée Kaguya, grandit avec Sora. Ils deviennent inséparables, mais le soir, elle regarde souvent la lune en silence. | La silhouette de Kaguya grandit progressivement. | Séquence d’images au défilement | Illustrations des différentes étapes de sa croissance | Jayden |
-| 3 | Les cinq prétendants | Devenue une jeune femme, Kaguya refuse cinq nobles en leur donnant des épreuves impossibles. Elle confie à Sora qu’ils ne la connaissent pas vraiment. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | Nathan |
-| 4 | Un amour impossible | Kaguya refuse même l’empereur pour rester près de Sora. Sous l’érable rouge, ils comprennent qu’ils s’aiment. | Les lettres de l’empereur se dévoilent au fil du scroll. | CSS au défilement | Lettres, palais impérial, portrait de Kaguya | Jayden |
-| 5 | La nostalgie de la Lune | Kaguya avoue à Sora qu’elle vient de la lune et qu’elle devra repartir à la prochaine pleine lune. | La Lune s’élève derrière Kaguya. | Section épinglée et parallaxe | Kaguya, ciel nocturne, Lune en plusieurs plans | Nathan |
-| 6 | La nuit du départ | Malgré les soldats et Sora, les êtres célestes emmènent Kaguya. Avant de partir, elle laisse à Sora une lettre et l’élixir de vie éternelle. | Le voile céleste descend lentement sur Kaguya. | Section épinglée | Illustration panoramique, voile en calque animé | Jayden |
-| 7 | Le souvenir éternel | Sora refuse de vivre éternellement sans elle. Il brûle la lettre et l’élixir au sommet du mont Fuji, dont la fumée monte encore vers la lune. | La fumée s’élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | Nathan et Jayden |
-
+| 1 | La lumière du bambou | Shin, un petit garçon de sept ans, découvre une tige de bambou qui brille dans la forêt. Il en sort une fille de sa taille, qui ne dit rien. La vieille Ume l'adopte et la nomme Kiyo, « pure et claire ». | La lumière du bambou s'intensifie au défilement, puis Kiyo apparaît dans le halo. | CSS au défilement | Illustration du bambou en 3 calques, halo lumineux | Nathan |
+| 2 | Une enfant extraordinaire | Kiyo ne ressent aucune émotion. Shin lui fait tout découvrir : les pétales de cerisier, l'eau froide, une prune acide. Pendant un orage, elle rit pour la première fois. Mais le soir, elle regarde la lune en silence. | Les pétales de cerisier tombent et Kiyo passe du gris à la couleur au fil des découvertes. | Séquence d'images au défilement | Illustrations des cerisiers, de la rivière et de l'orage, silhouettes de Shin et Kiyo enfants | Jayden |
+| 3 | Les cinq prétendants | Devenue une jeune femme, Kiyo refuse cinq nobles en leur donnant des épreuves impossibles. Au bord de la rivière, elle confie à Shin qu'aucun d'eux ne la connaît vraiment. | Les cinq objets légendaires apparaissent successivement. | Révélation progressive au défilement | Illustrations des objets et des prétendants | Nathan |
+| 4 | Un amour impossible | Kiyo refuse même l'empereur. Sous l'érable rouge, elle retire une feuille des cheveux de Shin. Ils rentrent par le chemin le plus long, sans rien dire. Le lendemain, Ume trouve la feuille gardée comme un trésor. | Les feuilles rouges de l'érable tombent au fil du défilement, puis une seule reste à l'écran. | CSS au défilement | Érable rouge, feuilles en calque animé, maison d'Ume, silhouettes de Shin et Kiyo adultes | Jayden |
+| 5 | La nostalgie de la Lune | Kiyo avoue à Shin qu'elle vient de la lune, où l'on ne ressent rien. Elle a été envoyée sur Terre en punition, mais c'est Shin qui lui a appris à ressentir. Elle doit repartir à la prochaine pleine lune. | La Lune s'élève derrière Kiyo. | Section épinglée et parallaxe | Kiyo et Shin sur le toit, ciel nocturne, Lune en plusieurs plans | Nathan |
+| 6 | La nuit du départ | Ume, Shin et tout le village protègent la maison avec des torches. Les êtres célestes figent tout le monde et emmènent Kiyo. Avant de partir, elle laisse à Shin une lettre et l'élixir de vie éternelle. | Le voile céleste descend lentement sur Kiyo. | Section épinglée | Illustration panoramique, villageois avec torches, voile en calque animé | Jayden |
+| 7 | Le souvenir éternel | Shin refuse de vivre éternellement sans elle. Il brûle la lettre et l'élixir au sommet du mont Fuji, dont la fumée monte encore vers la lune. | La fumée s'élève vers la Lune et disparaît. | Animation CSS au défilement | Montagne, fumée, lettre, Lune en arrière-plan | Nathan et Jayden |
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
 ## 4. La matrice de responsabilités
@@ -42,6 +41,8 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 | *Fetch* externe et dataviz | [Enssemble] | |
 | Chargement des chapitres (JSON) | [Jayden] | |
 | Structure commune (HTML, CSS de base, mise en page) | [Ensemble] | |
+| qui va utilisé le pluggin | nathan |  |
+| qui va utilisé le pluggin | jayden |  |
 
 ## 5. Le modèle de données
 
