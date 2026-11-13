@@ -1,5 +1,5 @@
 .chapitre {
-    height: 100vh;
+   
 }
 
 html {
@@ -10,8 +10,13 @@ html {
     box-shadow: 2px 3px 20px black, 0 0 130px #8a4d0f inset;
     background:url(../documentation/medias/clean-gray-paper.png);
     background-color: #EDE6D6;
+    background-attachment: scroll;
     filter: sepia(20%) contrast(110%) brightness(95%);
     
+}
+
+html.ch01-background-pinned {
+  background-attachment: fixed;
 }
 .terre_avant {
   position: fixed;
