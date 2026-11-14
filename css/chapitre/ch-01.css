@@ -32,6 +32,16 @@
   mask-image: radial-gradient(ellipse at center, #000 10%, transparent 100%);
 }
 
+.ch01-decoupe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
 .ch01-halo {
   position: absolute;
   top: 50%;

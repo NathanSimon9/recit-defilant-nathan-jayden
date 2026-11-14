@@ -23,6 +23,7 @@ export function createMedia(chapter) {
     </div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
       <img class="ch01-lumineux" src="documentation/medias/lumineux.png" alt="">
+      <img class="ch01-decoupe" src="documentation/medias/decoupe.png" alt="">
       <div class="ch01-halo" aria-hidden="true"></div>
       <img class="ch01-sol" src="documentation/medias/sol.png" alt="">
       <img class="ch01-bambou-decor" src="documentation/medias/bambou_decord.png" alt="">
@@ -175,6 +176,23 @@ export function animate(section, chapter) {
         opacity: 0,
         duration: 1,
         delay: 1,
+      })
+      .set(q(".ch01-scene"), { zIndex: 13 })
+      .set(q(".ch01-halo"), { filter: "blur(0.2rem) brightness(1)" })
+      .to(q(".ch01-halo"), {
+        opacity: 1,
+        scale: 10,
+        filter: "blur(0.2rem) brightness(1.5)",
+        duration: 4,
+        ease: "power2.in",
+      })
+      .set(q(".ch01-lumineux"), { opacity: 0 })
+      .set(q(".ch01-decoupe"), { opacity: 1 })
+      .to(q(".ch01-halo"), {
+        opacity: 0,
+        scale: 0.1,
+        duration: 5,
+        ease: "power2.out",
       });
   });
 }
