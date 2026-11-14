@@ -13,6 +13,7 @@ export function createMedia(chapter) {
 
   return `
     <h3 class="ch01-intro-title">La lumière du bambou</h3>
+    <div class="ch01-texte-final">Il trouve un bambou lumineux.</div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
       <img class="ch01-lumineux" src="documentation/medias/lumineux.png" alt="">
       <div class="ch01-halo" aria-hidden="true"></div>
@@ -119,8 +120,17 @@ export function animate(section, chapter) {
       .to(q(".ch01-halo"), {
         opacity: 0.85,
         scale: 1.5,
-        duration: 3,
+        duration: 8,
         ease: "power2.in",
+      })
+      .to(q(".ch01-texte-final"), {
+        opacity: 1,
+        duration: 1,
+      })
+      .to(q(".ch01-texte-final"), {
+        opacity: 0,
+        duration: 1,
+        delay: 1,
       });
   });
 }
