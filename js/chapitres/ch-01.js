@@ -13,13 +13,28 @@ export function createMedia(chapter) {
 
   return `
     <h3 class="ch01-intro-title">La lumière du bambou</h3>
+    <div class="ch01-texte-final">Il trouve un bambou lumineux.</div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
       <img class="ch01-lumineux" src="documentation/medias/lumineux.png" alt="">
       <div class="ch01-halo" aria-hidden="true"></div>
       <img class="ch01-sol" src="documentation/medias/sol.png" alt="">
       <img class="ch01-bambou-decor" src="documentation/medias/bambou_decord.png" alt="">
       <img class="ch01-bambou-arriere" src="documentation/medias/bambou_arriere.png" alt="">
-      <p class="ch01-texte">Shin marche avec son père dans la forêt.</p>
+      <p class="ch01-texte">
+       
+      <span class="ch01-morph">
+          <span class="ch01-texte-jp" lang="ja">シンは父と一緒に森を歩いている。</span>
+          <span class="ch01-texte-fr">Shin marche avec son père dans la forêt.</span>
+        </span>
+      </p>
+      <!-- Filtre qui « colle » les formes floues ensemble, comme de l'encre -->
+      <svg class="ch01-filtre" aria-hidden="true">
+        <filter id="ch01-morph">
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140" />
+        </filter>
+      </svg>
+
       <img class="ch01-personnage ch01-pere" src="documentation/medias/pere_marche.png" alt="Le père">
       <img class="ch01-personnage ch01-fils" src="documentation/medias/garcon_marche.png" alt="Le fils">
       <div class="ch01-rideau" aria-hidden="true">
@@ -37,19 +52,28 @@ export function animate(section, chapter) {
     gsap.to(q(".ch01-intro-title"), {
       textShadow:
         "0 0 1.5rem rgba(255, 255, 215, 1), 0 0 4rem rgba(255, 240, 145, 1), 0 0 8rem rgba(255, 224, 110, 0.9)",
-      duration: 1.5,
+      duration: 4,
       repeat: -1,
       yoyo: true,
       ease: "sine.inOut",
     });
 
+    // Morph : le japonais se transforme en français comme de l'encre
+    const morph = { t: 0 };
+    const flou = (f) => (f <= 0 ? 30 : Math.min(8 / f - 8, 30));
+    const opacite = (f) => Math.pow(f, 0.4);
+    function appliquerMorph() {
+      gsap.set(q(".ch01-texte-jp"), { filter: `blur(${flou(1 - morph.t)}px)`, opacity: opacite(1 - morph.t) });
+      gsap.set(q(".ch01-texte-fr"), { filter: `blur(${flou(morph.t)}px)`, opacity: opacite(morph.t) });
+    }
+
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch01-scene"),
         start: "top top",
-        end: "+=200%",
+        end: "+=400%",
         pin: true,
-        scrub: 1,
+        scrub: 2,
         toggleClass: {
           targets: "html",
           className: "ch01-background-pinned",
@@ -66,6 +90,10 @@ export function animate(section, chapter) {
       .from(q(".ch01-pere"), { y: 80, opacity: 0, duration: 1 })
       .from(q(".ch01-fils"), { y: 80, opacity: 0, duration: 1 })
       .from(q(".ch01-texte"), { y: -30, opacity: 0, duration: 1 })
+
+      // Le japonais se transforme en français (morph)
+      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      
       .set(q(".ch01-rideau"), { opacity: 1 })
       .add("rideau-debut")
       .fromTo(q(".rideau-gauche"),
@@ -119,8 +147,17 @@ export function animate(section, chapter) {
       .to(q(".ch01-halo"), {
         opacity: 0.85,
         scale: 1.5,
-        duration: 3,
+        duration: 8,
         ease: "power2.in",
+      })
+      .to(q(".ch01-texte-final"), {
+        opacity: 1,
+        duration: 1,
+      })
+      .to(q(".ch01-texte-final"), {
+        opacity: 0,
+        duration: 1,
+        delay: 1,
       });
   });
 }
