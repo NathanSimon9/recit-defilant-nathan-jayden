@@ -1,0 +1,63 @@
+.chapitre {
+   
+}
+
+html {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    box-shadow: 2px 3px 20px black, 0 0 130px #8a4d0f inset;
+    background:url(../documentation/medias/clean-gray-paper.png);
+    background-color: #EDE6D6;
+    background-attachment: scroll;
+    filter: sepia(20%) contrast(110%) brightness(95%);
+    
+}
+
+html.ch01-background-pinned {
+  background-attachment: fixed;
+}
+.terre_avant {
+  position: fixed;
+  inset: 0;
+  background:url(../documentation/medias/terre_avant.png);
+  z-index: 12;
+  background-repeat: no-repeat;
+  background-position: calc(100% + 600px) calc(100% + 300px);
+  
+}
+.terre {
+  position: fixed;
+  inset: 0;
+  background:url(../documentation/medias/terre.png) ;
+  z-index: 8;
+  background-repeat: no-repeat;
+  background-position: calc(100% + 600px) calc(100% + 300px);
+  
+}
+.progression {
+  position: fixed;
+  inset: 0;
+  background:url(../documentation/medias/Bambo_decouper.png) ;
+  opacity: 90%;
+  z-index: 9;
+  background-repeat: repeat-y;
+  background-position: calc(100% + 600px) bottom;
+}
+
+@keyframes progression {
+  from { transform: translatey(94vh); }
+  to { transform: translatey(0vh); }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+      .progression {
+      transform-origin: bottom;
+      animation: progression 3s linear both;
+      animation-timeline: scroll();
+    }
+  }
+  
+}

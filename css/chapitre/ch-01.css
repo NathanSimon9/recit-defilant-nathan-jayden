@@ -1,0 +1,210 @@
+.chapitre#lumiere-du-bambou {
+  min-height: 100vh;
+}
+
+.chapitre#lumiere-du-bambou > h2,
+.chapitre#lumiere-du-bambou > p {
+  display: none;
+}
+
+.ch01-scene {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  min-height: 32rem;
+  margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  background: transparent;
+}
+
+.ch01-lumineux {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 52%, transparent 100%);
+}
+
+.ch01-halo {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  z-index: 9;
+  width: min(30vw, 30vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 224, 0.75) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  transform: translate(-50%, -50%);
+  filter: blur(0.2rem);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch01-intro-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  width: 90%;
+  margin: 0;
+  padding: 2rem;
+  color: #3f642f;
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 0 0.7rem rgba(255, 255, 215, 1),
+    0 0 2.5rem rgba(255, 240, 145, 0.95),
+    0 0 6rem rgba(255, 224, 110, 0.8);
+  transform: translate(-50%, -50%);
+}
+
+.ch01-sol {
+  position: absolute;
+  bottom: 14%;
+  left: 5%;
+  z-index: 0;
+  width: min(105%, 76rem);
+  height: auto;
+  max-width: 100%;
+  object-position: center;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+}
+
+.ch01-bambou-decor {
+  position: absolute;
+  bottom: 14%;
+  left: 5%;
+  z-index: 1;
+  width: min(105%, 76rem);
+  height: auto;
+  max-width: 100%;
+  object-position: center;
+  opacity: 1;
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+}
+
+.ch01-bambou-arriere {
+  position: absolute;
+  bottom: 14%;
+  left: 5%;
+  z-index: 0;
+  width: min(105%, 76rem);
+  height: auto;
+  max-width: 100%;
+  object-position: center;
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+}
+
+.ch01-texte {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  z-index: 3;
+  width: min(90%, 40rem);
+  margin: 0;
+  padding: 1rem 1.5rem;
+  border: 1px solid rgba(76, 100, 62, 0.35);
+  border-radius: 1rem;
+  color: #1d3425;
+  background: rgba(248, 245, 224, 0.78);
+  box-shadow: 0 0.5rem 1.5rem rgba(43, 61, 39, 0.18);
+  font-family: Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 3.25rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+  transform: translateX(-50%);
+}
+
+.ch01-personnage {
+  position: absolute;
+  display: block;
+}
+
+.ch01-personnage {
+  bottom: 18%;
+  z-index: 2;
+  width: min(85%, 60rem);
+  height: auto;
+  max-width: 100%;
+  transform-origin: center bottom;
+}
+
+.ch01-pere {
+  left: 15%;
+}
+
+.ch01-fils {
+  left: 30%;
+  width: min(65%, 45rem);
+}
+
+.ch01-rideau {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch01-rideau-bambou {
+  position: absolute;
+  top: 0;
+  width: 1.6667%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  filter: brightness(0.85) contrast(1.05);
+  scale: var(--rideau-scale, 1);
+  transform-origin: center bottom;
+}
+
+.rideau-loin {
+  --rideau-scale: 1;
+  z-index: 1;
+}
+
+.rideau-milieu {
+  --rideau-scale: 1;
+  z-index: 2;
+}
+
+.rideau-proche {
+  --rideau-scale: 1.16;
+  z-index: 3;
+}
+
+.rideau-gauche {
+  left: 0;
+}
+
+.rideau-droit {
+  right: auto;
+}
