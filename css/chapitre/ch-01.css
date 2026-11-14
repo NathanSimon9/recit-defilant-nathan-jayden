@@ -159,7 +159,23 @@
   text-align: center;
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
   transform: translateX(-50%);
+    display: grid;
+  place-items: center;
 }
+
+.ch01-morph {
+  display: grid;
+  place-items: center;
+  filter: url(#ch01-morph);
+}
+
+.ch01-texte-jp,
+.ch01-texte-fr {
+  grid-area: 1 / 1;
+}
+
+
+
 
 .ch01-personnage {
   position: absolute;
