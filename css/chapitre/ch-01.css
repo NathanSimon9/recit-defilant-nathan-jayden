@@ -76,7 +76,7 @@
 .ch01-texte-final {
   position: fixed;
   top: 16%;
-  left: 10%;
+  left: 13%;
   z-index: 20;
   width: min(25%, 20rem);
   margin: 0;
@@ -107,7 +107,7 @@
   z-index: 20;
   width: min(90%, 48rem);
   margin: 0;
-  color: #1d3425;
+  color: #0d3b14;
   font-family: Georgia, serif;
   font-size: clamp(2rem, 5vw, 4rem);
   font-style: italic;
