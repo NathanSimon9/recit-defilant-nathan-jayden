@@ -23,7 +23,8 @@ export function createMedia(chapter) {
     </div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
       <img class="ch01-lumineux" src="documentation/medias/lumineux.png" alt="">
-      <img class="ch01-decoupe" src="documentation/medias/decoupe.png" alt="">
+      <img class="ch01-decoupe ch01-fille-lumiere" src="documentation/medias/fille_lumiere.png" alt="Une fille lumineuse dans la forêt">
+      <img class="ch01-decoupe ch01-garcon-fille" src="documentation/medias/garcon_fille.png" alt="Shin avec la fille lumineuse">
       <div class="ch01-halo" aria-hidden="true"></div>
       <img class="ch01-sol" src="documentation/medias/sol.png" alt="">
       <img class="ch01-bambou-decor" src="documentation/medias/bambou_decord.png" alt="">
@@ -90,6 +91,7 @@ export function animate(section, chapter) {
     });
 
     tl.set(q(".ch01-halo"), { opacity: 0, scale: 0 })
+      .set(q(".ch01-garcon-fille"), { opacity: 0 })
       .to(q(".ch01-intro-title"), { opacity: 0, scale: 0.85, duration: 1 })
       .set(q(".ch01-scene"), { zIndex: 1 })
       .from(q(".ch01-sol"), { opacity: 0, scale: 0.9, duration: 1.5 })
@@ -187,12 +189,34 @@ export function animate(section, chapter) {
         ease: "power2.in",
       })
       .set(q(".ch01-lumineux"), { opacity: 0 })
-      .set(q(".ch01-decoupe"), { opacity: 1 })
+      .set(q(".ch01-fille-lumiere"), {
+        opacity: 1,
+      })
       .to(q(".ch01-halo"), {
         opacity: 0,
         scale: 0.1,
         duration: 5,
         ease: "power2.out",
+      })
+      .set(q(".ch01-halo"), { filter: "blur(0.2rem) brightness(1)", scale: 0.1 })
+      .to(q(".ch01-halo"), {
+        opacity: 1,
+        scale: 10,
+        filter: "blur(0.2rem) brightness(1.5)",
+        duration: 4,
+        ease: "power2.in",
+      })
+      .set(q(".ch01-fille-lumiere"), { opacity: 0 })
+      .set(q(".ch01-garcon-fille"), { opacity: 1 })
+      .to(q(".ch01-halo"), {
+        opacity: 0,
+        scale: 0.1,
+        duration: 5,
+        ease: "power2.out",
+      })
+      .set(q(".ch01-halo"), {
+        opacity: 0,
+        scale: 0.1,
       });
   });
 }
