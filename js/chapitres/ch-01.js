@@ -13,8 +13,17 @@ export function createMedia(chapter) {
 
   return `
     <h3 class="ch01-intro-title">La lumière du bambou</h3>
+    <div class="ch01-texte-final ch01-morph">
+      <span class="ch01-texte-jp" lang="zh">他发现了一根发光的竹子。</span>
+      <span class="ch01-texte-fr">Il trouve un bambou lumineux.</span>
+    </div>
+    <div class="ch01-texte-fermeture ch01-morph">
+      <span class="ch01-texte-jp" lang="zh">新在森林里走远了一点。</span>
+      <span class="ch01-texte-fr">Shin s’éloigne un peu dans la forêt.</span>
+    </div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
       <img class="ch01-lumineux" src="documentation/medias/lumineux.png" alt="">
+      <img class="ch01-decoupe" src="documentation/medias/decoupe.png" alt="">
       <div class="ch01-halo" aria-hidden="true"></div>
       <img class="ch01-sol" src="documentation/medias/sol.png" alt="">
       <img class="ch01-bambou-decor" src="documentation/medias/bambou_decord.png" alt="">
@@ -117,6 +126,10 @@ export function animate(section, chapter) {
           },
         },
         "rideau-debut")
+      .set(morph, { t: 0, onUpdate: appliquerMorph })
+      .to(q(".ch01-texte-fermeture"), { opacity: 1, duration: 1 })
+      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      .to(q(".ch01-texte-fermeture"), { opacity: 0, duration: 1, delay: 1 })
       .to(q(".ch01-texte"), { opacity: 0, duration: 0.2 })
       .set(q(".ch01-sol"), { autoAlpha: 0 })
       .set(q(".ch01-bambou-decor"), { autoAlpha: 0 })
@@ -146,8 +159,40 @@ export function animate(section, chapter) {
       .to(q(".ch01-halo"), {
         opacity: 0.85,
         scale: 1.5,
-        duration: 3,
+        duration: 8,
         ease: "power2.in",
+      })
+      .set(morph, { t: 0, onUpdate: appliquerMorph })
+      .to(q(".ch01-texte-final"), {
+        opacity: 1,
+        duration: 1,
+      })
+      .to(q(".ch01-texte-final"), {
+        opacity: 1,
+        duration: 2,
+      })
+      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      .to(q(".ch01-texte-final"), {
+        opacity: 0,
+        duration: 1,
+        delay: 1,
+      })
+      .set(q(".ch01-scene"), { zIndex: 13 })
+      .set(q(".ch01-halo"), { filter: "blur(0.2rem) brightness(1)" })
+      .to(q(".ch01-halo"), {
+        opacity: 1,
+        scale: 10,
+        filter: "blur(0.2rem) brightness(1.5)",
+        duration: 4,
+        ease: "power2.in",
+      })
+      .set(q(".ch01-lumineux"), { opacity: 0 })
+      .set(q(".ch01-decoupe"), { opacity: 1 })
+      .to(q(".ch01-halo"), {
+        opacity: 0,
+        scale: 0.1,
+        duration: 5,
+        ease: "power2.out",
       });
   });
 }
