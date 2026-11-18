@@ -1,8 +1,14 @@
+// Chapitre 2 : une enfant extraordinaire
 
 export function createMedia(chapter) {
+  // Les 110 images de l'animation : on crée les <img> avec une boucle
+  // (comme le rideau du chapitre 1) au lieu de les écrire à la main.
+  // padStart(3, "0") transforme 0 en "000", 7 en "007", 42 en "042".
+  // style="--i: ..." donne à chaque image son numéro (comme --rideau-scale au chapitre 1) :
+  // le CSS s'en sert pour savoir QUAND l'afficher.
   const spriteFrames = Array.from({ length: 110 }, (_, i) => {
     const index = String(i).padStart(3, "0");
-    return `<img class="ch02-sprite-frame" src="documentation/medias/spritesheet/spritesheet${index}.jpg" alt="">`;
+    return `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/spritesheet/spritesheet${index}.jpg" alt="">`;
   }).join("");
 
   return `
@@ -15,10 +21,10 @@ export function createMedia(chapter) {
       <!-- Les 3 scènes, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
       <img class="ch02-image ch02-scene-1" src="documentation/medias/chap2_scene1.png" alt="">
       <img class="ch02-image ch02-scene-2" src="documentation/medias/chap2_scene2.png" alt="">
-      <div class="ch02-image ch02-scene-3 ch02-sprite" aria-hidden="true">
-        <div class="ch02-sprite-strip">
-          ${spriteFrames}
-        </div>
+      <!-- Scène 3 : l'animation image par image avec tes 110 images.
+           Les 110 images sont empilées au même endroit ; une seule est visible à la fois. -->
+      <div class="ch02-image ch02-scene-3 ch02-sprite" role="img" aria-label="Kiyo et Shin sous le cerisier">
+        ${spriteFrames}
       </div>
 
       <!-- Un texte par scène + le texte de la lune à la fin.
