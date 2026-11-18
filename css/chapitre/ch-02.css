@@ -58,15 +58,54 @@ html.ch02-background-pinned {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   opacity: 0;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
 }
 
+.ch02-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .ch02-scene-1 { z-index: 1; }
 .ch02-scene-2 { z-index: 2; }
 .ch02-scene-3 { z-index: 3; }
+
+/* Spritesheet responsive: on affiche une seule frame dans le cache,
+   puis on fait glisser la bande complète avec transform + steps. */
+.ch02-sprite {
+  overflow: hidden;
+  overflow: clip;
+  contain: paint;
+}
+
+.ch02-sprite-strip {
+  display: flex;
+  width: 11000%;
+  max-width: none;
+  height: 100%;
+  animation: ch02-sprite-frames 2.5s steps(110, jump-none) infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.ch02-sprite-frame {
+  display: block;
+  flex: 0 0 calc(100% / 110);
+  width: calc(100% / 110);
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes ch02-sprite-frames {
+  to {
+    transform: translateX(-100%);
+  }
+}
 
 /* Les textes : cachés au départ, chacun à un endroit différent */
 .ch02-texte {

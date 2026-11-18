@@ -1,5 +1,10 @@
 
 export function createMedia(chapter) {
+  const spriteFrames = Array.from({ length: 110 }, (_, i) => {
+    const index = String(i).padStart(3, "0");
+    return `<img class="ch02-sprite-frame" src="documentation/medias/spritesheet/spritesheet${index}.jpg" alt="">`;
+  }).join("");
+
   return `
     <!-- Le grand titre (position: fixed dans le CSS, au centre de l'écran) -->
     <h3 class="ch02-intro-title">Une enfant extraordinaire</h3>
@@ -10,7 +15,11 @@ export function createMedia(chapter) {
       <!-- Les 3 scènes, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
       <img class="ch02-image ch02-scene-1" src="documentation/medias/chap2_scene1.png" alt="">
       <img class="ch02-image ch02-scene-2" src="documentation/medias/chap2_scene2.png" alt="">
-      <img class="ch02-image ch02-scene-3" src="documentation/medias/chap2_scene3 (2).png" alt="">
+      <div class="ch02-image ch02-scene-3 ch02-sprite" aria-hidden="true">
+        <div class="ch02-sprite-strip">
+          ${spriteFrames}
+        </div>
+      </div>
 
       <!-- Un texte par scène + le texte de la lune à la fin.
            Le japonais et le français sont empilés au même endroit (grid-area: 1 / 1 dans le CSS) -->
