@@ -12,14 +12,15 @@ export function createMedia(chapter) {
   }).join("");
 
   return `
-    <h3 class="ch01-intro-title">La lumière du bambou</h3>
-    <div class="ch01-texte-final ch01-morph">
-      <span class="ch01-texte-jp" lang="zh">他发现了一根发光的竹子。</span>
-      <span class="ch01-texte-fr">Il trouve un bambou lumineux.</span>
+    <h3 class="ch01-intro-title ch01-title-morph">
+      <span class="ch01-titre-jp" lang="ja">竹の光</span>
+      <span class="ch01-titre-fr">La lumière du bambou</span>
+    </h3>
+    <div class="ch01-texte-final">
+      Il trouve un bambou lumineux.
     </div>
-    <div class="ch01-texte-fermeture ch01-morph">
-      <span class="ch01-texte-jp" lang="zh">新在森林里走远了一点。</span>
-      <span class="ch01-texte-fr">Shin s’éloigne un peu dans la forêt.</span>
+    <div class="ch01-texte-fermeture">
+      Shin s’éloigne un peu dans la forêt.
     </div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
       <img class="ch01-lumineux" src="documentation/medias/lumineux.png" alt="">
@@ -30,19 +31,8 @@ export function createMedia(chapter) {
       <img class="ch01-bambou-decor" src="documentation/medias/bambou_decord.png" alt="">
       <img class="ch01-bambou-arriere" src="documentation/medias/bambou_arriere.png" alt="">
       <p class="ch01-texte">
-       
-      <span class="ch01-morph">
-          <span class="ch01-texte-jp" lang="ja">シンは父と一緒に森を歩いている。</span>
-          <span class="ch01-texte-fr">Shin marche avec son père dans la forêt.</span>
-        </span>
+        Shin marche avec son père dans la forêt.
       </p>
-      <!-- Filtre qui « colle » les formes floues ensemble, comme de l'encre -->
-      <svg class="ch01-filtre" aria-hidden="true">
-        <filter id="ch01-morph">
-          <feColorMatrix in="SourceGraphic" type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140" />
-        </filter>
-      </svg>
 
       <img class="ch01-personnage ch01-pere" src="documentation/medias/pere_marche.png" alt="Le père">
       <img class="ch01-personnage ch01-fils" src="documentation/medias/garcon_marche.png" alt="Le fils">
@@ -58,29 +48,28 @@ export function animate(section, chapter) {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.to(q(".ch01-intro-title"), {
-      textShadow:
-        "0 0 1.5rem rgba(255, 255, 215, 1), 0 0 4rem rgba(255, 240, 145, 1), 0 0 8rem rgba(255, 224, 110, 0.9)",
-      duration: 4,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-    });
+    const titleMorph = { t: 0 };
+    const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
-    // Morph : le japonais se transforme en français comme de l'encre
-    const morph = { t: 0 };
-    const flou = (f) => (f <= 0 ? 30 : Math.min(8 / f - 8, 30));
-    const opacite = (f) => Math.pow(f, 0.4);
-    function appliquerMorph() {
-      gsap.set(q(".ch01-texte-jp"), { filter: `blur(${flou(1 - morph.t)}px)`, opacity: opacite(1 - morph.t) });
-      gsap.set(q(".ch01-texte-fr"), { filter: `blur(${flou(morph.t)}px)`, opacity: opacite(morph.t) });
+    function appliquerMorphTitre() {
+      gsap.set(q(".ch01-titre-jp"), {
+        filter: `blur(${flouTitre(1 - titleMorph.t)}px)`,
+        opacity: 1 - titleMorph.t,
+      });
+      gsap.set(q(".ch01-titre-fr"), {
+        filter: `blur(${flouTitre(titleMorph.t)}px)`,
+        opacity: titleMorph.t,
+      });
     }
+
+    gsap.set(q(".ch01-titre-jp"), { opacity: 1, filter: "blur(0px)" });
+    gsap.set(q(".ch01-titre-fr"), { opacity: 0, filter: "blur(20px)" });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch01-scene"),
         start: "top top",
-        end: "+=400%",
+        end: "+=1200%",
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -92,7 +81,10 @@ export function animate(section, chapter) {
 
     tl.set(q(".ch01-halo"), { opacity: 0, scale: 0 })
       .set(q(".ch01-garcon-fille"), { opacity: 0 })
-      .to(q(".ch01-intro-title"), { opacity: 0, scale: 0.85, duration: 1 })
+      .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
+      .to(titleMorph, { t: 1, duration: 4, ease: "power2.inOut", onUpdate: appliquerMorphTitre })
+      .to(q(".ch01-intro-title"), { opacity: 1, duration: 8 })
+      .to(q(".ch01-intro-title"), { opacity: 0, duration: 3 })
       .set(q(".ch01-scene"), { zIndex: 1 })
       .from(q(".ch01-sol"), { opacity: 0, scale: 0.9, duration: 1.5 })
       .from(q(".ch01-bambou-decor"), { opacity: 0, scale: 0.95, duration: 1.5 })
@@ -100,10 +92,6 @@ export function animate(section, chapter) {
       .from(q(".ch01-pere"), { y: 80, opacity: 0, duration: 1 })
       .from(q(".ch01-fils"), { y: 80, opacity: 0, duration: 1 })
       .from(q(".ch01-texte"), { y: -30, opacity: 0, duration: 1 })
-
-      // Le japonais se transforme en français (morph)
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
-      
       .set(q(".ch01-rideau"), { opacity: 1 })
       .add("rideau-debut")
       .fromTo(q(".rideau-gauche"),
@@ -128,9 +116,7 @@ export function animate(section, chapter) {
           },
         },
         "rideau-debut")
-      .set(morph, { t: 0, onUpdate: appliquerMorph })
       .to(q(".ch01-texte-fermeture"), { opacity: 1, duration: 1 })
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
       .to(q(".ch01-texte-fermeture"), { opacity: 0, duration: 1, delay: 1 })
       .to(q(".ch01-texte"), { opacity: 0, duration: 0.2 })
       .set(q(".ch01-sol"), { autoAlpha: 0 })
@@ -164,20 +150,17 @@ export function animate(section, chapter) {
         duration: 8,
         ease: "power2.in",
       })
-      .set(morph, { t: 0, onUpdate: appliquerMorph })
       .to(q(".ch01-texte-final"), {
         opacity: 1,
-        duration: 1,
+        duration: 4,
       })
       .to(q(".ch01-texte-final"), {
         opacity: 1,
-        duration: 2,
+        duration: 12,
       })
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
       .to(q(".ch01-texte-final"), {
         opacity: 0,
-        duration: 1,
-        delay: 1,
+        duration: 3,
       })
       .set(q(".ch01-scene"), { zIndex: 13 })
       .set(q(".ch01-halo"), { filter: "blur(0.2rem) brightness(1)" })

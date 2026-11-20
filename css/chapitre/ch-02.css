@@ -148,22 +148,23 @@ html.ch02-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Le morph : japonais et français au même endroit */
-.ch02-morph {
+/* Morph CSS stable sans filtre SVG instable. */
+.ch02-title-morph {
   display: grid;
   place-items: center;
-  filter: url(#ch02-morph);
 }
 
-.ch02-texte-jp,
-.ch02-texte-fr {
+.ch02-titre-jp,
+.ch02-titre-fr {
   grid-area: 1 / 1;
+  width: 100%;
+  text-align: center;
 }
 
-.ch02-texte-jp {
+.ch02-titre-jp {
   opacity: 1;
 }
 
-.ch02-texte-fr {
-  opacity: 0; /* le français est caché jusqu'au morph */
+.ch02-titre-fr {
+  opacity: 0;
 }
