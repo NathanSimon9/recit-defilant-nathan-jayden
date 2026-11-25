@@ -13,7 +13,10 @@ export function createMedia(chapter) {
 
   return `
     <!-- Le grand titre (position: fixed dans le CSS, au centre de l'écran) -->
-    <h3 class="ch02-intro-title">Une enfant extraordinaire</h3>
+    <h3 class="ch02-intro-title ch02-title-morph">
+      <span class="ch02-titre-jp" lang="ja">不思議な少女</span>
+      <span class="ch02-titre-fr">Une enfant extraordinaire</span>
+    </h3>
 
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
     <div class="ch02-scene" role="img" aria-label="Shin fait découvrir le monde à Kiyo">
@@ -27,43 +30,19 @@ export function createMedia(chapter) {
         ${spriteFrames}
       </div>
 
-      <!-- Un texte par scène + le texte de la lune à la fin.
-           Le japonais et le français sont empilés au même endroit (grid-area: 1 / 1 dans le CSS) -->
+      <!-- Un texte par scène + le texte de la lune à la fin. -->
       <p class="ch02-texte ch02-texte-1">
-        <span class="ch02-morph">
-          <span class="ch02-texte-jp" lang="ja">キヨは何も感じない。シンは桜の花びらを見せる。</span>
-          <span class="ch02-texte-fr">Kiyo ne ressent rien. Shin lui montre les pétales de cerisier.</span>
-        </span>
+        Kiyo ne ressent rien. Shin lui montre les pétales de cerisier.
       </p>
       <p class="ch02-texte ch02-texte-2">
-        <span class="ch02-morph">
-          <span class="ch02-texte-jp" lang="ja">冷たい水、そして酸っぱい梅。</span>
-          <span class="ch02-texte-fr">L’eau froide, puis une prune acide.</span>
-        </span>
+        L’eau froide, puis une prune acide.
       </p>
       <p class="ch02-texte ch02-texte-3">
-        <span class="ch02-morph">
-          <span class="ch02-texte-jp" lang="ja">嵐の中、キヨは初めて笑う。</span>
-          <span class="ch02-texte-fr">Pendant l’orage, elle rit pour la première fois.</span>
-        </span>
+        Pendant l’orage, elle rit pour la première fois.
       </p>
       <p class="ch02-texte ch02-texte-final">
-        <span class="ch02-morph">
-          <span class="ch02-texte-jp" lang="ja">でも夜になると、キヨは黙って月を見つめる。</span>
-          <span class="ch02-texte-fr">Mais le soir, elle regarde la lune en silence.</span>
-        </span>
+        Mais le soir, elle regarde la lune en silence.
       </p>
-
-      <!-- Filtre qui « colle » les formes floues ensemble, comme de l'encre.
-           La dernière ligne de la matrice ne touche que la transparence :
-           elle la multiplie par 255 puis enlève 140, donc chaque pixel
-           devient soit visible, soit invisible (bords nets comme de l'encre). -->
-      <svg class="ch02-filtre" aria-hidden="true">
-        <filter id="ch02-morph">
-          <feColorMatrix in="SourceGraphic" type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140" />
-        </filter>
-      </svg>
     </div>
   `;
 }
@@ -78,30 +57,29 @@ export function animate(section, chapter) {
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
-    gsap.to(q(".ch02-intro-title"), {
-      textShadow:
-        "0 0 1.5rem rgb(99, 216, 255), 0 0 4rem rgb(88, 241, 255), 0 0 8rem rgba(110, 170, 255, 0.9)",
-      duration: 4,
-      repeat: -1,       
-      yoyo: true,       
-      ease: "sine.inOut",
-    });
+    const titleMorph = { t: 0 };
+    const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
-    const morph = { t: 0 };
-    const flou = (f) => (f <= 0 ? 30 : Math.min(8 / f - 8, 30));
-
-    const opacite = (f) => Math.pow(f, 0.4);
-    function appliquerMorph() {
-      gsap.set(q(".ch02-texte-jp"), { filter: `blur(${flou(1 - morph.t)}px)`, opacity: opacite(1 - morph.t) });
-      gsap.set(q(".ch02-texte-fr"), { filter: `blur(${flou(morph.t)}px)`, opacity: opacite(morph.t) });
+    function appliquerMorphTitre() {
+      gsap.set(q(".ch02-titre-jp"), {
+        filter: `blur(${flouTitre(1 - titleMorph.t)}px)`,
+        opacity: 1 - titleMorph.t,
+      });
+      gsap.set(q(".ch02-titre-fr"), {
+        filter: `blur(${flouTitre(titleMorph.t)}px)`,
+        opacity: titleMorph.t,
+      });
     }
+
+    gsap.set(q(".ch02-titre-jp"), { opacity: 1, filter: "blur(0px)" });
+    gsap.set(q(".ch02-titre-fr"), { opacity: 0, filter: "blur(20px)" });
 
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch02-scene"),
         start: "top top",         
-        end: "+=600%",           
+        end: "+=1200%",           
         pin: true,                
         scrub: 2,                  
         toggleClass: {            
@@ -112,37 +90,36 @@ export function animate(section, chapter) {
     });
 
 
-    tl.from(q(".ch02-intro-title"), { opacity: 0, duration: 1.5 })          
-      .to(q(".ch02-intro-title"), { opacity: 1, duration: 3 })             
-      .to(q(".ch02-intro-title"), { opacity: 0, scale: 0.85, duration: 2 })  
+    tl.from(q(".ch02-intro-title"), { opacity: 0, duration: 3 })
+      .to(q(".ch02-intro-title"), { opacity: 1, duration: 4 })
+      .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
+      .to(titleMorph, { t: 1, duration: 4, ease: "power2.inOut", onUpdate: appliquerMorphTitre })
+      .to(q(".ch02-intro-title"), { opacity: 1, duration: 8 })
+      .to(q(".ch02-intro-title"), { opacity: 0, duration: 3 })
 
 
-      .to(q(".ch02-scene-1"), { opacity: 1, duration: 2 })
-      .to(q(".ch02-texte-1"), { opacity: 1, duration: 1 })
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      .to(q(".ch02-scene-1"), { opacity: 1, duration: 8 })
+      .to(q(".ch02-texte-1"), { opacity: 1, duration: 8 })
+      .to(q(".ch02-texte-1"), { opacity: 1, duration: 3 })
       .to(q(".ch02-texte-1"), { opacity: 0, duration: 1, delay: 1 })
 
 
       .add("scene-2")
       .to(q(".ch02-scene-1"), { autoAlpha: 0, duration: 2 }, "scene-2")
       .to(q(".ch02-scene-2"), { opacity: 1, duration: 2 }, "scene-2")
-      .set(morph, { t: 0, onUpdate: appliquerMorph })                       
       .to(q(".ch02-texte-2"), { opacity: 1, duration: 1 })
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      .to(q(".ch02-texte-2"), { opacity: 1, duration: 2 })
       .to(q(".ch02-texte-2"), { opacity: 0, duration: 1, delay: 1 })
 
       .add("scene-3")
       .to(q(".ch02-scene-2"), { autoAlpha: 0, duration: 2 }, "scene-3")
       .to(q(".ch02-scene-3"), { opacity: 1, duration: 2 }, "scene-3")
-      .set(morph, { t: 0, onUpdate: appliquerMorph })
       .to(q(".ch02-texte-3"), { opacity: 1, duration: 1 })
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      .to(q(".ch02-texte-3"), { opacity: 1, duration: 2 })
       .to(q(".ch02-texte-3"), { opacity: 0, duration: 1, delay: 1 })
 
-      .set(morph, { t: 0, onUpdate: appliquerMorph })
       .to(q(".ch02-texte-final"), { opacity: 1, duration: 1 })
-      .to(q(".ch02-texte-final"), { opacity: 1, duration: 2 })              
-      .to(morph, { t: 1, duration: 1.5, ease: "none", onUpdate: appliquerMorph })
+      .to(q(".ch02-texte-final"), { opacity: 1, duration: 2 })
       .to(q(".ch02-texte-final"), { opacity: 0, duration: 1, delay: 1 })
 
 
