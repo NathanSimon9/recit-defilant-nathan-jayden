@@ -116,14 +116,6 @@
   opacity: 0;
 }
 
-.ch01-texte-final .ch01-texte-jp {
-  opacity: 1;
-}
-
-.ch01-texte-final .ch01-texte-fr {
-  opacity: 0;
-}
-
 .ch01-texte-fermeture {
   position: fixed;
   top: 50%;
@@ -214,20 +206,6 @@
   place-items: center;
 }
 
-.ch01-morph {
-  display: grid;
-  place-items: center;
-  filter: url(#ch01-morph);
-}
-
-.ch01-texte-jp,
-.ch01-texte-fr {
-  grid-area: 1 / 1;
-}
-
-
-
-
 .ch01-personnage {
   position: absolute;
   display: block;
@@ -293,4 +271,24 @@
 
 .rideau-droit {
   right: auto;
+}
+
+.ch01-title-morph {
+  display: grid;
+  place-items: center;
+}
+
+.ch01-titre-jp,
+.ch01-titre-fr {
+  grid-area: 1 / 1;
+  width: 100%;
+  text-align: center;
+}
+
+.ch01-titre-jp {
+  opacity: 1;
+}
+
+.ch01-titre-fr {
+  opacity: 0;
 }
