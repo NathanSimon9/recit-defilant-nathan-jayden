@@ -1,0 +1,116 @@
+/* Chapitre 3 : cacher les titres et paragraphes du JSON */
+.chapitre#les-cinq-pretendants {
+  min-height: 100vh;
+}
+
+.chapitre#les-cinq-pretendants > h2,
+.chapitre#les-cinq-pretendants > p {
+  display: none;
+}
+
+.ch03-scene {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  min-height: 32rem;
+  margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  background: transparent;
+}
+
+
+
+.ch03-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 82% 78% at center, #000 68%, rgba(0, 0, 0, 0.8) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 78% at center, #000 68%, rgba(0, 0, 0, 0.8) 78%, transparent 100%);
+  pointer-events: none;
+  /* NOUVEAU : moins de lumière, plus de contraste et de couleur */
+  filter: brightness(1.07) contrast(0.82) saturate(1);
+}
+
+.ch03-personnage {
+  position: absolute;
+  bottom: 0%;
+  z-index: 2;
+  height: 105%;
+  display: block;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
+  /* NOUVEAU : traits et couleurs plus marqués + ombre douce pour les détacher du décor */
+  filter: contrast(1) saturate(1) drop-shadow(0 0 1.2rem rgba(120, 85, 50, 0.35));
+}
+.ch03-fille-jeune {
+  height: 120%;
+  /* moins lumineuse : 1 = normal, 0.85 = 15 % plus sombre */
+  filter: brightness(0) contrast(1) saturate(1.1) drop-shadow(0 0 1.2rem rgba(120, 85, 50, 0.35));
+}
+
+.ch03-fille-jeune,
+.ch03-fille-adulte {
+  left: 10%;
+}
+
+.ch03-garcon-jeune,
+.ch03-garcon-adulte {
+  right: 10%;
+}
+
+.ch03-intro-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  width: 90%;
+  margin: 0;
+  padding: 2rem;
+  color: #6f4938;
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 0 0.7rem rgba(255, 245, 210, 1),
+    0 0 2.5rem rgba(255, 210, 145, 0.95),
+    0 0 6rem rgba(255, 221, 189, 0.8);
+  transform: translate(-50%, -50%);
+  visibility: visible;
+}
+
+/* La classe JS ajoute uniquement un état de fond lorsqu'il est épinglé */
+html.ch03-background-pinned {
+  background-attachment: fixed;
+}
+
+.ch03-title-morph {
+  display: grid;
+  place-items: center;
+}
+
+.ch03-titre-jp,
+.ch03-titre-fr {
+  grid-area: 1 / 1;
+  width: 100%;
+  text-align: center;
+}
+
+.ch03-titre-jp {
+  opacity: 1;
+}
+
+.ch03-titre-fr {
+  opacity: 0;
+}
