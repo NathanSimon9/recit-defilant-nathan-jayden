@@ -37,3 +37,37 @@ créé un chapitre avec animation
 
 ### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
 non pas utilié
+
+# Bloc 3
+
+### 1:  Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+chapitre 1 terminer pus barre de progression
+
+### 2:  Quelle a été ma principale difficulté et comment je l'ai surmontée?
+Barre de progression avec une image. elle etait en png et avais des marge invisible dong j ai deplacer en px pour les mettre sur le coter de lecran et que sa reste responsive
+
+### 3:  Qu'est-ce que j'ai appris que je ne savais pas avant?
+rien pour cette parti
+
+### 4:  Quelle est ma prochaine étape concrète?
+faire les autres chapitres et integrer un api
+
+### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+firefly pour tout les medias
+
+# Bloc 4
+
+### 1:  Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+Api integreré et avancement des autre chapitre
+
+### 2:  Quelle a été ma principale difficulté et comment je l'ai surmontée?
+trouver une aoi de la lune et faire en sorte que le luminositer cree un mask
+
+### 3:  Qu'est-ce que j'ai appris que je ne savais pas avant?
+comment integrer une api qui fonctionne
+
+### 4:  Quelle est ma prochaine étape concrète?
+terminer la version beta
+
+### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+firefly pour tout les medias
