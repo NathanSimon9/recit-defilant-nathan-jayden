@@ -8,7 +8,7 @@ export function createMedia(chapter) {
   // le CSS s'en sert pour savoir QUAND l'afficher.
   const spriteFrames = Array.from({ length: 110 }, (_, i) => {
     const index = String(i).padStart(3, "0");
-    return `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/spritesheet/spritesheet${index}.jpg" alt="">`;
+    return `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/spritesheet/spritesheet${index}.webp" alt="">`;
   }).join("");
 
   return `
@@ -22,8 +22,8 @@ export function createMedia(chapter) {
     <div class="ch02-scene" role="img" aria-label="Shin fait découvrir le monde à Kiyo">
 
       <!-- Les 3 scènes, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
-      <img class="ch02-image ch02-scene-1" src="documentation/medias/chap2_scene1.png" alt="">
-      <img class="ch02-image ch02-scene-2" src="documentation/medias/chap2_scene2.png" alt="">
+      <img class="ch02-image ch02-scene-1" src="documentation/medias/chap2_scene1.webp" alt="">
+      <img class="ch02-image ch02-scene-2" src="documentation/medias/chap2_scene2.webp" alt="">
       <!-- Scène 3 : l'animation image par image avec tes 110 images.
            Les 110 images sont empilées au même endroit ; une seule est visible à la fois. -->
       <div class="ch02-image ch02-scene-3 ch02-sprite" role="img" aria-label="Kiyo et Shin sous le cerisier">

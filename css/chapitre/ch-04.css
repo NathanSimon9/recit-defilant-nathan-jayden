@@ -1,0 +1,121 @@
+/* =====================================================================
+   Chapitre 4 : un amour impossible (Jayden)
+   ===================================================================== */
+
+/* Cacher le titre et le paragraphe venant du JSON (comme aux chapitres 1 et 2) */
+.chapitre#un-amour-impossible {
+  min-height: 100vh;
+}
+
+.chapitre#un-amour-impossible > h2,
+.chapitre#un-amour-impossible > p {
+  display: none;
+}
+
+/* La scène épinglée : prend tout l'écran */
+.ch04-scene {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  min-height: 32rem;
+  margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Le grand titre (couleur d'érable rouge pour ce chapitre) */
+.ch04-intro-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  width: 90%;
+  margin: 0;
+  padding: 2rem;
+  color: #b3392a;
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 0 0.7rem rgba(255, 240, 220, 1),
+    0 0 2.5rem rgba(255, 190, 140, 0.9),
+    0 0 6rem rgba(230, 120, 80, 0.6);
+  transform: translate(-50%, -50%);
+  visibility: hidden; /* caché tant que le chapitre 4 n'est pas épinglé */
+}
+
+html.ch04-background-pinned .ch04-intro-title {
+  visibility: visible;
+}
+
+html.ch04-background-pinned {
+  background-attachment: fixed;
+}
+
+/* Le morph du titre : japonais et français au même endroit */
+.ch04-title-morph {
+  display: grid;
+  place-items: center;
+}
+
+.ch04-titre-jp,
+.ch04-titre-fr {
+  grid-area: 1 / 1;
+}
+
+/* Les 3 scènes : plein écran, l'une sur l'autre, cachées au départ */
+.ch04-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  pointer-events: none; /* la souris passe à travers les images */
+}
+
+.ch04-scene-1 { z-index: 1; }
+.ch04-scene-2 { z-index: 2; }
+.ch04-scene-3 { z-index: 3; }
+
+/* Les textes : cachés au départ, chacun à un endroit différent */
+.ch04-texte {
+  position: absolute;
+  z-index: 10;
+  width: min(30%, 22rem);
+  margin: 0;
+  color: #3a1f17;
+  font-family: Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 0 1rem rgba(255, 235, 210, 0.9);
+  opacity: 0;
+}
+
+.ch04-texte-1 {
+  top: 14%;
+  left: 6%;
+  text-align: left;
+}
+
+.ch04-texte-2 {
+  bottom: 14%;
+  right: 6%;
+  text-align: right;
+}
+
+.ch04-texte-3 {
+  bottom: 12%;
+  left: 50%;
+  width: min(80%, 40rem);
+  text-align: center;
+  transform: translateX(-50%);
+}
