@@ -7,10 +7,31 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- Navigation des chapitres (Vue) : les boutons sont créés à partir de data.json -->
+    <div id="navigation">
+      <nav aria-label="Chapitres">
+        <ol>
+          <li v-for="(chapter, index) in chapters" :key="chapter.id">
+            <button
+              type="button"
+              :class="{ actif: index === activeChapterIndex }"
+              :aria-current="index === activeChapterIndex ? 'step' : null"
+              @click="goTo(chapter.id)"
+            >
+              {{ chapter.titre }}
+            </button>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
     <div class="progression" aria-hidden="true"></div>
     <div class="terre" aria-hidden="true"></div>
     <div class="terre_avant" aria-hidden="true"></div>
     <main id="recit"></main>
+
+    <!-- Vue (doit être chargé, comme GSAP, avant que main.js s'exécute) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
     <!-- type="module" : main.js peut importer les fichiers des chapitres -->
     <script type="module" src="js/main.js"></script>
