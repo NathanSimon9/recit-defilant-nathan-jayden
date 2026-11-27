@@ -1,11 +1,7 @@
 // Chapitre 2 : une enfant extraordinaire
 
 export function createMedia(chapter) {
-  // Les 110 images de l'animation : on crée les <img> avec une boucle
-  // (comme le rideau du chapitre 1) au lieu de les écrire à la main.
-  // padStart(3, "0") transforme 0 en "000", 7 en "007", 42 en "042".
-  // style="--i: ..." donne à chaque image son numéro (comme --rideau-scale au chapitre 1) :
-  // le CSS s'en sert pour savoir QUAND l'afficher.
+ 
   const spriteFrames = Array.from({ length: 110 }, (_, i) => {
     const index = String(i).padStart(3, "0");
     return `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/spritesheet/spritesheet${index}.webp" alt="">`;
