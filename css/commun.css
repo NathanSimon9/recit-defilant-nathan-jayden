@@ -57,3 +57,50 @@ html.ch01-background-pinned {
   }
   
 }
+
+/* ------------------------------------------------------------------
+   Navigation des chapitres (Vue) : barre fixe en haut de la page
+   ------------------------------------------------------------------ */
+#navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;                            /* au-dessus des titres (20) et de la terre (12) */
+  padding: 0.6rem 1rem;
+  background: rgba(240, 228, 205, 0.85);  /* papier, un peu transparent */
+  box-shadow: 0 0.2rem 1rem rgba(80, 60, 30, 0.15);
+}
+
+#navigation ol {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;                       /* petit écran : on peut glisser la barre */
+}
+
+#navigation button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #3f642f;
+  font-family: Georgia, serif;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#navigation button:hover,
+#navigation button:focus-visible {
+  border-bottom-color: #3f642f;
+}
+
+/* Le chapitre affiché en ce moment */
+#navigation button.actif {
+  border-bottom-color: #3f642f;
+  font-weight: 700;
+}
