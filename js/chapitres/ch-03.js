@@ -11,11 +11,13 @@ export function createMedia(chapter) {
       <span class="ch03-titre-fr">Les cinq prétendants</span>
     </h3>
     <div class="ch03-scene" role="img" aria-label="Les cinq prétendants devant Kiyo">
-      <img class="ch03-background" src="documentation/medias/background_ch-3.png" alt="">
-      <img class="ch03-personnage ch03-fille-jeune" src="documentation/medias/fille_jeune.png" alt="Kiyo jeune">
-      <img class="ch03-personnage ch03-garcon-jeune" src="documentation/medias/garcon_jeune.png" alt="Shin jeune">
-      <img class="ch03-personnage ch03-fille-adulte" src="documentation/medias/fille_adulte.png" alt="Kiyo adulte">
-      <img class="ch03-personnage ch03-garcon-adulte" src="documentation/medias/garcon_adulte.png" alt="Shin adulte">
+      <img class="ch03-background" src="documentation/medias/chap-03/background_ch-3.png" alt="">
+      <img class="ch03-personnage ch03-fille-jeune" src="documentation/medias/chap-03/fille_jeune.png" alt="Kiyo jeune">
+      <img class="ch03-personnage ch03-garcon-jeune" src="documentation/medias/chap-03/garcon_jeune.png" alt="Shin jeune">
+      <img class="ch03-personnage ch03-fille-adulte" src="documentation/medias/chap-03/fille_adulte.png" alt="Kiyo adulte">
+      <img class="ch03-personnage ch03-garcon-adulte" src="documentation/medias/chap-03/garcon_adulte.png" alt="Shin adulte">
+      <img class="ch03-pretendants" src="documentation/medias/chap-03/5_pretendant.png" alt="Les cinq prétendants">
+      <img class="ch03-cinq-gars" src="documentation/medias/chap-03/5_gars.png" alt="Les cinq prétendants">
       <div class="foret"></div>
     </div>
   `;
@@ -56,6 +58,8 @@ export function animate(section, chapter) {
       scale: 1.04,
       filter: "blur(16px)",
     });
+    gsap.set(q(".ch03-pretendants"), { opacity: 0 });
+    gsap.set(q(".ch03-cinq-gars"), { opacity: 0 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -101,6 +105,28 @@ export function animate(section, chapter) {
         scale: 1,
         filter: "blur(0px)",
         duration: 3,
-      }, "morph-adultes");
+      }, "morph-adultes")
+      .to(q(".ch03-fille-adulte, .ch03-garcon-adulte"), {
+        opacity: 0,
+        duration: 1,
+      }, "sortie-personnages")
+      .to(q(".ch03-background"), {
+        opacity: 0,
+        duration: 1,
+      }, "sortie-personnages")
+      .to(q(".ch03-pretendants"), {
+        opacity: 1,
+        duration: 3,
+        ease: "power2.out",
+      })
+      .to(q(".ch03-pretendants"), {
+        opacity: 0,
+        duration: 2,
+      }, "apparition-cinq-gars")
+      .to(q(".ch03-cinq-gars"), {
+        opacity: 1,
+        duration: 2,
+        ease: "power2.out",
+      }, "apparition-cinq-gars");
   });
 }

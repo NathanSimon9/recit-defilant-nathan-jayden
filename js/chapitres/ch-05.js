@@ -1,10 +1,9 @@
-
 // Chapitre 3 : responsable, Prénom
 
 const MOON_URL = "https://www.cyclecalcs.com/v2/moon";
 
 const MOON_IMAGE = new URL(
-  "../../documentation/medias/lune.png",
+  "../../documentation/medias/chap-05/lune.png",
   import.meta.url
 ).href;
 
