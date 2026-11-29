@@ -4,7 +4,7 @@ html {
     padding: 0;
     width: 100vw;
     box-shadow: 2px 3px 20px black, 0 0 130px #8a4d0f inset;
-  background:url(../documentation/medias/clean-gray-paper.webp);
+    background:url(../documentation/medias/commun/clean-gray-paper.webp);
     background-color: #EDE6D6;
     background-attachment: scroll;
     filter: sepia(20%) contrast(110%) brightness(95%);
@@ -17,7 +17,7 @@ html.ch01-background-pinned {
 .terre_avant {
   position: fixed;
   inset: 0;
-  background:url(../documentation/medias/terre_avant.webp);
+  background:url(../documentation/medias/commun/terre_avant.webp);
   z-index: 12;
   background-repeat: no-repeat;
   background-position: calc(100% + 600px) calc(100% + 300px);
@@ -26,7 +26,7 @@ html.ch01-background-pinned {
 .terre {
   position: fixed;
   inset: 0;
-  background:url(../documentation/medias/terre.webp) ;
+  background:url(../documentation/medias/commun/terre.webp) ;
   z-index: 8;
   background-repeat: no-repeat;
   background-position: calc(100% + 600px) calc(100% + 300px);
@@ -35,7 +35,7 @@ html.ch01-background-pinned {
 .progression {
   position: fixed;
   inset: 0;
-  background:url(../documentation/medias/Bambo_decouper.webp) ;
+  background:url(../documentation/medias/chap-01/Bambo_decouper.webp) ;
   opacity: 90%;
   z-index: 9;
   background-repeat: repeat-y;
@@ -66,7 +66,7 @@ html.ch01-background-pinned {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 30;                            /* au-dessus des titres (20) et de la terre (12) */
+  z-index: 100;                            /* au-dessus des titres (20) et de la terre (12) */
   padding: 0.6rem 1rem;
   background: rgba(240, 228, 205, 0.85);  /* papier, un peu transparent */
   box-shadow: 0 0.2rem 1rem rgba(80, 60, 30, 0.15);

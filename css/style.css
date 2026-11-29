@@ -2,9 +2,9 @@
 @import url("commun.css");
 @import url("chapitre/ch-01.css");
 @import url("chapitre/ch-02.css");
-@import url("chapitres/ch-03.css");
-@import url("chapitres/ch-04.css");
-@import url("chapitres/ch-05.css");
-@import url("chapitres/ch-06.css");
-@import url("chapitres/ch-07.css");
+@import url("chapitre/ch-03.css");
+@import url("chapitre/ch-04.css");
+@import url("chapitre/ch-05.css");
+@import url("chapitre/ch-06.css");
+@import url("chapitre/ch-07.css");
 /* ... un @import par chapitre */
