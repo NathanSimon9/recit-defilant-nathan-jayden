@@ -188,8 +188,11 @@ html.ch03-background-pinned {
 .ch03-rouleau-2 {
   top: 42%;
   left: 50%;
-  width: min(20%, 24rem);
-  padding: 1.2rem 1.6rem;
+  width: min(15%, 18rem);              /* plus étroit : ne touche plus Kiyo ni Shin */
+  padding: 1rem 0.9rem;                /* moins de marge sur les côtés */
+  border-left-width: 0.5rem;           /* baguettes un peu plus fines */
+  border-right-width: 0.5rem;
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
   transform: translate(-50%, -50%);
 }
 
