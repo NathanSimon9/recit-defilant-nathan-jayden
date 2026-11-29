@@ -54,8 +54,8 @@
 }
 .ch03-fille-jeune {
   height: 120%;
-  /* moins lumineuse : 1 = normal, 0.85 = 15 % plus sombre */
-  filter: brightness(0) contrast(1) saturate(1.1) drop-shadow(0 0 1.2rem rgba(120, 85, 50, 0.35));
+  /* moins lumineuse : 1 = normal, 0.85 = 15 % plus sombre (0 = complètement noire !) */
+  filter: brightness(0.85) contrast(1) saturate(1.1) drop-shadow(0 0 1.2rem rgba(120, 85, 50, 0.35));
 }
 
 .ch03-fille-jeune,
@@ -77,7 +77,7 @@
   margin: 0;
   padding: 2rem;
   color: #6f4938;
-  font-family: Georgia, serif;
+  font-family: var(--police-titre);
   font-size: clamp(4rem, 12vw, 11rem);
   font-weight: 700;
   line-height: 1;
@@ -137,4 +137,92 @@ html.ch03-background-pinned {
   object-position: center;
   opacity: 0;
   pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Les rouleaux de papier (emaki) qui portent le texte de ce chapitre
+   - fond de papier (la même texture que la page) : toujours lisible
+   - deux baguettes de bois à gauche et à droite, comme un vrai rouleau
+   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   ------------------------------------------------------------------ */
+.ch03-rouleau {
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  padding: 1.2rem 2.8rem;
+  background-color: #f3ead6;
+  background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
+  background-size: cover;
+  border-left: 0.7rem solid #6f4938;   /* baguette de bois */
+  border-right: 0.7rem solid #6f4938;  /* baguette de bois */
+  border-radius: 0.3rem;
+  box-shadow: 0 0.4rem 1.5rem rgba(80, 55, 35, 0.3);
+  color: #3a2a1f;
+  font-family: var(--police-recit);
+  font-size: clamp(1.1rem, 1.8vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ch03-rouleau p {
+  margin: 0;
+}
+
+/* Un peu d'espace entre deux phrases d'un même rouleau */
+.ch03-rouleau .ch03-ligne + .ch03-ligne {
+  margin-top: 0.4rem;
+}
+
+
+/* Image 1 (les enfants) : en haut au centre, au-dessus de leurs têtes */
+.ch03-rouleau-1 {
+  top: 4%;
+  left: 50%;
+  width: min(56%, 54rem);
+  transform: translateX(-50%);
+}
+
+/* Image 2 (Kiyo et Shin à 18 ans) : au centre, dans l'espace entre les deux */
+.ch03-rouleau-2 {
+  top: 42%;
+  left: 50%;
+  width: min(20%, 24rem);
+  padding: 1.2rem 1.6rem;
+  transform: translate(-50%, -50%);
+}
+
+/* Image 3 (les nobles arrivent) : centré, un peu plus bas que le bord,
+   assez large pour que chaque phrase tienne sur une ligne
+   (il reste au-dessus des chapeaux des nobles) */
+.ch03-rouleau-3 {
+  top: 6%;
+  left: 50%;
+  width: min(62%, 60rem);
+  transform: translateX(-50%);
+}
+
+/* Image 4 (les cinq nobles) : en bas, sur toute la largeur */
+.ch03-rouleau-4 {
+  bottom: 4%;
+  left: 50%;
+  width: min(86%, 84rem);
+  transform: translateX(-50%);
+}
+
+/* La liste des épreuves : sur une ligne qui passe à la ligne si besoin,
+   séparées par un petit point */
+.ch03-epreuves {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.6rem;
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+.ch03-epreuves .ch03-ligne::before {
+  content: "· ";
+  color: #6f4938;
 }
