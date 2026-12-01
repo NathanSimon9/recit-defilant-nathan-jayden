@@ -10,29 +10,74 @@ export function createMedia(chapter) {
     </h3>
 
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
-    <div class="ch04-scene" role="img" aria-label="Kiyo refuse l'empereur, puis rentre avec Shin">
+    <div class="ch04-scene" role="img" aria-label="Kiyo refuse le Mikado, puis rentre avec Shin">
 
-      <!-- Les 3 scènes, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant.
-           ⚠️ Colle le chemin de tes images dans les src="" (ex. documentation/medias/chap4_scene1.png) -->
+      <!-- Les 5 scènes, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
+      <!-- Scène 1 : le Mikado de Kyoto vient au village -->
+      <img class="ch04-image ch04-scene-1" src="documentation/medias/chap-04/chap4_scene1.webp" alt="">
+      <!-- Scène 2 : l'aura mauve -->
+      <img class="ch04-image ch04-scene-2" src="documentation/medias/chap-04/chap4_scene2.webp" alt="">
+      <!-- Scène 2 bis : l'empereur repart à toute vitesse dans son carrosse -->
+      <img class="ch04-image ch04-scene-depart" src="documentation/medias/chap-04/chap4_scene2_depart.webp" alt="">
+      <!-- Scène 3 : la feuille rouge sous l'érable -->
+      <img class="ch04-image ch04-scene-3" src="documentation/medias/chap-04/chap4_scene3.webp" alt="">
+      <!-- Scène 4 : les ombres sur le chemin -->
+      <img class="ch04-image ch04-scene-4" src="documentation/medias/chap-04/chap4_scene4.webp" alt="">
+      <!-- Scène 5 : le trésor sur la véranda -->
+      <img class="ch04-image ch04-scene-5" src="documentation/medias/chap-04/chap4_scene5.webp" alt="">
 
-      <!-- Scène 1 : Kiyo refuse l'empereur -->
-      <img class="ch04-image ch04-scene-1" src="" alt="">
-      <!-- Scène 2 : sous l'érable rouge, elle retire une feuille des cheveux de Shin -->
-      <img class="ch04-image ch04-scene-2" src="" alt="">
-      <!-- Scène 3 : ils rentrent par le chemin le plus long -->
-      <img class="ch04-image ch04-scene-3" src="" alt="">
+      <!-- Les textes sont sur des rouleaux de papier (classe « ch04-rouleau », style dans ch-04.css) ;
+           chaque phrase (.ch04-ligne) apparaît l'une après l'autre.
+           Quand un texte est long, il est coupé en plusieurs rouleaux (a, b, c) au même endroit. -->
 
-      <!-- Les textes sont sur des rouleaux de papier (classe « rouleau », style dans commun.css) ;
-           chaque phrase (.rouleau-ligne) apparaît l'une après l'autre.
-           ⚠️ Remplace ces textes par ceux de ton histoire quand tu les auras. -->
-      <div class="rouleau ch04-texte-1">
-        <p class="rouleau-ligne">Kiyo refusa même l’empereur.</p>
+      <!-- Scène 1 : en haut, au centre, dans le ciel -->
+      <div class="ch04-rouleau ch04-texte-1 ch04-texte-1a">
+        <p class="ch04-ligne">La rumeur de la beauté de Kiyo traversa les montagnes jusqu’à Kyoto, la capitale impériale.</p>
+        <p class="ch04-ligne">Le Mikado lui-même, l’empereur que l’on disait descendant de la déesse du Soleil, vint au village.</p>
       </div>
-      <div class="rouleau ch04-texte-2">
-        <p class="rouleau-ligne">Sous l’érable rouge, elle retira une feuille des cheveux de Shin.</p>
+      <div class="ch04-rouleau ch04-texte-1 ch04-texte-1b">
+        <p class="ch04-ligne">Il apportait des soies, des laques et la promesse d’une vie au palais.</p>
+        <p class="ch04-ligne">Kiyo s’inclina doucement et refusa.</p>
       </div>
-      <div class="rouleau ch04-texte-3">
-        <p class="rouleau-ligne">Ils rentrèrent par le chemin le plus long, sans rien dire.</p>
+
+      <!-- Scène 2 : en haut, au centre, au-dessus des personnages -->
+      <div class="ch04-rouleau ch04-texte-2 ch04-texte-2a">
+        <p class="ch04-ligne">Alors l’empereur voulut l’emmener de force et lui saisit la main.</p>
+        <p class="ch04-ligne">Le visage de Kiyo changea aussitôt : la douceur disparut de ses traits, et une colère froide se lut dans son regard.</p>
+      </div>
+      <div class="ch04-rouleau ch04-texte-2 ch04-texte-2b">
+        <p class="ch04-ligne">Une faible aura mauve s’éleva autour d’elle, comme une brume de lune.</p>
+        <p class="ch04-ligne">Le Mikado devint pâle. Il lâcha sa main, recula d’un pas et comprit qu’elle n’appartenait pas à ce monde.</p>
+      </div>
+      <!-- Scène 2 bis (le départ de l'empereur) : même endroit, en haut au centre -->
+      <div class="ch04-rouleau ch04-texte-2 ch04-texte-2c">
+        <p class="ch04-ligne">Il repartit sans un mot, en laissant ses présents derrière lui.</p>
+        <p class="ch04-ligne">Sous l’érable rouge, Shin avait tout vu.</p>
+      </div>
+
+      <!-- Scène 3 : à gauche, dans l'espace libre à côté de Shin -->
+      <div class="ch04-rouleau ch04-texte-3 ch04-texte-3a">
+        <p class="ch04-ligne">Le soir venu, Shin taillait un bout de bois sans lever les yeux.</p>
+        <p class="ch04-ligne">Kiyo vint s’asseoir près de lui et retira une feuille rouge prise dans ses cheveux.</p>
+      </div>
+      <div class="ch04-rouleau ch04-texte-3 ch04-texte-3b">
+        <p class="ch04-ligne">Elle ne la laissa pas tomber : elle la glissa dans sa manche, comme on garde quelque chose de précieux.</p>
+      </div>
+
+      <!-- Scène 4 : texte simple, sans parchemin, dans le grand ciel du couchant -->
+      <p class="ch04-texte ch04-texte-4">
+        Ils rentrèrent par le chemin le plus long, sans un mot, un pas d’écart entre eux. Mais sur le sol, leurs ombres allongées par le couchant se touchaient.
+      </p>
+
+      <!-- Scène 5 : en haut à gauche, sur le mur vide -->
+      <div class="ch04-rouleau ch04-texte-5 ch04-texte-5a">
+        <p class="ch04-ligne">Le lendemain matin, Ume trouva les soies de l’empereur pliées dans un coin, intactes.</p>
+      </div>
+      <div class="ch04-rouleau ch04-texte-5 ch04-texte-5b">
+        <p class="ch04-ligne">Sur la véranda, au bout de la petite collection de trésors de Shin, après la fleur séchée, le caillou lisse, la pomme de pin et la grue de papier, une feuille rouge était posée, bien à plat.</p>
+      </div>
+      <div class="ch04-rouleau ch04-texte-5 ch04-texte-5c">
+        <p class="ch04-ligne">Ume sourit. Elle avait compris.</p>
       </div>
     </div>
   `;
@@ -66,16 +111,16 @@ export function animate(section, chapter) {
     gsap.set(q(".ch04-titre-jp"), { opacity: 1, filter: "blur(0px)" });
     gsap.set(q(".ch04-titre-fr"), { opacity: 0, filter: "blur(20px)" });
     // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
-    gsap.set(q(".rouleau"), { scaleX: 0, transformOrigin: "left center" });
+    gsap.set(q(".ch04-rouleau"), { scaleX: 0, transformOrigin: "left center" });
     // Les lignes de texte sont cachées et un peu plus bas
-    gsap.set(q(".rouleau-ligne"), { opacity: 0, y: 12 });
+    gsap.set(q(".ch04-ligne"), { opacity: 0, y: 12 });
 
     // --- La timeline liée au défilement ---
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch04-scene"),
         start: "top top",
-        end: "+=1200%",
+        end: "+=2400%",            // plus long qu'avant : 6 images et plus de texte
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -85,7 +130,7 @@ export function animate(section, chapter) {
       },
     });
 
-    // ----- ÉTAPE 1 : le titre apparaît, passe au français, puis disparaît -----
+    // ----- TITRE : il apparaît, passe au français, puis disparaît -----
     tl.from(q(".ch04-intro-title"), { opacity: 0, duration: 3 })
       .to(q(".ch04-intro-title"), { opacity: 1, duration: 4 })                 // pause en japonais
       .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
@@ -93,36 +138,90 @@ export function animate(section, chapter) {
       .to(q(".ch04-intro-title"), { opacity: 1, duration: 8 })                 // pause en français
       .to(q(".ch04-intro-title"), { opacity: 0, duration: 3 })
 
-      // ----- ÉTAPE 2 : SCÈNE 1 (Kiyo refuse l'empereur) -----
+      // ----- SCÈNE 1 : le Mikado de Kyoto -----
       .to(q(".ch04-scene-1"), { opacity: 1, duration: 8 })
-      .to(q(".ch04-texte-1"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch04-texte-1 .rouleau-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-1"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
-      .to(q(".ch04-texte-1 .rouleau-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-1"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-1a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-1a .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-1a"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-1a .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-1a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      // Deuxième rouleau, au même endroit : il se déplie quand on continue de défiler
+      .to(q(".ch04-texte-1b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-1b .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-1b"), { scaleX: 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-1b .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-1b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- ÉTAPE 3 : SCÈNE 2 (l'érable rouge) -----
+      // ----- SCÈNE 2 : l'aura mauve -----
       // La scène 1 disparaît pendant que la scène 2 apparaît (même étiquette = en même temps)
       .add("scene-2")
       .to(q(".ch04-scene-1"), { autoAlpha: 0, duration: 2 }, "scene-2")
       .to(q(".ch04-scene-2"), { opacity: 1, duration: 2 }, "scene-2")
-      .to(q(".ch04-texte-2"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch04-texte-2 .rouleau-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-2"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
-      .to(q(".ch04-texte-2 .rouleau-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-2"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-2a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-2a .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-2a"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-2a .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-2a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-2b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-2b .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-2b"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-2b .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-2b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- ÉTAPE 4 : SCÈNE 3 (le chemin le plus long) -----
+      // ----- SCÈNE 2 bis : l'empereur repart à toute vitesse -----
+      .add("scene-depart")
+      .to(q(".ch04-scene-2"), { autoAlpha: 0, duration: 2 }, "scene-depart")
+      .to(q(".ch04-scene-depart"), { opacity: 1, duration: 2 }, "scene-depart")
+      .to(q(".ch04-texte-2c"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-2c .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-2c"), { scaleX: 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-2c .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-2c"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+
+      // ----- SCÈNE 3 : la feuille rouge -----
       .add("scene-3")
-      .to(q(".ch04-scene-2"), { autoAlpha: 0, duration: 2 }, "scene-3")
+      .to(q(".ch04-scene-depart"), { autoAlpha: 0, duration: 2 }, "scene-3")
       .to(q(".ch04-scene-3"), { opacity: 1, duration: 2 }, "scene-3")
-      .to(q(".ch04-texte-3"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch04-texte-3 .rouleau-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-3"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
-      .to(q(".ch04-texte-3 .rouleau-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-3"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-3a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-3a .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-3a"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3a .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-3a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-3b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-3b .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-3b"), { scaleX: 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3b .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-3b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- FIN : la scène 3 reste un peu avant le chapitre suivant -----
-      .to(q(".ch04-scene-3"), { opacity: 1, duration: 2 });
+      // ----- SCÈNE 4 : les ombres (texte simple : fondu, pause, fondu) -----
+      .add("scene-4")
+      .to(q(".ch04-scene-3"), { autoAlpha: 0, duration: 2 }, "scene-4")
+      .to(q(".ch04-scene-4"), { opacity: 1, duration: 2 }, "scene-4")
+      .to(q(".ch04-texte-4"), { opacity: 1, duration: 2 })
+      .to(q(".ch04-texte-4"), { opacity: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-4"), { opacity: 0, duration: 2 })
+
+      // ----- SCÈNE 5 : le trésor sur la véranda -----
+      .add("scene-5")
+      .to(q(".ch04-scene-4"), { autoAlpha: 0, duration: 2 }, "scene-5")
+      .to(q(".ch04-scene-5"), { opacity: 1, duration: 2 }, "scene-5")
+      .to(q(".ch04-texte-5a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-5a .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-5a"), { scaleX: 1, duration: 4 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5a .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-5a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-5b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-5b .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-5b"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5b .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-5b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-5c"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-5c .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-5c"), { scaleX: 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5c .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-5c"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+
+      // ----- FIN : la scène 5 reste un peu avant le chapitre suivant -----
+      .to(q(".ch04-scene-5"), { opacity: 1, duration: 2 });
   });
 }
