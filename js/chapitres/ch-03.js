@@ -18,6 +18,43 @@ export function createMedia(chapter) {
       <img class="ch03-personnage ch03-garcon-adulte" src="documentation/medias/chap-03/garcon_adulte.png" alt="Shin adulte">
       <img class="ch03-pretendants" src="documentation/medias/chap-03/5_pretendant.png" alt="Les cinq prétendants">
       <img class="ch03-cinq-gars" src="documentation/medias/chap-03/5_gars.png" alt="Les cinq prétendants">
+
+      <!-- Les textes sont sur des rouleaux de papier (classe « ch03-rouleau », style dans ch-03.css) ;
+           chaque ligne (.ch03-ligne) apparaît l'une après l'autre. -->
+
+      <!-- Image 1 : les enfants face à face (en haut, au-dessus de leurs têtes) -->
+      <div class="ch03-rouleau ch03-rouleau-1">
+        <p class="ch03-ligne">Les saisons passèrent, et les deux enfants grandirent côte à côte.</p>
+      </div>
+
+      <!-- Image 2 : Kiyo et Shin à 18 ans (au centre, entre les deux) -->
+      <div class="ch03-rouleau ch03-rouleau-2 ch03-rouleau-2a">
+        <p class="ch03-ligne">À dix-huit ans, Kiyo était devenue si belle</p>
+        <p class="ch03-ligne">que sa réputation traversa tout le pays.</p>
+      </div>
+      <!-- Toujours l'image 2 : la suite, sur Shin, au même endroit -->
+      <div class="ch03-rouleau ch03-rouleau-2 ch03-rouleau-2b">
+        <p class="ch03-ligne">Shin, lui, était devenu un jeune homme fort et doux, qui coupait le bambou avec son père.</p>
+      </div>
+
+      <!-- Image 3 : les nobles arrivent chez Kiyo (en haut à droite, dans le ciel) -->
+      <div class="ch03-rouleau ch03-rouleau-3">
+        <p class="ch03-ligne">Des hommes venaient de loin pour l’apercevoir.</p>
+        <p class="ch03-ligne">Un jour, cinq nobles riches et puissants vinrent demander sa main.</p>
+      </div>
+
+      <!-- Image 4 : les cinq nobles et leurs cadeaux (en bas, sur toute la largeur) -->
+      <div class="ch03-rouleau ch03-rouleau-4">
+        <p class="ch03-ligne">Pour les décourager, elle leur donna des épreuves impossibles :</p>
+        <p class="ch03-epreuves">
+          <span class="ch03-ligne">le bol de pierre de Bouddha</span>
+          <span class="ch03-ligne">une branche aux fruits de perles</span>
+          <span class="ch03-ligne">une robe en peau de rat de feu</span>
+          <span class="ch03-ligne">le joyau du cou d’un dragon</span>
+          <span class="ch03-ligne">le coquillage d’une hirondelle</span>
+        </p>
+      </div>
+
       <div class="foret"></div>
     </div>
   `;
@@ -60,12 +97,16 @@ export function animate(section, chapter) {
     });
     gsap.set(q(".ch03-pretendants"), { opacity: 0 });
     gsap.set(q(".ch03-cinq-gars"), { opacity: 0 });
+    // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
+    gsap.set(q(".ch03-rouleau"), { scaleX: 0, transformOrigin: "left center" });
+    // Les lignes de texte sont cachées et un peu plus bas
+    gsap.set(q(".ch03-ligne"), { opacity: 0, y: 12 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch03-scene"),
         start: "top top",
-        end: "+=600%",
+        end: "+=1400%",
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -94,6 +135,13 @@ export function animate(section, chapter) {
         opacity: 1,
         duration: 2,
       })
+
+      // ----- ROULEAU 1 : les enfants grandissent -----
+      .to(q(".ch03-rouleau-1"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.6 })
+      .to(q(".ch03-rouleau-1"), { scaleX: 1, duration: 5 })                          // pause : le temps de lire
+      .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-1"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule vers la droite
       .to(q(".ch03-fille-jeune, .ch03-garcon-jeune"), {
         opacity: 0,
         scale: 1.04,
@@ -106,6 +154,20 @@ export function animate(section, chapter) {
         filter: "blur(0px)",
         duration: 3,
       }, "morph-adultes")
+
+      // ----- ROULEAU 2 : Kiyo à dix-huit ans -----
+      .to(q(".ch03-rouleau-2a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.6 })
+      .to(q(".ch03-rouleau-2a"), { scaleX: 1, duration: 5 })                          // pause
+      .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-2a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+
+      // ----- ROULEAU 2b : ce que Shin est devenu (même endroit) -----
+      .to(q(".ch03-rouleau-2b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch03-rouleau-2b"), { scaleX: 1, duration: 6 })                         // pause
+      .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-2b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
       .to(q(".ch03-fille-adulte, .ch03-garcon-adulte"), {
         opacity: 0,
         duration: 1,
@@ -119,6 +181,13 @@ export function animate(section, chapter) {
         duration: 3,
         ease: "power2.out",
       })
+
+      // ----- ROULEAU 3 : les nobles arrivent -----
+      .to(q(".ch03-rouleau-3"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch03-rouleau-3"), { scaleX: 1, duration: 6 })                          // pause
+      .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-3"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
       .to(q(".ch03-pretendants"), {
         opacity: 0,
         duration: 2,
@@ -127,6 +196,13 @@ export function animate(section, chapter) {
         opacity: 1,
         duration: 2,
         ease: "power2.out",
-      }, "apparition-cinq-gars");
+      }, "apparition-cinq-gars")
+
+      // ----- ROULEAU 4 : les épreuves impossibles, une par une -----
+      .to(q(".ch03-rouleau-4"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 1.2 })   // chaque épreuve arrive à son tour
+      .to(q(".ch03-rouleau-4"), { scaleX: 1, duration: 8 })                          // pause plus longue : la fin du chapitre
+      .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-4"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" });
   });
 }
