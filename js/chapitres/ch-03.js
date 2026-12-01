@@ -10,14 +10,84 @@ export function createMedia(chapter) {
       <span class="ch03-titre-jp" lang="ja">五人の求婚者</span>
       <span class="ch03-titre-fr">Les cinq prétendants</span>
     </h3>
-    <div class="ch03-scene" role="img" aria-label="Les cinq prétendants devant Kiyo">
+    <div class="ch03-scene" role="img" aria-label="Kiyo et Shin face aux prétendants, puis au bord de la rivière">
       <img class="ch03-background" src="documentation/medias/chap-03/background_ch-3.png" alt="">
       <img class="ch03-personnage ch03-fille-jeune" src="documentation/medias/chap-03/fille_jeune.png" alt="Kiyo jeune">
       <img class="ch03-personnage ch03-garcon-jeune" src="documentation/medias/chap-03/garcon_jeune.png" alt="Shin jeune">
       <img class="ch03-personnage ch03-fille-adulte" src="documentation/medias/chap-03/fille_adulte.png" alt="Kiyo adulte">
       <img class="ch03-personnage ch03-garcon-adulte" src="documentation/medias/chap-03/garcon_adulte.png" alt="Shin adulte">
       <img class="ch03-pretendants" src="documentation/medias/chap-03/5_pretendant.png" alt="Les cinq prétendants">
-      <img class="ch03-cinq-gars" src="documentation/medias/chap-03/5_gars.png" alt="Les cinq prétendants">
+      <img class="ch03-noble ch03-noble-jaune" src="documentation/medias/chap-03/jaune.png" alt="">
+      <img class="ch03-noble ch03-noble-mauve" src="documentation/medias/chap-03/mauve.png" alt="">
+      <img class="ch03-noble ch03-noble-rouge" src="documentation/medias/chap-03/rouge.png" alt="">
+      <img class="ch03-noble ch03-noble-verte" src="documentation/medias/chap-03/verte.png" alt="">
+      <img class="ch03-noble ch03-noble-bleu" src="documentation/medias/chap-03/bleu.png" alt="">
+      <img class="ch03-riviere ch03-riviere-seule" src="documentation/medias/chap-03/riviere_seul.png" alt="">
+      <img class="ch03-riviere ch03-riviere-ensemble" src="documentation/medias/chap-03/riviere_enssemble.png" alt="">
+
+      <!-- Les textes sont sur des rouleaux de papier (classe « ch03-rouleau », style dans ch-03.css) ;
+           chaque ligne (.ch03-ligne) apparaît l'une après l'autre. -->
+
+      <!-- Image 1 : les enfants face à face (en haut, au-dessus de leurs têtes) -->
+      <div class="ch03-rouleau ch03-rouleau-1">
+        <p class="ch03-ligne">Les saisons passèrent, et les deux enfants grandirent côte à côte.</p>
+      </div>
+
+      <!-- Image 2 : Kiyo et Shin à 18 ans (au centre, entre les deux) -->
+      <div class="ch03-rouleau ch03-rouleau-2 ch03-rouleau-2a">
+        <p class="ch03-ligne">À dix-huit ans, Kiyo était devenue si belle</p>
+        <p class="ch03-ligne">que sa réputation traversa tout le pays.</p>
+      </div>
+      <!-- Toujours l'image 2 : la suite, sur Shin, au même endroit -->
+      <div class="ch03-rouleau ch03-rouleau-2 ch03-rouleau-2b">
+        <p class="ch03-ligne">Shin, lui, était devenu un jeune homme fort et doux, qui coupait le bambou avec son père.</p>
+      </div>
+
+      <!-- Image 3 : les nobles arrivent chez Kiyo (en haut à droite, dans le ciel) -->
+      <div class="ch03-rouleau ch03-rouleau-3">
+        <p class="ch03-ligne">Des hommes venaient de loin pour l’apercevoir.</p>
+        <p class="ch03-ligne">Un jour, cinq nobles riches et puissants vinrent demander sa main.</p>
+      </div>
+
+      <!-- Image 4 : les cinq nobles et leurs cadeaux (en bas, sur toute la largeur) -->
+      <div class="ch03-rouleau ch03-rouleau-4">
+        <p class="ch03-ligne">Pour les décourager, elle leur donna des épreuves impossibles :</p>
+        <p class="ch03-epreuves">
+          <span class="ch03-epreuve">
+            <img class="ch03-objet" src="documentation/medias/chap-03/bol.png" alt="">
+            <span class="ch03-epreuve-texte">le bol de pierre de Bouddha</span>
+          </span>
+          <span class="ch03-epreuve">
+            <img class="ch03-objet" src="documentation/medias/chap-03/branche.png" alt="">
+            <span class="ch03-epreuve-texte">une branche aux fruits de perles</span>
+          </span>
+          <span class="ch03-epreuve">
+            <img class="ch03-objet" src="documentation/medias/chap-03/robe.png" alt="">
+            <span class="ch03-epreuve-texte">une robe en peau de rat de feu</span>
+          </span>
+          <span class="ch03-epreuve">
+            <img class="ch03-objet" src="documentation/medias/chap-03/joyaux.png" alt="">
+            <span class="ch03-epreuve-texte">le joyau du cou d’un dragon</span>
+          </span>
+          <span class="ch03-epreuve">
+            <img class="ch03-objet" src="documentation/medias/chap-03/coquillage.png" alt="">
+            <span class="ch03-epreuve-texte">le coquillage d’une hirondelle</span>
+          </span>
+        </p>
+      </div>
+
+      <div class="ch03-rouleau-position-riviere">
+        <div class="ch03-rouleau ch03-rouleau-5">
+          <p class="ch03-ligne">Kiyo se rendit au bord de la rivière.</p>
+        </div>
+      </div>
+
+      <div class="ch03-rouleau-position-riviere">
+        <div class="ch03-rouleau ch03-rouleau-6">
+          <p class="ch03-ligne">Elle confia à Shin qu’aucun des prétendants ne la connaissait vraiment.</p>
+        </div>
+      </div>
+
       <div class="foret"></div>
     </div>
   `;
@@ -59,13 +129,19 @@ export function animate(section, chapter) {
       filter: "blur(16px)",
     });
     gsap.set(q(".ch03-pretendants"), { opacity: 0 });
-    gsap.set(q(".ch03-cinq-gars"), { opacity: 0 });
+    gsap.set(q(".ch03-noble"), { opacity: 0, y: "100vh" });
+    gsap.set(q(".ch03-riviere"), { opacity: 0 });
+    // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
+    gsap.set(q(".ch03-rouleau"), { scaleX: 0, transformOrigin: "left center" });
+    // Les lignes de texte sont cachées et un peu plus bas
+    gsap.set(q(".ch03-ligne"), { opacity: 0, y: 12 });
+    gsap.set(q(".ch03-epreuve"), { opacity: 0, y: 12 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch03-scene"),
         start: "top top",
-        end: "+=600%",
+        end: "+=1400%",
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -94,6 +170,13 @@ export function animate(section, chapter) {
         opacity: 1,
         duration: 2,
       })
+
+      // ----- ROULEAU 1 : les enfants grandissent -----
+      .to(q(".ch03-rouleau-1"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.6 })
+      .to(q(".ch03-rouleau-1"), { scaleX: 1, duration: 5 })                          // pause : le temps de lire
+      .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-1"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule vers la droite
       .to(q(".ch03-fille-jeune, .ch03-garcon-jeune"), {
         opacity: 0,
         scale: 1.04,
@@ -106,6 +189,20 @@ export function animate(section, chapter) {
         filter: "blur(0px)",
         duration: 3,
       }, "morph-adultes")
+
+      // ----- ROULEAU 2 : Kiyo à dix-huit ans -----
+      .to(q(".ch03-rouleau-2a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.6 })
+      .to(q(".ch03-rouleau-2a"), { scaleX: 1, duration: 5 })                          // pause
+      .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-2a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+
+      // ----- ROULEAU 2b : ce que Shin est devenu (même endroit) -----
+      .to(q(".ch03-rouleau-2b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch03-rouleau-2b"), { scaleX: 1, duration: 6 })                         // pause
+      .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-2b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
       .to(q(".ch03-fille-adulte, .ch03-garcon-adulte"), {
         opacity: 0,
         duration: 1,
@@ -119,14 +216,100 @@ export function animate(section, chapter) {
         duration: 3,
         ease: "power2.out",
       })
-      .to(q(".ch03-pretendants"), {
-        opacity: 0,
-        duration: 2,
-      }, "apparition-cinq-gars")
-      .to(q(".ch03-cinq-gars"), {
+
+      // ----- ROULEAU 3 : les nobles arrivent -----
+      .to(q(".ch03-rouleau-3"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch03-rouleau-3"), { scaleX: 1, duration: 6 })                          // pause
+      .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-3"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-pretendants"), { opacity: 0, duration: 2 }, "apparition-nobles")
+      .to(q(".ch03-background"), {
         opacity: 1,
         duration: 2,
         ease: "power2.out",
-      }, "apparition-cinq-gars");
+      }, "apparition-nobles")
+      .to(q(".ch03-noble-jaune"), {
+        opacity: 1,
+        y: 0,
+        duration: 2,
+        ease: "power2.out",
+      })
+      .to(q(".ch03-noble-mauve"), {
+        opacity: 1,
+        y: 0,
+        duration: 2,
+        ease: "power2.out",
+      })
+      .to(q(".ch03-noble-rouge"), {
+        opacity: 1,
+        y: 0,
+        duration: 2,
+        ease: "power2.out",
+      })
+      .to(q(".ch03-noble-verte"), {
+        opacity: 1,
+        y: 0,
+        duration: 2,
+        ease: "power2.out",
+      })
+      .to(q(".ch03-noble-bleu"), {
+        opacity: 1,
+        y: 0,
+        duration: 2,
+        ease: "power2.out",
+      })
+
+      // ----- ROULEAU 4 : les épreuves impossibles, une par une -----
+      .to(q(".ch03-rouleau-4"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 1, y: 0, duration: 1 })
+      .to(q(".ch03-epreuve"), { opacity: 1, y: 0, duration: 1, stagger: 1.2 })
+      .to(q(".ch03-rouleau-4"), { scaleX: 1, duration: 8 })                          // pause plus longue : la fin du chapitre
+      .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-4"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-noble"), {
+        y: "100vh",
+        duration: 1,
+        stagger: 1,
+        ease: "power2.in",
+      })
+      .to(q(".ch03-background, .ch03-personnage, .ch03-pretendants, .ch03-noble"), {
+        opacity: 0,
+        duration: 1.5,
+      }, "arrivee-riviere")
+      .to(q(".ch03-riviere-seule"), {
+        opacity: 1,
+        duration: 2,
+        ease: "power2.out",
+      }, "arrivee-riviere")
+      .to(q(".ch03-rouleau-5"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-5 .ch03-ligne"), { opacity: 1, y: 0, duration: 1 })
+      .to(q(".ch03-rouleau-5"), { scaleX: 1, duration: 5 })
+      .to(q(".ch03-rouleau-5 .ch03-ligne"), { opacity: 0, duration: 1 }, "transition-riviere-ensemble")
+      .to(q(".ch03-rouleau-5"), {
+        scaleX: 0,
+        transformOrigin: "right center",
+        duration: 1.5,
+        ease: "power2.inOut",
+      }, "transition-riviere-ensemble")
+      .to(q(".ch03-riviere-seule"), {
+        opacity: 0,
+        duration: 2,
+      }, "transition-riviere-ensemble")
+      .to(q(".ch03-riviere-ensemble"), {
+        opacity: 1,
+        duration: 2,
+        ease: "power2.out",
+      }, "transition-riviere-ensemble")
+      .to(q(".ch03-rouleau-6"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-6 .ch03-ligne"), { opacity: 1, y: 0, duration: 1 })
+      .to(q(".ch03-rouleau-6"), { scaleX: 1, duration: 6 })
+      .to(q(".ch03-rouleau-6 .ch03-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch03-rouleau-6"), {
+        scaleX: 0,
+        transformOrigin: "right center",
+        duration: 1.5,
+        ease: "power2.inOut",
+      });
   });
 }

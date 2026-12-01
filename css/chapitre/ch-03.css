@@ -54,8 +54,8 @@
 }
 .ch03-fille-jeune {
   height: 120%;
-  /* moins lumineuse : 1 = normal, 0.85 = 15 % plus sombre */
-  filter: brightness(0) contrast(1) saturate(1.1) drop-shadow(0 0 1.2rem rgba(120, 85, 50, 0.35));
+  /* moins lumineuse : 1 = normal, 0.85 = 15 % plus sombre (0 = complètement noire !) */
+  filter: brightness(0.85) contrast(1) saturate(1.1) drop-shadow(0 0 1.2rem rgba(120, 85, 50, 0.35));
 }
 
 .ch03-fille-jeune,
@@ -77,7 +77,7 @@
   margin: 0;
   padding: 2rem;
   color: #6f4938;
-  font-family: Georgia, serif;
+  font-family: var(--police-titre);
   font-size: clamp(4rem, 12vw, 11rem);
   font-weight: 700;
   line-height: 1;
@@ -115,7 +115,8 @@ html.ch03-background-pinned {
   opacity: 0;
 }
 
-.ch03-pretendants {
+.ch03-pretendants,
+.ch03-noble {
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -125,9 +126,26 @@ html.ch03-background-pinned {
   object-position: center;
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
-.ch03-cinq-gars {
+.ch03-noble-mauve {
+  left: -40%;
+}
+
+.ch03-noble-rouge {
+  left: -23%;
+}
+
+.ch03-noble-verte {
+  left: 15%;
+}
+
+.ch03-noble-bleu {
+  left: 50%;
+}
+
+.ch03-riviere {
   position: absolute;
   inset: 0;
   z-index: 4;
@@ -137,4 +155,144 @@ html.ch03-background-pinned {
   object-position: center;
   opacity: 0;
   pointer-events: none;
+  will-change: opacity;
+}
+
+.ch03-riviere-ensemble {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------
+   Les rouleaux de papier (emaki) qui portent le texte de ce chapitre
+   - fond de papier (la même texture que la page) : toujours lisible
+   - deux baguettes de bois à gauche et à droite, comme un vrai rouleau
+   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   ------------------------------------------------------------------ */
+.ch03-rouleau {
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  padding: 1.2rem 2.8rem;
+  background-color: #f3ead6;
+  background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
+  background-size: cover;
+  border-left: 0.7rem solid #6f4938;   /* baguette de bois */
+  border-right: 0.7rem solid #6f4938;  /* baguette de bois */
+  border-radius: 0.3rem;
+  box-shadow: 0 0.4rem 1.5rem rgba(80, 55, 35, 0.3);
+  color: #3a2a1f;
+  font-family: var(--police-recit);
+  font-size: clamp(1.1rem, 1.8vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ch03-rouleau p {
+  margin: 0;
+}
+
+/* Un peu d'espace entre deux phrases d'un même rouleau */
+.ch03-rouleau .ch03-ligne + .ch03-ligne {
+  margin-top: 0.4rem;
+}
+
+
+/* Image 1 (les enfants) : en haut au centre, au-dessus de leurs têtes */
+.ch03-rouleau-1 {
+  top: 4%;
+  left: 50%;
+  width: min(56%, 54rem);
+  transform: translateX(-50%);
+}
+
+/* Image 2 (Kiyo et Shin à 18 ans) : au centre, dans l'espace entre les deux */
+.ch03-rouleau-2 {
+  top: 42%;
+  left: 50%;
+  width: min(15%, 18rem);              /* plus étroit : ne touche plus Kiyo ni Shin */
+  padding: 1rem 0.9rem;                /* moins de marge sur les côtés */
+  border-left-width: 0.5rem;           /* baguettes un peu plus fines */
+  border-right-width: 0.5rem;
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+  transform: translate(-50%, -50%);
+}
+
+/* Image 3 (les nobles arrivent) : centré, un peu plus bas que le bord,
+   assez large pour que chaque phrase tienne sur une ligne
+   (il reste au-dessus des chapeaux des nobles) */
+.ch03-rouleau-3 {
+  top: 6%;
+  left: 50%;
+  width: min(62%, 60rem);
+  transform: translateX(-50%);
+}
+
+/* Image 4 (les cinq nobles) : en bas, sur toute la largeur */
+.ch03-rouleau-4 {
+  bottom: 4%;
+  left: 50%;
+  width: min(86%, 84rem);
+  transform: translateX(-50%);
+}
+
+.ch03-rouleau-position-riviere {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  z-index: 10;
+  width: min(62%, 60rem);
+  transform: translateX(-50%);
+}
+
+.ch03-rouleau-position-riviere > .ch03-rouleau {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  transform: none;
+}
+
+/* La liste des épreuves : sur une ligne qui passe à la ligne si besoin,
+   séparées par un petit point */
+.ch03-epreuves {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+.ch03-epreuve {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.ch03-objet {
+  display: block;
+  width: clamp(3rem, 6vw, 5.5rem);
+  height: clamp(3rem, 6vw, 5.5rem);
+  object-fit: contain;
+}
+
+.ch03-epreuve-texte {
+  font-size: clamp(0.85rem, 1.3vw, 1.25rem);
+  line-height: 1.25;
+}
+
+.ch03-epreuve-texte::before {
+  content: "· ";
+  color: #6f4938;
+}
+
+@media (max-width: 700px) {
+  .ch03-epreuves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

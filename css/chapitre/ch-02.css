@@ -31,7 +31,7 @@
   margin: 0;
   padding: 2rem;
   color: #7af0ff;
-  font-family: Georgia, serif;
+  font-family: var(--police-titre);
   font-size: clamp(4rem, 12vw, 11rem);
   font-weight: 700;
   line-height: 1;
@@ -106,46 +106,95 @@ html.ch02-background-pinned {
   100% { visibility: hidden; }
 }
 
-/* Les textes : cachés au départ, chacun à un endroit différent */
+/* ------------------------------------------------------------------
+   Les rouleaux de papier (emaki) qui portent le texte de ce chapitre
+   - fond de papier (la même texture que la page) : toujours lisible
+   - baguettes et texte aux couleurs du titre du chapitre (bleu-cyan),
+     en plus foncé pour que le texte reste lisible sur le papier
+   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   ------------------------------------------------------------------ */
+.ch02-rouleau {
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  padding: 1.2rem 2.8rem;
+  background-color: #f3ead6;
+  background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
+  background-size: cover;
+  border-left: 0.7rem solid #3f8f9e;   /* baguette, bleu-cyan comme le titre */
+  border-right: 0.7rem solid #3f8f9e;  /* baguette, bleu-cyan comme le titre */
+  border-radius: 0.3rem;
+  box-shadow: 0 0.4rem 1.5rem rgba(30, 80, 95, 0.3);
+  color: #1d5a66;                      /* texte bleu-cyan foncé (le cyan du titre serait illisible sur le papier) */
+  font-family: var(--police-recit);
+  font-size: clamp(1.1rem, 1.8vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ch02-rouleau p {
+  margin: 0;
+}
+
+/* Un peu d'espace entre deux phrases d'un même rouleau */
+.ch02-rouleau .ch02-ligne + .ch02-ligne {
+  margin-top: 0.4rem;
+}
+
+
+/* Scène 1 : deux rouleaux au même endroit, l'un après l'autre.
+   En haut, centrés sur l'écran, juste sous la barre de navigation
+   et au-dessus des têtes d'Ume et du père. */
+.ch02-texte-1 {
+  top: 7%;
+  left: 50%;
+  width: min(56%, 50rem);
+  padding: 0.6rem 2.4rem;
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+  line-height: 1.4;
+  transform: translateX(-50%);
+}
+
+/* Scène 2 : texte simple, au milieu de l'image, entre Kiyo (à gauche) et Shin (à droite) */
+.ch02-texte-2,
+.ch02-texte-3 {
+  top: 50%;
+  left: 54%;
+  width: min(21%, 24rem);
+  transform: translate(-50%, -50%);
+}
+
+/* ------------------------------------------------------------------
+   Scènes 2 et 3 : texte simple, sans parchemin
+   Encre bleu-cyan foncé comme les rouleaux, halo couleur papier.
+   ------------------------------------------------------------------ */
 .ch02-texte {
   position: absolute;
   z-index: 10;
-  width: min(30%, 22rem);
   margin: 0;
-  color: #1d3425;
-  font-family: Georgia, serif;
-  font-size: clamp(1.4rem, 3vw, 2.6rem);
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.3;
-  text-shadow: 0 0 1rem rgba(137, 248, 248, 0.85);
+  color: #1d5a66;
+  font-family: var(--police-recit);
+  font-size: clamp(1.15rem, 1.9vw, 2rem);
+  font-weight: 700;   /* plus gras : se lit mieux sur le ciel et les branches */
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-shadow:
+    0 0 0.3rem rgba(255, 250, 230, 1),
+    0 0 0.6rem rgba(255, 250, 230, 1),
+    0 0 1.6rem rgba(255, 245, 215, 0.9);
   opacity: 0;
 }
 
-.ch02-texte-1 {
-  bottom: 12%;
-  left: 6%;
-  text-align: left;
-}
-
-.ch02-texte-2 {
-  top: 14%;
-  right: 6%;
-  text-align: right;
-}
-
-.ch02-texte-3 {
-  bottom: 14%;
-  right: 8%;
-  text-align: right;
-}
-
+/* Scène 3 : à gauche, centré en hauteur, dans le ciel rose sous la lune */
+.ch02-texte-4,
 .ch02-texte-final {
-  top: 12%;
-  left: 50%;
-  width: min(80%, 40rem);
-  text-align: center;
-  transform: translateX(-50%);
+  top: 42%;
+  left: 16%;
+  width: min(26%, 26rem);
+  transform: translate(-50%, -50%);
 }
 
 /* Morph CSS stable sans filtre SVG instable. */

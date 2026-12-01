@@ -3,7 +3,7 @@
 const MOON_URL = "https://www.cyclecalcs.com/v2/moon";
 
 const MOON_IMAGE = new URL(
-  "../../documentation/medias/chap-05/lune.png",
+  "../../documentation/medias/chap-05/lune.webp",
   import.meta.url
 ).href;
 
