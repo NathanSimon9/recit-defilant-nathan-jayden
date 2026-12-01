@@ -67,7 +67,7 @@ html.ch04-background-pinned {
   grid-area: 1 / 1;
 }
 
-/* Les 3 scènes : plein écran, l'une sur l'autre, cachées au départ */
+/* Les 6 images : plein écran, l'une sur l'autre, cachées au départ */
 .ch04-image {
   position: absolute;
   inset: 0;
@@ -82,31 +82,110 @@ html.ch04-background-pinned {
 
 .ch04-scene-1 { z-index: 1; }
 .ch04-scene-2 { z-index: 2; }
+.ch04-scene-depart { z-index: 3; } /* entre la scène 2 et la scène 3 (la scène 3 vient après dans le HTML, elle passe donc au-dessus) */
 .ch04-scene-3 { z-index: 3; }
+.ch04-scene-4 { z-index: 4; }
+.ch04-scene-5 { z-index: 5; }
+
 
 /* ------------------------------------------------------------------
-   Les textes de l'histoire : des rouleaux de papier.
-   Le style du rouleau (papier, baguettes, police) est dans commun.css
-   (classe .rouleau) ; ici, on place seulement chaque rouleau.
-   ⚠️ À ajuster quand tu auras tes images.
+   Les rouleaux de papier de ce chapitre (style propre au chapitre 4)
+   - fond de papier : toujours lisible
+   - deux baguettes rouge érable à gauche et à droite
+   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
    ------------------------------------------------------------------ */
+.ch04-rouleau {
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  padding: 0.8rem 2.4rem;
+  background-color: #f3ead6;
+  background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
+  background-size: cover;
+  border-left: 0.7rem solid #8e3326;   /* baguette, rouge érable foncé */
+  border-right: 0.7rem solid #8e3326;  /* baguette, rouge érable foncé */
+  border-radius: 0.3rem;
+  box-shadow: 0 0.4rem 1.5rem rgba(110, 40, 30, 0.3);
+  color: #5a231b;                      /* texte brun-rouge foncé, lisible sur le papier */
+  font-family: var(--police-recit);
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ch04-rouleau p {
+  margin: 0;
+}
+
+
+
+/* ------------------------------------------------------------------
+   Placement des rouleaux (les rouleaux a, b, c d'une même scène
+   sont au même endroit et apparaissent l'un après l'autre)
+   ------------------------------------------------------------------ */
+
+/* Scène 1 : en haut, au centre, dans le ciel, sous la barre de navigation */
 .ch04-texte-1 {
-  top: 4%;
-  left: 30%;
-  width: min(40%, 40rem);
-  transform: translateX(-50%);
-}
-
-.ch04-texte-2 {
-  bottom: 5%;
-  left: 70%;
-  width: min(40%, 40rem);
-  transform: translateX(-50%);
-}
-
-.ch04-texte-3 {
-  bottom: 5%;
+  top: 7%;
   left: 50%;
-  width: min(50%, 46rem);
+  width: min(60%, 56rem);
+  transform: translateX(-50%);
+}
+
+/* Scène 2 : en haut, au centre, au-dessus de Kiyo et de l'empereur */
+.ch04-texte-2 {
+  top: 7%;
+  left: 52%;
+  width: min(58%, 54rem);
+  transform: translateX(-50%);
+}
+
+/* Scène 3 : à gauche, centré en hauteur, dans l'espace libre à côté de Shin */
+.ch04-texte-3 {
+  top: 50%;
+  left: 18%;
+  width: min(24%, 26rem);
+  padding: 1rem 1.4rem;
+  transform: translate(-50%, -50%);
+}
+
+/* Scène 5 : en haut à gauche, sur le mur vide (au-dessus des soies) */
+.ch04-texte-5 {
+  top: 8%;
+  left: 30%;
+  width: min(40%, 38rem);
+  transform: translateX(-50%);
+}
+
+
+/* ------------------------------------------------------------------
+   Scène 4 : texte simple, sans parchemin (le ciel du couchant est calme)
+   Encre rouge-brun foncée, en gras, avec un halo couleur papier.
+   ------------------------------------------------------------------ */
+.ch04-texte {
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  color: #5a231b;
+  font-family: var(--police-recit);
+  font-size: clamp(1.15rem, 1.9vw, 2rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-shadow:
+    0 0 0.3rem rgba(255, 245, 228, 1),
+    0 0 0.6rem rgba(255, 245, 228, 1),
+    0 0 1.6rem rgba(255, 235, 210, 0.9);
+  opacity: 0;
+}
+
+/* En haut, au centre, dans le grand ciel */
+.ch04-texte-4 {
+  top: 10%;
+  left: 50%;
+  width: min(56%, 52rem);
   transform: translateX(-50%);
 }
