@@ -1,0 +1,171 @@
+/* =====================================================================
+   Chapitre 6 : la nuit du départ (Jayden)
+   ===================================================================== */
+
+/* Cacher le titre et le paragraphe venant du JSON (comme aux chapitres 1 à 4) */
+.chapitre#la-nuit-du-depart {
+  min-height: 100vh;
+}
+
+.chapitre#la-nuit-du-depart > h2,
+.chapitre#la-nuit-du-depart > p {
+  display: none;
+}
+
+/* La scène épinglée : prend tout l'écran */
+.ch06-scene {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  min-height: 32rem;
+  margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Le grand titre (violet, avec un halo or pâle comme la lumière de la lune) */
+.ch06-intro-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  width: 90%;
+  margin: 0;
+  padding: 2rem;
+  color: #5e4a86;
+  font-family: var(--police-titre);
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 0 0.7rem rgba(255, 250, 230, 1),
+    0 0 2.5rem rgba(255, 236, 180, 0.95),
+    0 0 6rem rgba(220, 190, 240, 0.8);
+  transform: translate(-50%, -50%);
+  visibility: hidden; /* caché tant que le chapitre 6 n'est pas épinglé */
+}
+
+html.ch06-background-pinned .ch06-intro-title {
+  visibility: visible;
+}
+
+html.ch06-background-pinned {
+  background-attachment: fixed;
+}
+
+/* Le morph du titre : japonais et français au même endroit */
+.ch06-title-morph {
+  display: grid;
+  place-items: center;
+}
+
+.ch06-titre-jp,
+.ch06-titre-fr {
+  grid-area: 1 / 1;
+}
+
+/* Les 5 images : plein écran, l'une sur l'autre, cachées au départ */
+.ch06-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  pointer-events: none; /* la souris passe à travers les images */
+}
+
+.ch06-scene-1 { z-index: 1; }
+.ch06-scene-2 { z-index: 2; }
+.ch06-scene-3 { z-index: 3; }
+.ch06-scene-4 { z-index: 4; }
+.ch06-scene-5 { z-index: 5; }
+
+
+/* ------------------------------------------------------------------
+   Les rouleaux de papier de ce chapitre (style propre au chapitre 6)
+   - fond de papier : toujours lisible, même sur le ciel de nuit
+   - deux baguettes violettes à gauche et à droite
+   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   ------------------------------------------------------------------ */
+.ch06-rouleau {
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  padding: 0.8rem 2.4rem;
+  background-color: #f3ead6;
+  background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
+  background-size: cover;
+  border-left: 0.7rem solid #5e4a86;   /* baguette, violet */
+  border-right: 0.7rem solid #5e4a86;  /* baguette, violet */
+  border-radius: 0.3rem;
+  box-shadow: 0 0.4rem 1.5rem rgba(50, 35, 75, 0.4);
+  color: #3c2f57;                      /* texte violet foncé, lisible sur le papier */
+  font-family: var(--police-recit);
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ch06-rouleau p {
+  margin: 0;
+}
+
+/* Un peu d'espace entre deux phrases d'un même rouleau */
+.ch06-rouleau .ch06-ligne + .ch06-ligne {
+  margin-top: 0.4rem;
+}
+
+
+/* ------------------------------------------------------------------
+   Placement des rouleaux (les rouleaux a, b d'une même scène
+   sont au même endroit et apparaissent l'un après l'autre)
+   ------------------------------------------------------------------ */
+
+/* Scène 1 : en bas à droite, sur le plancher du couloir (Ume et Kiyo sont à gauche) */
+.ch06-texte-1 {
+  bottom: 4%;
+  left: 74%;
+  width: min(40%, 38rem);
+  transform: translateX(-50%);
+}
+
+/* Scène 2 : en haut à gauche, sur le feuillage de l'arbre (la lune est à droite) */
+.ch06-texte-2 {
+  top: 5%;
+  left: 30%;
+  width: min(38%, 36rem);
+  transform: translateX(-50%);
+}
+
+/* Scène 3 : en haut à gauche, sur le toit de la maison, à gauche de la tête de Shin */
+.ch06-texte-3 {
+  top: 4%;
+  left: 15%;
+  width: min(22%, 22rem);
+  padding: 0.8rem 1.4rem;
+  transform: translateX(-50%);
+}
+
+/* Scène 4 : en haut, dans le ciel violet entre le toit et la lune */
+.ch06-texte-4 {
+  top: 4%;
+  left: 49%;
+  width: min(30%, 30rem);
+  transform: translateX(-50%);
+}
+
+/* Scène 5 : en haut à gauche, dans le grand ciel violet */
+.ch06-texte-5 {
+  top: 8%;
+  left: 28%;
+  width: min(36%, 34rem);
+  transform: translateX(-50%);
+}

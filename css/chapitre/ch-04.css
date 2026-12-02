@@ -67,7 +67,7 @@ html.ch04-background-pinned {
   grid-area: 1 / 1;
 }
 
-/* Les 6 images : plein écran, l'une sur l'autre, cachées au départ */
+/* Les 8 images : plein écran, l'une sur l'autre, cachées au départ */
 .ch04-image {
   position: absolute;
   inset: 0;
@@ -83,9 +83,11 @@ html.ch04-background-pinned {
 .ch04-scene-1 { z-index: 1; }
 .ch04-scene-2 { z-index: 2; }
 .ch04-scene-depart { z-index: 3; } /* entre la scène 2 et la scène 3 (la scène 3 vient après dans le HTML, elle passe donc au-dessus) */
+.ch04-scene-explication { z-index: 3; } /* même niveau : l'ordre dans le HTML décide (la scène 3 bis passe au-dessus) */
 .ch04-scene-3 { z-index: 3; }
 .ch04-scene-4 { z-index: 4; }
 .ch04-scene-5 { z-index: 5; }
+.ch04-scene-6 { z-index: 6; }
 
 
 /* ------------------------------------------------------------------
@@ -126,42 +128,53 @@ html.ch04-background-pinned {
    sont au même endroit et apparaissent l'un après l'autre)
    ------------------------------------------------------------------ */
 
-/* Scène 1 : en haut, au centre, dans le ciel, sous la barre de navigation */
+/* Scène 1 : en haut, sur le feuillage de l'érable,
+   à gauche du chapeau de l'empereur et au-dessus de la tête de Kiyo */
 .ch04-texte-1 {
   top: 7%;
-  left: 50%;
-  width: min(60%, 56rem);
+  left: 37%;
+  width: min(40%, 40rem);
   transform: translateX(-50%);
 }
 
-/* Scène 2 : en haut, au centre, au-dessus de Kiyo et de l'empereur */
+/* Scène 2 : en haut, entre la tête de Kiyo (à gauche) et celle de l'empereur (à droite) */
 .ch04-texte-2 {
   top: 7%;
-  left: 52%;
-  width: min(58%, 54rem);
+  left: 54%;
+  width: min(30%, 30rem);
+  padding: 0.8rem 1.6rem;
   transform: translateX(-50%);
 }
 
-/* Scène 3 : à gauche, centré en hauteur, dans l'espace libre à côté de Shin */
+/* Scène 2 bis : en haut, au centre, dans le grand ciel vide au-dessus du carrosse */
+.ch04-texte-depart {
+  top: 9%;
+  left: 47%;
+  width: min(56%, 54rem);
+  transform: translateX(-50%);
+}
+
+/* Scènes 3 et 3 bis : à gauche, dans le ciel libre à côté de Shin */
 .ch04-texte-3 {
-  top: 50%;
-  left: 18%;
+  top: 40%;
+  left: 17%;
   width: min(24%, 26rem);
   padding: 1rem 1.4rem;
   transform: translate(-50%, -50%);
 }
 
-/* Scène 5 : en haut à gauche, sur le mur vide (au-dessus des soies) */
+/* Scène 5 : en haut à gauche, sur les poutres du plafond
+   (au-dessus du kimono et de la fenêtre, loin d'Ume à droite) */
 .ch04-texte-5 {
-  top: 8%;
-  left: 30%;
-  width: min(40%, 38rem);
+  top: 6%;
+  left: 37%;
+  width: min(48%, 46rem);
   transform: translateX(-50%);
 }
 
 
 /* ------------------------------------------------------------------
-   Scène 4 : texte simple, sans parchemin (le ciel du couchant est calme)
+   Scènes 4 et 6 : texte simple, sans parchemin
    Encre rouge-brun foncée, en gras, avec un halo couleur papier.
    ------------------------------------------------------------------ */
 .ch04-texte {
@@ -188,4 +201,12 @@ html.ch04-background-pinned {
   left: 50%;
   width: min(56%, 52rem);
   transform: translateX(-50%);
+}
+
+/* Scène 6 : sur le mur vide, à droite de la feuille */
+.ch04-texte-6 {
+  top: 45%;
+  left: 79%;
+  width: min(26%, 24rem);
+  transform: translate(-50%, -50%);
 }
