@@ -12,7 +12,7 @@ export function createMedia(chapter) {
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
     <div class="ch04-scene" role="img" aria-label="Kiyo refuse le Mikado, puis rentre avec Shin">
 
-      <!-- Les 5 scènes, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
+      <!-- Les 7 images, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
       <!-- Scène 1 : le Mikado de Kyoto vient au village -->
       <img class="ch04-image ch04-scene-1" src="documentation/medias/chap-04/chap4_scene1.webp" alt="">
       <!-- Scène 2 : l'aura mauve -->
@@ -23,14 +23,16 @@ export function createMedia(chapter) {
       <img class="ch04-image ch04-scene-3" src="documentation/medias/chap-04/chap4_scene3.webp" alt="">
       <!-- Scène 4 : les ombres sur le chemin -->
       <img class="ch04-image ch04-scene-4" src="documentation/medias/chap-04/chap4_scene4.webp" alt="">
-      <!-- Scène 5 : le trésor sur la véranda -->
+      <!-- Scène 5 : Ume passe devant la chambre de Kiyo -->
       <img class="ch04-image ch04-scene-5" src="documentation/medias/chap-04/chap4_scene5.webp" alt="">
+      <!-- Scène 6 : gros plan sur la feuille d'érable (fin du chapitre) -->
+      <img class="ch04-image ch04-scene-6" src="documentation/medias/chap-04/chap4_scene6.webp" alt="">
 
       <!-- Les textes sont sur des rouleaux de papier (classe « ch04-rouleau », style dans ch-04.css) ;
            chaque phrase (.ch04-ligne) apparaît l'une après l'autre.
            Quand un texte est long, il est coupé en plusieurs rouleaux (a, b, c) au même endroit. -->
 
-      <!-- Scène 1 : en haut, au centre, dans le ciel -->
+      <!-- Scène 1 : en haut, à gauche du chapeau de l'empereur, sur le feuillage de l'érable -->
       <div class="ch04-rouleau ch04-texte-1 ch04-texte-1a">
         <p class="ch04-ligne">La rumeur de la beauté de Kiyo traversa les montagnes jusqu’à Kyoto, la capitale impériale.</p>
         <p class="ch04-ligne">Le Mikado lui-même, l’empereur que l’on disait descendant de la déesse du Soleil, vint au village.</p>
@@ -40,28 +42,29 @@ export function createMedia(chapter) {
         <p class="ch04-ligne">Kiyo s’inclina doucement et refusa.</p>
       </div>
 
-      <!-- Scène 2 : en haut, au centre, au-dessus des personnages -->
+      <!-- Scène 2 : en haut, entre la tête de Kiyo et celle de l'empereur -->
       <div class="ch04-rouleau ch04-texte-2 ch04-texte-2a">
-        <p class="ch04-ligne">Alors l’empereur voulut l’emmener de force et lui saisit la main.</p>
-        <p class="ch04-ligne">Le visage de Kiyo changea aussitôt : la douceur disparut de ses traits, et une colère froide se lut dans son regard.</p>
+        <p class="ch04-ligne">Alors l’empereur voulut l’emmener de force et lui saisit le poignet.</p>
+        <p class="ch04-ligne">Le visage de Kiyo changea : la douceur quitta ses traits, et une colère froide passa dans son regard.</p>
       </div>
       <div class="ch04-rouleau ch04-texte-2 ch04-texte-2b">
-        <p class="ch04-ligne">Une faible aura mauve s’éleva autour d’elle, comme une brume de lune.</p>
-        <p class="ch04-ligne">Le Mikado devint pâle. Il lâcha sa main, recula d’un pas et comprit qu’elle n’appartenait pas à ce monde.</p>
-      </div>
-      <!-- Scène 2 bis (le départ de l'empereur) : même endroit, en haut au centre -->
-      <div class="ch04-rouleau ch04-texte-2 ch04-texte-2c">
-        <p class="ch04-ligne">Il repartit sans un mot, en laissant ses présents derrière lui.</p>
-        <p class="ch04-ligne">Sous l’érable rouge, Shin avait tout vu.</p>
+        <p class="ch04-ligne">Autour d’elle, l’air sembla se figer. Ses cheveux se soulevèrent sans qu’aucun vent ne souffle.</p>
+        <p class="ch04-ligne">Le Mikado devint pâle. Il lâcha sa main et comprit qu’elle n’appartenait pas à ce monde.</p>
       </div>
 
-      <!-- Scène 3 : à gauche, dans l'espace libre à côté de Shin -->
+      <!-- Scène 2 bis (le carrosse s'enfuit) : en haut, au centre, dans le grand ciel vide -->
+      <div class="ch04-rouleau ch04-texte-depart">
+        <p class="ch04-ligne">Il s’enfuit sans un mot, en laissant ses présents derrière lui.</p>
+        <p class="ch04-ligne">Sous l’érable rouge, Shin avait tout vu. Pour la première fois, il se demanda qui était vraiment Kiyo.</p>
+      </div>
+
+      <!-- Scène 3 : à gauche, dans le ciel libre à côté de Shin -->
       <div class="ch04-rouleau ch04-texte-3 ch04-texte-3a">
-        <p class="ch04-ligne">Le soir venu, Shin taillait un bout de bois sans lever les yeux.</p>
-        <p class="ch04-ligne">Kiyo vint s’asseoir près de lui et retira une feuille rouge prise dans ses cheveux.</p>
+        <p class="ch04-ligne">Le soir venu, Shin taillait un bout de bois sous le grand érable, sur la colline.</p>
+        <p class="ch04-ligne">Kiyo vint s’asseoir près de lui et retira doucement une feuille rouge prise dans ses cheveux.</p>
       </div>
       <div class="ch04-rouleau ch04-texte-3 ch04-texte-3b">
-        <p class="ch04-ligne">Elle ne la laissa pas tomber : elle la glissa dans sa manche, comme on garde quelque chose de précieux.</p>
+        <p class="ch04-ligne">Elle ne la laissa pas tomber : elle la garda contre elle, comme on garde quelque chose de précieux.</p>
       </div>
 
       <!-- Scène 4 : texte simple, sans parchemin, dans le grand ciel du couchant -->
@@ -69,16 +72,21 @@ export function createMedia(chapter) {
         Ils rentrèrent par le chemin le plus long, sans un mot, un pas d’écart entre eux. Mais sur le sol, leurs ombres allongées par le couchant se touchaient.
       </p>
 
-      <!-- Scène 5 : en haut à gauche, sur le mur vide -->
+      <!-- Scène 5 : en haut à gauche, sur les poutres du plafond (au-dessus du kimono et de la fenêtre) -->
       <div class="ch04-rouleau ch04-texte-5 ch04-texte-5a">
-        <p class="ch04-ligne">Le lendemain matin, Ume trouva les soies de l’empereur pliées dans un coin, intactes.</p>
+        <p class="ch04-ligne">Le lendemain matin, en passant devant la chambre de Kiyo, Ume aperçut les soies de l’empereur rangées dans un coin, intactes.</p>
       </div>
       <div class="ch04-rouleau ch04-texte-5 ch04-texte-5b">
-        <p class="ch04-ligne">Sur la véranda, au bout de la petite collection de trésors de Shin, après la fleur séchée, le caillou lisse, la pomme de pin et la grue de papier, une feuille rouge était posée, bien à plat.</p>
+        <p class="ch04-ligne">Mais sur la petite commode, au bout de la collection de trésors, après la fleur séchée, le caillou lisse, la pomme de pin et la grue de papier, il y en avait un nouveau : une feuille rouge.</p>
       </div>
       <div class="ch04-rouleau ch04-texte-5 ch04-texte-5c">
-        <p class="ch04-ligne">Ume sourit. Elle avait compris.</p>
+        <p class="ch04-ligne">Ume ne s’arrêta pas et ne dit rien. Elle continua son chemin avec un petit sourire : elle avait compris.</p>
       </div>
+
+      <!-- Scène 6 : texte simple, sans parchemin, sur le mur vide à droite de la feuille -->
+      <p class="ch04-texte ch04-texte-6">
+        Parmi tous les trésors de Kiyo, c’était désormais le plus précieux.
+      </p>
     </div>
   `;
 }
@@ -120,7 +128,7 @@ export function animate(section, chapter) {
       scrollTrigger: {
         trigger: q(".ch04-scene"),
         start: "top top",
-        end: "+=2400%",            // plus long qu'avant : 6 images et plus de texte
+        end: "+=2700%",            // 7 images et plus de texte
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -172,11 +180,11 @@ export function animate(section, chapter) {
       .add("scene-depart")
       .to(q(".ch04-scene-2"), { autoAlpha: 0, duration: 2 }, "scene-depart")
       .to(q(".ch04-scene-depart"), { opacity: 1, duration: 2 }, "scene-depart")
-      .to(q(".ch04-texte-2c"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch04-texte-2c .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-2c"), { scaleX: 1, duration: 5 })   // pause : le temps de lire
-      .to(q(".ch04-texte-2c .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-2c"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-depart"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-depart .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-depart"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-depart .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-depart"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- SCÈNE 3 : la feuille rouge -----
       .add("scene-3")
@@ -201,7 +209,7 @@ export function animate(section, chapter) {
       .to(q(".ch04-texte-4"), { opacity: 1, duration: 7 })   // pause : le temps de lire
       .to(q(".ch04-texte-4"), { opacity: 0, duration: 2 })
 
-      // ----- SCÈNE 5 : le trésor sur la véranda -----
+      // ----- SCÈNE 5 : Ume passe devant la chambre de Kiyo -----
       .add("scene-5")
       .to(q(".ch04-scene-4"), { autoAlpha: 0, duration: 2 }, "scene-5")
       .to(q(".ch04-scene-5"), { opacity: 1, duration: 2 }, "scene-5")
@@ -212,7 +220,7 @@ export function animate(section, chapter) {
       .to(q(".ch04-texte-5a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
       .to(q(".ch04-texte-5b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
       .to(q(".ch04-texte-5b .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-5b"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5b"), { scaleX: 1, duration: 8 })   // pause : le temps de lire
       .to(q(".ch04-texte-5b .ch04-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch04-texte-5b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
       .to(q(".ch04-texte-5c"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
@@ -221,7 +229,18 @@ export function animate(section, chapter) {
       .to(q(".ch04-texte-5c .ch04-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch04-texte-5c"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- FIN : la scène 5 reste un peu avant le chapitre suivant -----
-      .to(q(".ch04-scene-5"), { opacity: 1, duration: 2 });
+      // ----- SCÈNE 6 : gros plan sur la feuille d'érable -----
+      // La chambre disparaît pendant que le gros plan apparaît, un peu agrandi
+      .add("scene-6")
+      .to(q(".ch04-scene-5"), { autoAlpha: 0, duration: 3 }, "scene-6")
+      .fromTo(q(".ch04-scene-6"), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 3 }, "scene-6")
+      // Zoom très lent vers la feuille pendant que le dernier texte apparaît
+      .add("zoom-feuille")
+      .to(q(".ch04-scene-6"), { scale: 1.06, duration: 12, ease: "none" }, "zoom-feuille")
+      .to(q(".ch04-texte-6"), { opacity: 1, duration: 2 }, "zoom-feuille+=1")
+      .to(q(".ch04-texte-6"), { opacity: 0, duration: 2 }, "zoom-feuille+=10")
+
+      // ----- FIN : la feuille reste un peu avant le chapitre suivant -----
+      .to(q(".ch04-scene-6"), { opacity: 1, duration: 2 });
   });
 }
