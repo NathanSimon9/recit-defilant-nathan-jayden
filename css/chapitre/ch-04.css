@@ -67,7 +67,7 @@ html.ch04-background-pinned {
   grid-area: 1 / 1;
 }
 
-/* Les 7 images : plein écran, l'une sur l'autre, cachées au départ */
+/* Les 8 images : plein écran, l'une sur l'autre, cachées au départ */
 .ch04-image {
   position: absolute;
   inset: 0;
@@ -83,6 +83,7 @@ html.ch04-background-pinned {
 .ch04-scene-1 { z-index: 1; }
 .ch04-scene-2 { z-index: 2; }
 .ch04-scene-depart { z-index: 3; } /* entre la scène 2 et la scène 3 (la scène 3 vient après dans le HTML, elle passe donc au-dessus) */
+.ch04-scene-explication { z-index: 3; } /* même niveau : l'ordre dans le HTML décide (la scène 3 bis passe au-dessus) */
 .ch04-scene-3 { z-index: 3; }
 .ch04-scene-4 { z-index: 4; }
 .ch04-scene-5 { z-index: 5; }
@@ -153,7 +154,7 @@ html.ch04-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Scène 3 : à gauche, dans le ciel libre à côté de Shin */
+/* Scènes 3 et 3 bis : à gauche, dans le ciel libre à côté de Shin */
 .ch04-texte-3 {
   top: 40%;
   left: 17%;

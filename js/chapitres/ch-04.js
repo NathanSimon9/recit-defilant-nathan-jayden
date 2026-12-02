@@ -12,14 +12,16 @@ export function createMedia(chapter) {
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
     <div class="ch04-scene" role="img" aria-label="Kiyo refuse le Mikado, puis rentre avec Shin">
 
-      <!-- Les 7 images, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
+      <!-- Les 8 images, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
       <!-- Scène 1 : le Mikado de Kyoto vient au village -->
       <img class="ch04-image ch04-scene-1" src="documentation/medias/chap-04/chap4_scene1.webp" alt="">
-      <!-- Scène 2 : l'aura mauve -->
+      <!-- Scène 2 : l'empereur tient Kiyo de force -->
       <img class="ch04-image ch04-scene-2" src="documentation/medias/chap-04/chap4_scene2.webp" alt="">
       <!-- Scène 2 bis : l'empereur repart à toute vitesse dans son carrosse -->
       <img class="ch04-image ch04-scene-depart" src="documentation/medias/chap-04/chap4_scene2_depart.webp" alt="">
-      <!-- Scène 3 : la feuille rouge sous l'érable -->
+      <!-- Scène 3 : Kiyo explique à Shin ce qui s'est passé (même décor que la scène suivante) -->
+      <img class="ch04-image ch04-scene-explication" src="documentation/medias/chap-04/chap4_scene3_explication.webp" alt="">
+      <!-- Scène 3 bis : Kiyo garde la feuille rouge -->
       <img class="ch04-image ch04-scene-3" src="documentation/medias/chap-04/chap4_scene3.webp" alt="">
       <!-- Scène 4 : les ombres sur le chemin -->
       <img class="ch04-image ch04-scene-4" src="documentation/medias/chap-04/chap4_scene4.webp" alt="">
@@ -58,12 +60,19 @@ export function createMedia(chapter) {
         <p class="ch04-ligne">Sous l’érable rouge, Shin avait tout vu. Pour la première fois, il se demanda qui était vraiment Kiyo.</p>
       </div>
 
-      <!-- Scène 3 : à gauche, dans le ciel libre à côté de Shin -->
+      <!-- Scène 3 (Kiyo explique) : à gauche, dans le ciel libre à côté de Shin -->
       <div class="ch04-rouleau ch04-texte-3 ch04-texte-3a">
-        <p class="ch04-ligne">Le soir venu, Shin taillait un bout de bois sous le grand érable, sur la colline.</p>
-        <p class="ch04-ligne">Kiyo vint s’asseoir près de lui et retira doucement une feuille rouge prise dans ses cheveux.</p>
+        <p class="ch04-ligne">Le soir venu, Shin taillait un bout de bois sous le grand érable, sur la colline. Il ne cessait de repenser à ce qu’il avait vu.</p>
+        <p class="ch04-ligne">Kiyo vint s’asseoir près de lui. Elle devina ses questions avant même qu’il ne les pose.</p>
       </div>
       <div class="ch04-rouleau ch04-texte-3 ch04-texte-3b">
+        <p class="ch04-ligne">Doucement, elle lui raconta tout : le palais promis, les soies, la main de l’empereur sur son poignet.</p>
+        <p class="ch04-ligne">Elle ne pouvait pas le suivre, dit-elle. Sa place n’était pas là-bas. Sur le reste, elle garda le silence.</p>
+      </div>
+
+      <!-- Scène 3 bis (la feuille rouge) : même endroit -->
+      <div class="ch04-rouleau ch04-texte-3 ch04-texte-3c">
+        <p class="ch04-ligne">Puis, sans un mot, elle retira une feuille rouge prise dans les cheveux de Shin. Il rougit et ne trouva rien à répondre.</p>
         <p class="ch04-ligne">Elle ne la laissa pas tomber : elle la garda contre elle, comme on garde quelque chose de précieux.</p>
       </div>
 
@@ -128,7 +137,7 @@ export function animate(section, chapter) {
       scrollTrigger: {
         trigger: q(".ch04-scene"),
         start: "top top",
-        end: "+=2700%",            // 7 images et plus de texte
+        end: "+=3000%",            // 8 images et plus de texte
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -160,7 +169,7 @@ export function animate(section, chapter) {
       .to(q(".ch04-texte-1b .ch04-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch04-texte-1b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- SCÈNE 2 : l'aura mauve -----
+      // ----- SCÈNE 2 : l'empereur tient Kiyo de force -----
       // La scène 1 disparaît pendant que la scène 2 apparaît (même étiquette = en même temps)
       .add("scene-2")
       .to(q(".ch04-scene-1"), { autoAlpha: 0, duration: 2 }, "scene-2")
@@ -186,20 +195,32 @@ export function animate(section, chapter) {
       .to(q(".ch04-texte-depart .ch04-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch04-texte-depart"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- SCÈNE 3 : la feuille rouge -----
-      .add("scene-3")
-      .to(q(".ch04-scene-depart"), { autoAlpha: 0, duration: 2 }, "scene-3")
-      .to(q(".ch04-scene-3"), { opacity: 1, duration: 2 }, "scene-3")
+      // ----- SCÈNE 3 : Kiyo explique à Shin ce qui s'est passé -----
+      .add("scene-explication")
+      .to(q(".ch04-scene-depart"), { autoAlpha: 0, duration: 2 }, "scene-explication")
+      .to(q(".ch04-scene-explication"), { opacity: 1, duration: 2 }, "scene-explication")
       .to(q(".ch04-texte-3a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
       .to(q(".ch04-texte-3a .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-3a"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3a"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
       .to(q(".ch04-texte-3a .ch04-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch04-texte-3a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      // Deuxième rouleau, au même endroit : ce qu'elle lui raconte
       .to(q(".ch04-texte-3b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
       .to(q(".ch04-texte-3b .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-3b"), { scaleX: 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3b"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
       .to(q(".ch04-texte-3b .ch04-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch04-texte-3b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+
+      // ----- SCÈNE 3 bis : la feuille rouge -----
+      // Même décor : seule l'expression change, l'image passe en fondu
+      .add("scene-3")
+      .to(q(".ch04-scene-explication"), { autoAlpha: 0, duration: 2 }, "scene-3")
+      .to(q(".ch04-scene-3"), { opacity: 1, duration: 2 }, "scene-3")
+      .to(q(".ch04-texte-3c"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-3c .ch04-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
+      .to(q(".ch04-texte-3c"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3c .ch04-ligne"), { opacity: 0, duration: 1 })
+      .to(q(".ch04-texte-3c"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- SCÈNE 4 : les ombres (texte simple : fondu, pause, fondu) -----
       .add("scene-4")
