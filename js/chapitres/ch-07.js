@@ -2,15 +2,12 @@
 
 export function createMedia(chapter) {
   return `
-    <!-- Le grand titre (position: fixed dans le CSS, au centre de l'écran) -->
-    <!-- Le japonais se transforme en français (même morph que le titre du chapitre 1) -->
-    <h3 class="ch07-intro-title ch07-title-morph">
-      <span class="ch07-titre-jp" lang="ja">永遠の思い出</span>
-      <span class="ch07-titre-fr">Le souvenir éternel</span>
-    </h3>
-
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
     <div class="ch07-scene" role="img" aria-label="Shin rend les larmes de Kiyo au ciel, au sommet du mont Fuji">
+      <h3 class="ch07-intro-title ch07-title-morph">
+        <span class="ch07-titre-jp" lang="ja">永遠の思い出</span>
+        <span class="ch07-titre-fr">Le souvenir éternel</span>
+      </h3>
 
       <!-- Les 5 images, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
       <!-- Scène 1 : Shin seul sur la véranda, la fiole à la main -->
@@ -78,6 +75,13 @@ export function animate(section, chapter) {
 
     // --- Morph du titre : le japonais devient le français ---
     // t = 0 : japonais / t = 1 : français
+    ScrollTrigger.create({
+      trigger: section,
+      start: "top bottom",
+      end: "bottom top",
+      toggleClass: { targets: "html", className: "ch07-title-active" },
+    });
+
     const titleMorph = { t: 0 };
     const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
@@ -96,9 +100,9 @@ export function animate(section, chapter) {
     gsap.set(q(".ch07-titre-jp"), { opacity: 1, filter: "blur(0px)" });
     gsap.set(q(".ch07-titre-fr"), { opacity: 0, filter: "blur(20px)" });
     // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
-    gsap.set(q(".ch07-rouleau"), { scaleX: 0, transformOrigin: "left center" });
-    // Les lignes de texte sont cachées et un peu plus bas
-    gsap.set(q(".ch07-ligne"), { opacity: 0, y: 12 });
+    gsap.set(q(".ch07-rouleau"), { "--roll-progress": 0, "--roll-origin": "left center" });
+    // Les lignes de texte sont cachées au départ
+    gsap.set(q(".ch07-ligne"), { opacity: 0 });
 
     // --- La timeline liée au défilement ---
     const tl = gsap.timeline({
@@ -115,9 +119,8 @@ export function animate(section, chapter) {
       },
     });
 
-    // ----- TITRE : il apparaît, passe au français, puis disparaît -----
-    tl.from(q(".ch07-intro-title"), { opacity: 0, duration: 3 })
-      .to(q(".ch07-intro-title"), { opacity: 1, duration: 4 })                 // pause en japonais
+    // ----- TITRE : visible dès l'arrivée, passe au français, puis disparaît -----
+    tl.to(q(".ch07-intro-title"), { opacity: 1, duration: 7 })                 // pause en japonais
       .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
       .to(titleMorph, { t: 1, duration: 4, ease: "power2.inOut", onUpdate: appliquerMorphTitre })
       .to(q(".ch07-intro-title"), { opacity: 1, duration: 8 })                 // pause en français
@@ -125,58 +128,58 @@ export function animate(section, chapter) {
 
       // ----- SCÈNE 1 : la fiole -----
       .to(q(".ch07-scene-1"), { opacity: 1, duration: 8 })
-      .to(q(".ch07-texte-1"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch07-texte-1 .ch07-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch07-texte-1"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch07-texte-1"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch07-texte-1 .ch07-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch07-texte-1"), { "--roll-progress": 1, duration: 7 })   // pause : le temps de lire
       .to(q(".ch07-texte-1 .ch07-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch07-texte-1"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch07-texte-1"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- SCÈNE 2 : le voyage -----
       // La scène 1 disparaît pendant que la scène 2 apparaît (même étiquette = en même temps)
       .add("scene-2")
       .to(q(".ch07-scene-1"), { autoAlpha: 0, duration: 2 }, "scene-2")
       .to(q(".ch07-scene-2"), { opacity: 1, duration: 2 }, "scene-2")
-      .to(q(".ch07-texte-2"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch07-texte-2 .ch07-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch07-texte-2"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch07-texte-2"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch07-texte-2 .ch07-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch07-texte-2"), { "--roll-progress": 1, duration: 7 })   // pause : le temps de lire
       .to(q(".ch07-texte-2 .ch07-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch07-texte-2"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch07-texte-2"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- SCÈNE 3 : le feu au sommet -----
       .add("scene-3")
       .to(q(".ch07-scene-2"), { autoAlpha: 0, duration: 2 }, "scene-3")
       .to(q(".ch07-scene-3"), { opacity: 1, duration: 2 }, "scene-3")
-      .to(q(".ch07-texte-3"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch07-texte-3 .ch07-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch07-texte-3"), { scaleX: 1, duration: 8 })   // pause : le temps de lire
+      .to(q(".ch07-texte-3"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch07-texte-3 .ch07-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch07-texte-3"), { "--roll-progress": 1, duration: 8 })   // pause : le temps de lire
       .to(q(".ch07-texte-3 .ch07-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch07-texte-3"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch07-texte-3"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- SCÈNE 4 : le mont Fuji, autrefois -----
       .add("scene-4")
       .to(q(".ch07-scene-3"), { autoAlpha: 0, duration: 2 }, "scene-4")
       .to(q(".ch07-scene-4"), { opacity: 1, duration: 2 }, "scene-4")
-      .to(q(".ch07-texte-4a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch07-texte-4a .ch07-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch07-texte-4a"), { scaleX: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch07-texte-4a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch07-texte-4a .ch07-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch07-texte-4a"), { "--roll-progress": 1, duration: 7 })   // pause : le temps de lire
       .to(q(".ch07-texte-4a .ch07-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch07-texte-4a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch07-texte-4a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
       // Deuxième rouleau, au même endroit : il se déplie quand on continue de défiler
-      .to(q(".ch07-texte-4b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch07-texte-4b .ch07-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch07-texte-4b"), { scaleX: 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch07-texte-4b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch07-texte-4b .ch07-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch07-texte-4b"), { "--roll-progress": 1, duration: 6 })   // pause : le temps de lire
       .to(q(".ch07-texte-4b .ch07-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch07-texte-4b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch07-texte-4b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- SCÈNE 5 : le mont Fuji aujourd'hui -----
       .add("scene-5")
       .to(q(".ch07-scene-4"), { autoAlpha: 0, duration: 2 }, "scene-5")
       .to(q(".ch07-scene-5"), { opacity: 1, duration: 2 }, "scene-5")
-      .to(q(".ch07-texte-5"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch07-texte-5 .ch07-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch07-texte-5"), { scaleX: 1, duration: 8 })   // pause : le temps de lire
+      .to(q(".ch07-texte-5"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch07-texte-5 .ch07-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch07-texte-5"), { "--roll-progress": 1, duration: 8 })   // pause : le temps de lire
       .to(q(".ch07-texte-5 .ch07-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch07-texte-5"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch07-texte-5"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
       // ----- FIN DU RÉCIT : zoom très lent, la dernière phrase apparaît et reste -----
       .add("fin")

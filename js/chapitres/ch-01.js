@@ -12,10 +12,6 @@ export function createMedia(chapter) {
   }).join("");
 
   return `
-    <h3 class="ch01-intro-title ch01-title-morph">
-      <span class="ch01-titre-jp" lang="ja">光の竹</span>
-      <span class="ch01-titre-fr">La tige de lumière</span>
-    </h3>
     <!-- Les textes posés sur le papier vide : simple fondu.
          Les textes posés sur une image : rouleau de papier (classe « ch01-rouleau »),
          chaque phrase (.ch01-ligne) apparaît l'une après l'autre. -->
@@ -29,6 +25,10 @@ export function createMedia(chapter) {
       <p class="ch01-ligne">Un jour, en jouant un peu trop loin, Shin s’enfonça seul entre les bambous…</p>
     </div>
     <div class="ch01-scene" role="img" aria-label="Un père et son fils dans une forêt de bambous">
+      <h3 class="ch01-intro-title ch01-title-morph">
+        <span class="ch01-titre-jp" lang="ja">光の竹</span>
+        <span class="ch01-titre-fr">La tige de lumière</span>
+      </h3>
       <img class="ch01-lumineux" src="documentation/medias/chap-01/lumineux.webp" alt="">
       <img class="ch01-decoupe ch01-fille-lumiere" src="documentation/medias/chap-01/fille_lumiere.webp" alt="Une fille lumineuse dans la forêt">
       <img class="ch01-decoupe ch01-garcon-fille" src="documentation/medias/chap-01/garcon_fille.webp" alt="Shin avec la fille lumineuse">
@@ -67,6 +67,13 @@ export function animate(section, chapter) {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
+    ScrollTrigger.create({
+      trigger: section,
+      start: "top bottom",
+      end: "bottom top",
+      toggleClass: { targets: "html", className: "ch01-title-active" },
+    });
+
     const titleMorph = { t: 0 };
     const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
@@ -84,9 +91,9 @@ export function animate(section, chapter) {
     gsap.set(q(".ch01-titre-jp"), { opacity: 1, filter: "blur(0px)" });
     gsap.set(q(".ch01-titre-fr"), { opacity: 0, filter: "blur(20px)" });
     // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
-    gsap.set(q(".ch01-rouleau"), { scaleX: 0, transformOrigin: "left center" });
-    // Les lignes de texte sont cachées et un peu plus bas
-    gsap.set(q(".ch01-ligne"), { opacity: 0, y: 12 });
+    gsap.set(q(".ch01-rouleau"), { "--roll-progress": 0, "--roll-origin": "left center" });
+    // Les lignes de texte sont cachées au départ
+    gsap.set(q(".ch01-ligne"), { opacity: 0 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -141,16 +148,15 @@ export function animate(section, chapter) {
         },
         "rideau-debut")
       // Scène 2 : rouleau au centre, sur le rideau fermé
-      .to(q(".ch01-texte-fermeture"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch01-texte-fermeture .ch01-ligne"), { opacity: 1, y: 0, duration: 1 })
-      .to(q(".ch01-texte-fermeture"), { scaleX: 1, duration: 4 })   // pause
+      .to(q(".ch01-texte-fermeture"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch01-texte-fermeture .ch01-ligne"), { opacity: 1, duration: 1 })
+      .to(q(".ch01-texte-fermeture"), { "--roll-progress": 1, duration: 4 })   // pause
       .to(q(".ch01-texte-fermeture .ch01-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch01-texte-fermeture"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch01-texte-fermeture"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
       .to(q(".ch01-texte"), { opacity: 0, duration: 0.2 })   // le texte de la scène 1 part (caché derrière le rideau)
       .set(q(".ch01-sol"), { autoAlpha: 0 })
       .set(q(".ch01-bambou-decor"), { autoAlpha: 0 })
       .set(q(".ch01-bambou-arriere"), { autoAlpha: 0 })
-      .set(q(".ch01-intro-title"), { opacity: 0 })
       .set(q(".ch01-pere"), { autoAlpha: 0 })
       .set(q(".ch01-fils"), { autoAlpha: 0 })
       .set(q(".ch01-lumineux"), { opacity: 1 })
@@ -231,10 +237,10 @@ export function animate(section, chapter) {
         scale: 0.1,
       })
       // Scène 5 : les enfants se regardent
-      .to(q(".ch01-texte-rencontre"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch01-texte-rencontre .ch01-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch01-texte-rencontre"), { scaleX: 1, duration: 8 })   // pause : le temps de lire
+      .to(q(".ch01-texte-rencontre"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch01-texte-rencontre .ch01-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch01-texte-rencontre"), { "--roll-progress": 1, duration: 8 })   // pause : le temps de lire
       .to(q(".ch01-texte-rencontre .ch01-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch01-texte-rencontre"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" });
+      .to(q(".ch01-texte-rencontre"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" });
   });
 }

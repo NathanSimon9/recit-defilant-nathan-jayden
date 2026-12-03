@@ -16,18 +16,18 @@
 .ch06-scene {
   position: relative;
   z-index: 1;
-  width: 100vw;
+  width: 100%;
   max-width: none;
   height: 100vh;
   min-height: 32rem;
-  margin: 0 0 0 calc(50% - 50vw);
+  margin: 0;
   overflow: hidden;
   background: transparent;
 }
 
 /* Le grand titre (violet, avec un halo or pâle comme la lumière de la lune) */
 .ch06-intro-title {
-  position: fixed;
+  position: absolute;
   top: 50%;
   left: 50%;
   z-index: 20;
@@ -48,7 +48,8 @@
   visibility: hidden; /* caché tant que le chapitre 6 n'est pas épinglé */
 }
 
-html.ch06-background-pinned .ch06-intro-title {
+html.ch06-background-pinned .ch06-intro-title,
+html.ch06-title-active .ch06-intro-title {
   visibility: visible;
 }
 
@@ -91,7 +92,7 @@ html.ch06-background-pinned {
    Les rouleaux de papier de ce chapitre (style propre au chapitre 6)
    - fond de papier : toujours lisible, même sur le ciel de nuit
    - deux baguettes violettes à gauche et à droite
-   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   - le JS déroule le papier sans mettre le texte à l'échelle
    ------------------------------------------------------------------ */
 .ch06-rouleau {
   position: absolute;
@@ -112,6 +113,26 @@ html.ch06-background-pinned {
   line-height: 1.45;
   text-align: center;
   pointer-events: none;
+}
+
+.ch06-rouleau {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ch06-rouleau::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 0.7rem solid #5e4a86;
+  border-right: 0.7rem solid #5e4a86;
+  border-radius: 0.3rem;
+  background: #f3ead6 url(../../documentation/medias/commun/clean-gray-paper.webp) center / cover;
+  box-shadow: 0 0.4rem 1.5rem rgba(50, 35, 75, 0.4);
+  content: "";
+  transform: scaleX(var(--roll-progress, 1));
+  transform-origin: var(--roll-origin, left center);
 }
 
 .ch06-rouleau p {
