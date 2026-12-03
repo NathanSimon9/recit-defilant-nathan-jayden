@@ -23,7 +23,7 @@
 
 /* Le grand titre */
 .ch02-intro-title {
-  position: fixed;
+  position: absolute;
   top: 50%;
   left: 50%;
   z-index: 20;
@@ -44,7 +44,8 @@
   visibility: hidden; /* caché tant que le chapitre 2 n'est pas épinglé */
 }
 
-html.ch02-background-pinned .ch02-intro-title {
+html.ch02-background-pinned .ch02-intro-title,
+html.ch02-title-active .ch02-intro-title {
   visibility: visible;
 }
 
@@ -111,7 +112,7 @@ html.ch02-background-pinned {
    - fond de papier (la même texture que la page) : toujours lisible
    - baguettes et texte aux couleurs du titre du chapitre (bleu-cyan),
      en plus foncé pour que le texte reste lisible sur le papier
-   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   - le JS déroule le papier sans mettre le texte à l'échelle
    ------------------------------------------------------------------ */
 .ch02-rouleau {
   position: absolute;
@@ -132,6 +133,26 @@ html.ch02-background-pinned {
   line-height: 1.55;
   text-align: center;
   pointer-events: none;
+}
+
+.ch02-rouleau {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ch02-rouleau::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 0.7rem solid #3f8f9e;
+  border-right: 0.7rem solid #3f8f9e;
+  border-radius: 0.3rem;
+  background: #f3ead6 url(../../documentation/medias/commun/clean-gray-paper.webp) center / cover;
+  box-shadow: 0 0.4rem 1.5rem rgba(30, 80, 95, 0.3);
+  content: "";
+  transform: scaleX(var(--roll-progress, 1));
+  transform-origin: var(--roll-origin, left center);
 }
 
 .ch02-rouleau p {

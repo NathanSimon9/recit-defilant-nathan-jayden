@@ -69,7 +69,7 @@
 }
 
 .ch03-intro-title {
-  position: fixed;
+  position: absolute;
   top: 50%;
   left: 50%;
   z-index: 20;
@@ -87,10 +87,20 @@
     0 0 2.5rem rgba(255, 210, 145, 0.95),
     0 0 6rem rgba(255, 221, 189, 0.8);
   transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch03-intro-title {
+    visibility: hidden;
+  }
+}
+
+html.ch03-background-pinned .ch03-intro-title,
+html.ch03-title-active .ch03-intro-title {
   visibility: visible;
 }
 
-/* La classe JS ajoute uniquement un état de fond lorsqu'il est épinglé */
+/* La classe JS épingle le fond et affiche le titre au début du chapitre */
 html.ch03-background-pinned {
   background-attachment: fixed;
 }
@@ -167,7 +177,7 @@ html.ch03-background-pinned {
    Les rouleaux de papier (emaki) qui portent le texte de ce chapitre
    - fond de papier (la même texture que la page) : toujours lisible
    - deux baguettes de bois à gauche et à droite, comme un vrai rouleau
-   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   - le JS déroule le papier sans mettre le texte à l'échelle
    ------------------------------------------------------------------ */
 .ch03-rouleau {
   position: absolute;
@@ -188,6 +198,26 @@ html.ch03-background-pinned {
   line-height: 1.55;
   text-align: center;
   pointer-events: none;
+}
+
+.ch03-rouleau {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ch03-rouleau::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 0.7rem solid #6f4938;
+  border-right: 0.7rem solid #6f4938;
+  border-radius: 0.3rem;
+  background: #f3ead6 url(../../documentation/medias/commun/clean-gray-paper.webp) center / cover;
+  box-shadow: 0 0.4rem 1.5rem rgba(80, 55, 35, 0.3);
+  content: "";
+  transform: scaleX(var(--roll-progress, 1));
+  transform-origin: var(--roll-origin, left center);
 }
 
 .ch03-rouleau p {
@@ -218,6 +248,11 @@ html.ch03-background-pinned {
   border-right-width: 0.5rem;
   font-size: clamp(1rem, 1.5vw, 1.6rem);
   transform: translate(-50%, -50%);
+}
+
+.ch03-rouleau-2::before {
+  border-left-width: 0.5rem;
+  border-right-width: 0.5rem;
 }
 
 /* Image 3 (les nobles arrivent) : centré, un peu plus bas que le bord,

@@ -6,11 +6,11 @@
 export function createMedia(chapter) {
   // Vos données : chapter.contenu (ex. chapter.contenu.sprite)
   return `
-    <h3 class="ch03-intro-title ch03-title-morph">
-      <span class="ch03-titre-jp" lang="ja">五人の求婚者</span>
-      <span class="ch03-titre-fr">Les cinq prétendants</span>
-    </h3>
     <div class="ch03-scene" role="img" aria-label="Kiyo et Shin face aux prétendants, puis au bord de la rivière">
+      <h3 class="ch03-intro-title ch03-title-morph">
+        <span class="ch03-titre-jp" lang="ja">五人の求婚者</span>
+        <span class="ch03-titre-fr">Les cinq prétendants</span>
+      </h3>
       <img class="ch03-background" src="documentation/medias/chap-03/background_ch-3.png" alt="">
       <img class="ch03-personnage ch03-fille-jeune" src="documentation/medias/chap-03/fille_jeune.png" alt="Kiyo jeune">
       <img class="ch03-personnage ch03-garcon-jeune" src="documentation/medias/chap-03/garcon_jeune.png" alt="Shin jeune">
@@ -100,6 +100,13 @@ export function animate(section, chapter) {
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
+    ScrollTrigger.create({
+      trigger: section,
+      start: "top bottom",
+      end: "bottom top",
+      toggleClass: { targets: "html", className: "ch03-title-active" },
+    });
+
     const titleMorph = { t: 0 };
     const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
@@ -132,10 +139,10 @@ export function animate(section, chapter) {
     gsap.set(q(".ch03-noble"), { opacity: 0, y: "100vh" });
     gsap.set(q(".ch03-riviere"), { opacity: 0 });
     // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
-    gsap.set(q(".ch03-rouleau"), { scaleX: 0, transformOrigin: "left center" });
-    // Les lignes de texte sont cachées et un peu plus bas
-    gsap.set(q(".ch03-ligne"), { opacity: 0, y: 12 });
-    gsap.set(q(".ch03-epreuve"), { opacity: 0, y: 12 });
+    gsap.set(q(".ch03-rouleau"), { "--roll-progress": 0, "--roll-origin": "left center" });
+    // Les lignes de texte sont cachées au départ
+    gsap.set(q(".ch03-ligne"), { opacity: 0 });
+    gsap.set(q(".ch03-epreuve"), { opacity: 0 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -151,8 +158,7 @@ export function animate(section, chapter) {
       },
     });
 
-    tl.from(q(".ch03-intro-title"), { opacity: 0, duration: 1 })
-      .to(q(".ch03-intro-title"), { opacity: 1, duration: 1 })
+    tl.to(q(".ch03-intro-title"), { opacity: 1, duration: 2 })
       .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
       .to(titleMorph, { t: 1, duration: 2, ease: "power2.inOut", onUpdate: appliquerMorphTitre })
       .to(q(".ch03-intro-title"), { opacity: 1, duration: 2 })
@@ -172,11 +178,11 @@ export function animate(section, chapter) {
       })
 
       // ----- ROULEAU 1 : les enfants grandissent -----
-      .to(q(".ch03-rouleau-1"), { scaleX: 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
-      .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.6 })
-      .to(q(".ch03-rouleau-1"), { scaleX: 1, duration: 5 })                          // pause : le temps de lire
+      .to(q(".ch03-rouleau-1"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 1, duration: 1, stagger: 0.6 })
+      .to(q(".ch03-rouleau-1"), { "--roll-progress": 1, duration: 5 })                          // pause : le temps de lire
       .to(q(".ch03-rouleau-1 .ch03-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch03-rouleau-1"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule vers la droite
+      .to(q(".ch03-rouleau-1"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule vers la droite
       .to(q(".ch03-fille-jeune, .ch03-garcon-jeune"), {
         opacity: 0,
         scale: 1.04,
@@ -191,18 +197,18 @@ export function animate(section, chapter) {
       }, "morph-adultes")
 
       // ----- ROULEAU 2 : Kiyo à dix-huit ans -----
-      .to(q(".ch03-rouleau-2a"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.6 })
-      .to(q(".ch03-rouleau-2a"), { scaleX: 1, duration: 5 })                          // pause
+      .to(q(".ch03-rouleau-2a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 1, duration: 1, stagger: 0.6 })
+      .to(q(".ch03-rouleau-2a"), { "--roll-progress": 1, duration: 5 })                          // pause
       .to(q(".ch03-rouleau-2a .ch03-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch03-rouleau-2a"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
       // ----- ROULEAU 2b : ce que Shin est devenu (même endroit) -----
-      .to(q(".ch03-rouleau-2b"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch03-rouleau-2b"), { scaleX: 1, duration: 6 })                         // pause
+      .to(q(".ch03-rouleau-2b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch03-rouleau-2b"), { "--roll-progress": 1, duration: 6 })                         // pause
       .to(q(".ch03-rouleau-2b .ch03-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch03-rouleau-2b"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-2b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
       .to(q(".ch03-fille-adulte, .ch03-garcon-adulte"), {
         opacity: 0,
         duration: 1,
@@ -218,11 +224,11 @@ export function animate(section, chapter) {
       })
 
       // ----- ROULEAU 3 : les nobles arrivent -----
-      .to(q(".ch03-rouleau-3"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 1, y: 0, duration: 1, stagger: 0.8 })
-      .to(q(".ch03-rouleau-3"), { scaleX: 1, duration: 6 })                          // pause
+      .to(q(".ch03-rouleau-3"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
+      .to(q(".ch03-rouleau-3"), { "--roll-progress": 1, duration: 6 })                          // pause
       .to(q(".ch03-rouleau-3 .ch03-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch03-rouleau-3"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-3"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
       .to(q(".ch03-pretendants"), { opacity: 0, duration: 2 }, "apparition-nobles")
       .to(q(".ch03-background"), {
         opacity: 1,
@@ -261,12 +267,13 @@ export function animate(section, chapter) {
       })
 
       // ----- ROULEAU 4 : les épreuves impossibles, une par une -----
-      .to(q(".ch03-rouleau-4"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 1, y: 0, duration: 1 })
-      .to(q(".ch03-epreuve"), { opacity: 1, y: 0, duration: 1, stagger: 1.2 })
-      .to(q(".ch03-rouleau-4"), { scaleX: 1, duration: 8 })                          // pause plus longue : la fin du chapitre
+      .to(q(".ch03-rouleau-4"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 1, duration: 1 })
+      .to(q(".ch03-epreuve"), { opacity: 1, duration: 1, stagger: 1.2 })
+      .to(q(".ch03-rouleau-4"), { "--roll-progress": 1, duration: 8 })                          // pause plus longue : la fin du chapitre
       .to(q(".ch03-rouleau-4 .ch03-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch03-rouleau-4"), { scaleX: 0, transformOrigin: "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-4"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch03-epreuve"), { opacity: 0, duration: 1, stagger: 0.1 }, "<")
       .to(q(".ch03-noble"), {
         y: "100vh",
         duration: 1,
@@ -282,13 +289,12 @@ export function animate(section, chapter) {
         duration: 2,
         ease: "power2.out",
       }, "arrivee-riviere")
-      .to(q(".ch03-rouleau-5"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch03-rouleau-5 .ch03-ligne"), { opacity: 1, y: 0, duration: 1 })
-      .to(q(".ch03-rouleau-5"), { scaleX: 1, duration: 5 })
+      .to(q(".ch03-rouleau-5"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-5 .ch03-ligne"), { opacity: 1, duration: 1 })
+      .to(q(".ch03-rouleau-5"), { "--roll-progress": 1, duration: 5 })
       .to(q(".ch03-rouleau-5 .ch03-ligne"), { opacity: 0, duration: 1 }, "transition-riviere-ensemble")
       .to(q(".ch03-rouleau-5"), {
-        scaleX: 0,
-        transformOrigin: "right center",
+        "--roll-progress": 0, "--roll-origin": "right center",
         duration: 1.5,
         ease: "power2.inOut",
       }, "transition-riviere-ensemble")
@@ -301,13 +307,12 @@ export function animate(section, chapter) {
         duration: 2,
         ease: "power2.out",
       }, "transition-riviere-ensemble")
-      .to(q(".ch03-rouleau-6"), { scaleX: 1, duration: 2, ease: "power2.inOut" })
-      .to(q(".ch03-rouleau-6 .ch03-ligne"), { opacity: 1, y: 0, duration: 1 })
-      .to(q(".ch03-rouleau-6"), { scaleX: 1, duration: 6 })
+      .to(q(".ch03-rouleau-6"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
+      .to(q(".ch03-rouleau-6 .ch03-ligne"), { opacity: 1, duration: 1 })
+      .to(q(".ch03-rouleau-6"), { "--roll-progress": 1, duration: 6 })
       .to(q(".ch03-rouleau-6 .ch03-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch03-rouleau-6"), {
-        scaleX: 0,
-        transformOrigin: "right center",
+        "--roll-progress": 0, "--roll-origin": "right center",
         duration: 1.5,
         ease: "power2.inOut",
       });

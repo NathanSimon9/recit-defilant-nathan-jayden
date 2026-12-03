@@ -74,7 +74,7 @@
 
 /* Le grand titre (bleu nuit, avec un halo pâle comme la lune) */
 .ch05-intro-title {
-  position: fixed;
+  position: absolute;
   top: 50%;
   left: 50%;
   z-index: 20;
@@ -95,7 +95,8 @@
   visibility: hidden; /* caché tant que le chapitre 5 n'est pas épinglé */
 }
 
-html.ch05-background-pinned .ch05-intro-title {
+html.ch05-background-pinned .ch05-intro-title,
+html.ch05-title-active .ch05-intro-title {
   visibility: visible;
 }
 
@@ -138,7 +139,7 @@ html.ch05-background-pinned {
    Les rouleaux de papier de ce chapitre (style propre au chapitre 5)
    - fond de papier : toujours lisible, même sur le ciel de nuit
    - deux baguettes bleu nuit à gauche et à droite
-   - le JS les déroule avec scaleX (0 → 1), depuis la gauche
+   - le JS déroule le papier sans mettre le texte à l'échelle
    ------------------------------------------------------------------ */
 .ch05-rouleau {
   position: absolute;
@@ -159,6 +160,26 @@ html.ch05-background-pinned {
   line-height: 1.45;
   text-align: center;
   pointer-events: none;
+}
+
+.ch05-rouleau {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ch05-rouleau::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 0.7rem solid #34446e;
+  border-right: 0.7rem solid #34446e;
+  border-radius: 0.3rem;
+  background: #f3ead6 url(../../documentation/medias/commun/clean-gray-paper.webp) center / cover;
+  box-shadow: 0 0.4rem 1.5rem rgba(20, 25, 50, 0.45);
+  content: "";
+  transform: scaleX(var(--roll-progress, 1));
+  transform-origin: var(--roll-origin, left center);
 }
 
 .ch05-rouleau p {
