@@ -8,7 +8,7 @@
 const MOON_URL = "https://www.cyclecalcs.com/v2/moon";
 
 const MOON_IMAGE = new URL(
-  "../../documentation/medias/chap-05/lune.webp",
+  "../../documentation/medias/chap-05/lune.png",
   import.meta.url
 ).href;
 
@@ -115,10 +115,8 @@ function displayMoon(element, moon) {
 
   element.innerHTML = `
     <div class="moon-visual">
-      <img
-        class="moon-image"
-        src="${MOON_IMAGE}"
-        alt="Lune"
+      <div
+        class="moon-image-mask"
         style="
           -webkit-mask-image: ${masks.image};
           mask-image: ${masks.image};
@@ -128,6 +126,8 @@ function displayMoon(element, moon) {
           mask-size: 100% 100%;
         "
       >
+        <img class="moon-image" src="${MOON_IMAGE}" alt="Lune">
+      </div>
       <div
         class="moon-phase-outline"
         aria-hidden="true"
@@ -171,8 +171,15 @@ export function createMedia(chapter) {
       <img class="ch05-image ch05-scene-explication" src="documentation/medias/chap-05/chap5_scene3_explication.webp" alt="">
       <!-- Scène 4 : les mains jointes devant la lune -->
       <img class="ch05-image ch05-scene-4" src="documentation/medias/chap-05/chap5_scene4.webp" alt="">
-      <!-- Scène 5 : la tête sur son épaule (fin du chapitre) -->
-      <img class="ch05-image ch05-scene-5" src="documentation/medias/chap-05/chap5_scene5.webp" alt="">
+      <!-- Scène 5 : le paysage, avec les personnages sur un calque indépendant -->
+      <img class="ch05-image ch05-scene-5" src="documentation/medias/chap-05/backgroun_lune.png" alt="">
+      <div class="ch05-personnage-lune-layer" aria-hidden="true">
+        <img
+          class="ch05-personnage-lune"
+          src="documentation/medias/chap-05/personnage_lune.png"
+          alt=""
+        >
+      </div>
 
       <!-- Les textes sont sur des rouleaux de papier (classe « ch05-rouleau », style dans ch-05.css) ;
            chaque phrase (.ch05-ligne) apparaît l'une après l'autre.
@@ -244,6 +251,7 @@ export function animate(section, chapter) {
   // q(".classe") cherche seulement DANS ce chapitre
   const q = gsap.utils.selector(section);
   const mm = gsap.matchMedia();
+  const scene = section.querySelector(".ch05-scene");
 
   // --- La vraie lune : chargement lorsque le chapitre approche de l'écran ---
   const moonElement = section.querySelector(".moon-phase");
@@ -317,6 +325,7 @@ export function animate(section, chapter) {
         end: "+=2900%",            // 6 images, beaucoup de texte et la vraie lune à la fin
         pin: true,
         scrub: 2,
+        invalidateOnRefresh: true,
         toggleClass: {
           targets: "html",
           className: "ch05-background-pinned",
@@ -400,7 +409,8 @@ export function animate(section, chapter) {
       .add("scene-5")
       .to(q(".ch05-scene-4"), { autoAlpha: 0, duration: 2 }, "scene-5")
       .to(q(".ch05-scene-5"), { opacity: 1, duration: 2 }, "scene-5")
-      .fromTo(q(".ch05-lune"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 3 }, "scene-5")
+      .fromTo(q(".ch05-lune"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 3 }, "scene-5")
+      .fromTo(q(".ch05-personnage-lune-layer"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 3 }, "scene-5")
       .to(q(".ch05-texte-5a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
       .to(q(".ch05-texte-5a .ch05-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
       .to(q(".ch05-texte-5a"), { "--roll-progress": 1, duration: 8 })   // pause : le temps de lire
@@ -415,6 +425,13 @@ export function animate(section, chapter) {
       // ----- FIN : la dernière image, la phrase et les données de la lune apparaissent ensemble -----
       .add("fin")
       .to(q(".ch05-scene-5"), { scale: 1.06, duration: 10, ease: "none" }, "fin")
+      .to(q(".ch05-lune"), {
+        scale: 1.06,
+        y: () => -scene.clientHeight * 0.015,
+        duration: 10,
+        ease: "none"
+      }, "fin")
+      .to(q(".ch05-personnage-lune-layer"), { scale: 1.06, duration: 10, ease: "none" }, "fin")
       .to(q(".ch05-texte-fin"), { opacity: 1, duration: 2 }, "fin+=1")
       .to(q(".ch05-texte-fin"), { opacity: 1, duration: 8 }, "fin+=3");
   });
