@@ -2,13 +2,17 @@ html {
     position: absolute;
     margin: 0;
     padding: 0;
-    width: 100vw;
+    width: 100%;
     box-shadow: 2px 3px 20px black, 0 0 130px #8a4d0f inset;
     background:url(../documentation/medias/commun/clean-gray-paper.webp);
     background-color: #EDE6D6;
     background-attachment: scroll;
     filter: sepia(20%) contrast(110%) brightness(95%);
     
+}
+
+body {
+  margin: 0;
 }
 
 html.ch01-background-pinned {
@@ -74,16 +78,16 @@ html.ch01-background-pinned {
 
 #navigation ol {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;                       /* petit écran : on peut glisser la barre */
 }
 
 #navigation button {
-  padding: 0.4rem 0.8rem;
+  padding: 0.4rem 0.5rem;
   border: none;
   border-bottom: 2px solid transparent;
   background: none;
