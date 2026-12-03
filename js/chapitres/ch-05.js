@@ -15,8 +15,7 @@ const MOON_IMAGE = new URL(
 // Données de secours
 const fallbackMoon = {
   name: "Waning Gibbous",
-  illumination: 98,
-  date: "25 novembre 2026"
+  illumination: 98
 };
 
 // Les noms des phases en français (l'API les donne en anglais)
@@ -48,8 +47,8 @@ async function loadMoon() {
   return result.data;
 }
 
-// Création du masque
-function createMoonMask(illumination, phaseName) {
+// Création du masque circulaire et du contour de la phase
+function createMoonMasks(illumination, phaseName) {
   const percentage = Math.max(0, Math.min(100, Number(illumination)));
   const phase = phaseName.toLowerCase();
 
@@ -57,40 +56,62 @@ function createMoonMask(illumination, phaseName) {
     phase.includes("waxing") ||
     phase.includes("first quarter");
 
-  // Pourcentage de surface à masquer
-  const maskedPercentage = 100 - percentage;
+  const maskedFraction = (100 - percentage) / 100;
 
-  if (maskedPercentage <= 0) {
-    return "none";
+  if (maskedFraction <= 0) {
+    return { image: "none", outline: "none" };
   }
 
-  if (maskedPercentage >= 100) {
-    return "linear-gradient(transparent, transparent)";
+  if (maskedFraction >= 1) {
+    return {
+      image: "linear-gradient(transparent, transparent)",
+      outline: "none"
+    };
   }
 
-  // Orientation conservée
-  const invertedWaxing = !waxing;
-  const center = invertedWaxing ? "100%" : "0%";
+  // Solve the overlap of two equal circles to match the masked area.
+  let lower = 0;
+  let upper = 1;
+  for (let i = 0; i < 32; i++) {
+    const offset = (lower + upper) / 2;
+    const overlap =
+      (2 / Math.PI) *
+      (Math.acos(offset) - offset * Math.sqrt(1 - offset * offset));
 
-  // Dimension du masque
-  const radius = (4 * maskedPercentage) / Math.PI;
+    if (overlap > maskedFraction) {
+      lower = offset;
+    } else {
+      upper = offset;
+    }
+  }
 
-  // Contour elliptique adouci
-  return `radial-gradient(
-    ellipse ${radius}% 50% at ${center},
-    transparent 98%,
-    black 100%
-  )`;
+  const direction = waxing ? -1 : 1;
+  const center = `${50 + direction * ((lower + upper) / 2) * 100}%`;
+
+  return {
+    image: `radial-gradient(
+      ellipse 50% 50% at ${center} 50%,
+      transparent 99%,
+      black 100%
+    )`,
+    outline: `radial-gradient(
+      ellipse 50% 50% at ${center} 50%,
+      transparent 98.5%,
+      black 99%,
+      black 99.5%,
+      transparent 100%
+    )`
+  };
 }
 
 // Affichage de la lune
-function displayMoon(element, moon, offline = false) {
+function displayMoon(element, moon) {
   const percentage = Math.max(
     0,
     Math.min(100, Number(moon.illumination) || 0)
   );
 
-  const mask = createMoonMask(percentage, moon.name);
+  const masks = createMoonMasks(percentage, moon.name);
 
   element.innerHTML = `
     <div class="moon-visual">
@@ -99,27 +120,33 @@ function displayMoon(element, moon, offline = false) {
         src="${MOON_IMAGE}"
         alt="Lune"
         style="
-          -webkit-mask-image: ${mask};
-          mask-image: ${mask};
+          -webkit-mask-image: ${masks.image};
+          mask-image: ${masks.image};
           -webkit-mask-repeat: no-repeat;
           mask-repeat: no-repeat;
           -webkit-mask-size: 100% 100%;
           mask-size: 100% 100%;
         "
       >
+      <div
+        class="moon-phase-outline"
+        aria-hidden="true"
+        style="
+          -webkit-mask-image: ${masks.outline};
+          mask-image: ${masks.outline};
+          -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+          -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+        "
+      ></div>
     </div>
-
-    <div class="moon-info">
-      <p>${nomPhaseFrancais(moon.name)}</p>
-      <p>${percentage}% éclairée</p>
-    </div>
-
-    ${offline ? `
-      <small class="moon-offline">
-        Données hors ligne — relevé du ${fallbackMoon.date}
-      </small>
-    ` : ""}
   `;
+
+  const caption = element.closest(".ch05-scene")?.querySelector(".ch05-texte-fin");
+  if (caption) {
+    caption.textContent = `Au-dessus d’eux, la Lune était éclairée à ${percentage} %; sa phase était « ${nomPhaseFrancais(moon.name)} ».`;
+  }
 }
 
 
@@ -201,15 +228,12 @@ export function createMedia(chapter) {
         <p class="ch05-ligne">Sans le savoir, ils lui avaient offert ce qu’elle avait vécu de plus beau.</p>
       </div>
 
-      <!-- Fin du chapitre : texte simple, sans parchemin, dans le ciel à droite de la lune -->
-      <p class="ch05-texte ch05-texte-fin">Au-dessus d’eux, la lune était presque ronde.</p>
+      <!-- Fin du chapitre : les données de la lune réelle remplacent ce texte après leur chargement -->
+      <p class="ch05-texte ch05-texte-fin">Au-dessus d’eux, la Lune brillait dans le ciel.</p>
 
-      <!-- La vraie lune de ce soir (remplie par displayMoon), au centre, à la toute fin -->
+      <!-- La lune de l'API (remplie par displayMoon), visible pendant la scène finale -->
       <div class="lune ch05-lune">
-        <p class="ch05-lune-titre">Et ce soir, dans notre ciel…</p>
-        <div class="moon-phase">
-          <p>Chargement de la lune...</p>
-        </div>
+        <div class="moon-phase"></div>
       </div>
     </div>
   `;
@@ -240,7 +264,7 @@ export function animate(section, chapter) {
 
       } catch (error) {
         console.error("Erreur API lunaire :", error);
-        displayMoon(moonElement, fallbackMoon, true);
+        displayMoon(moonElement, fallbackMoon);
       }
     }, {
       rootMargin: "200px"
@@ -376,6 +400,7 @@ export function animate(section, chapter) {
       .add("scene-5")
       .to(q(".ch05-scene-4"), { autoAlpha: 0, duration: 2 }, "scene-5")
       .to(q(".ch05-scene-5"), { opacity: 1, duration: 2 }, "scene-5")
+      .fromTo(q(".ch05-lune"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 3 }, "scene-5")
       .to(q(".ch05-texte-5a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
       .to(q(".ch05-texte-5a .ch05-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
       .to(q(".ch05-texte-5a"), { "--roll-progress": 1, duration: 8 })   // pause : le temps de lire
@@ -387,16 +412,10 @@ export function animate(section, chapter) {
       .to(q(".ch05-texte-5b .ch05-ligne"), { opacity: 0, duration: 1 })
       .to(q(".ch05-texte-5b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
 
-      // ----- FIN : zoom très lent vers la lune, la dernière phrase apparaît dans le ciel -----
+      // ----- FIN : la dernière image, la phrase et les données de la lune apparaissent ensemble -----
       .add("fin")
       .to(q(".ch05-scene-5"), { scale: 1.06, duration: 10, ease: "none" }, "fin")
       .to(q(".ch05-texte-fin"), { opacity: 1, duration: 2 }, "fin+=1")
-      .to(q(".ch05-texte-fin"), { opacity: 0, duration: 2 }, "fin+=8")
-
-      // ----- LA VRAIE LUNE : l'image s'assombrit et la lune de ce soir apparaît au centre -----
-      .add("vraie-lune")
-      .to(q(".ch05-scene-5"), { opacity: 0.3, duration: 3 }, "vraie-lune")
-      .fromTo(q(".ch05-lune"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 3 }, "vraie-lune")
-      .to(q(".ch05-lune"), { autoAlpha: 1, duration: 8 });   // pause : on la regarde avant le chapitre suivant
+      .to(q(".ch05-texte-fin"), { opacity: 1, duration: 8 }, "fin+=3");
   });
 }

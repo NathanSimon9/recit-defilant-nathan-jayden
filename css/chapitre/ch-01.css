@@ -56,6 +56,17 @@
   mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0.75) 72%, transparent 100%);
 }
 
+.ch01-garcon-fille {
+  -webkit-mask-image:
+    radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0.75) 72%, transparent 100%),
+    linear-gradient(to bottom, #000 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0.75) 72%, transparent 100%),
+    linear-gradient(to bottom, #000 85%, transparent 100%);
+  mask-composite: intersect;
+}
+
 .ch01-halo {
   position: absolute;
   top: 50%;
