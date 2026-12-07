@@ -8,8 +8,5 @@
 ## Crédits des médias
 
 | Média | Chapitre | Source | Auteur | Licence | Modifié? |
-|---|---|---|---|---|---|
-|  |  |  |  |  |  |
-|  |  |  |  | : |  |
-[
+Tout les médias du récit on été généré par Firefly 
 https://nathansimon9.github.io/recit-defilant-nathan-jayden/
