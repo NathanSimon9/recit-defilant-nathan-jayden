@@ -12,7 +12,7 @@
   display: none;
 }
 
-/* La scène épinglée : prend tout l'écran */
+
 .ch07-scene {
   position: relative;
   z-index: 1;
