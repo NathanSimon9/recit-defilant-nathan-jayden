@@ -8,7 +8,7 @@
 const MOON_URL = "https://www.cyclecalcs.com/v2/moon";
 
 const MOON_IMAGE = new URL(
-  "../../documentation/medias/chap-05/lune.png",
+  "../../documentation/medias/chap-05/lune.webp",
   import.meta.url
 ).href;
 
@@ -172,11 +172,11 @@ export function createMedia(chapter) {
       <!-- Scène 4 : les mains jointes devant la lune -->
       <img class="ch05-image ch05-scene-4" src="documentation/medias/chap-05/chap5_scene4.webp" alt="">
       <!-- Scène 5 : le paysage, avec les personnages sur un calque indépendant -->
-      <img class="ch05-image ch05-scene-5" src="documentation/medias/chap-05/backgroun_lune.png" alt="">
+      <img class="ch05-image ch05-scene-5" src="documentation/medias/chap-05/backgroun_lune.webp" alt="">
       <div class="ch05-personnage-lune-layer" aria-hidden="true">
         <img
           class="ch05-personnage-lune"
-          src="documentation/medias/chap-05/personnage_lune.png"
+          src="documentation/medias/chap-05/personnage_lune.webp"
           alt=""
         >
       </div>

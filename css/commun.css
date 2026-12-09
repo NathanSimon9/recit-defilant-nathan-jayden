@@ -112,14 +112,14 @@ html.ch01-background-pinned {
 /* Police du récit : fichiers dans le projet, aucun lien extérieur */
 @font-face {
   font-family: "Shippori Mincho";
-  src: url("../documentation/fonts/ShipporiMincho-Medium.ttf") format("truetype");
+  src: url("../documentation/font/ShipporiMincho-Medium.subset.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Shippori Mincho";
-  src: url("../documentation/fonts/ShipporiMincho-Bold.ttf") format("truetype");
+  src: url("../documentation/font/ShipporiMincho-Bold.subset.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }

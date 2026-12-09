@@ -11,19 +11,19 @@ export function createMedia(chapter) {
         <span class="ch03-titre-jp" lang="ja">五人の求婚者</span>
         <span class="ch03-titre-fr">Les cinq prétendants</span>
       </h3>
-      <img class="ch03-background" src="documentation/medias/chap-03/background_ch-3.png" alt="">
-      <img class="ch03-personnage ch03-fille-jeune" src="documentation/medias/chap-03/fille_jeune.png" alt="Kiyo jeune">
-      <img class="ch03-personnage ch03-garcon-jeune" src="documentation/medias/chap-03/garcon_jeune.png" alt="Shin jeune">
-      <img class="ch03-personnage ch03-fille-adulte" src="documentation/medias/chap-03/fille_adulte.png" alt="Kiyo adulte">
-      <img class="ch03-personnage ch03-garcon-adulte" src="documentation/medias/chap-03/garcon_adulte.png" alt="Shin adulte">
-      <img class="ch03-pretendants" src="documentation/medias/chap-03/5_pretendant.png" alt="Les cinq prétendants">
-      <img class="ch03-noble ch03-noble-jaune" src="documentation/medias/chap-03/jaune.png" alt="">
-      <img class="ch03-noble ch03-noble-mauve" src="documentation/medias/chap-03/mauve.png" alt="">
-      <img class="ch03-noble ch03-noble-rouge" src="documentation/medias/chap-03/rouge.png" alt="">
-      <img class="ch03-noble ch03-noble-verte" src="documentation/medias/chap-03/verte.png" alt="">
-      <img class="ch03-noble ch03-noble-bleu" src="documentation/medias/chap-03/bleu.png" alt="">
-      <img class="ch03-riviere ch03-riviere-seule" src="documentation/medias/chap-03/riviere_seul.png" alt="">
-      <img class="ch03-riviere ch03-riviere-ensemble" src="documentation/medias/chap-03/riviere_enssemble.png" alt="">
+      <img class="ch03-background" src="documentation/medias/chap-03/background_ch-3.webp" alt="">
+      <img class="ch03-personnage ch03-fille-jeune" src="documentation/medias/chap-03/fille_jeune.webp" alt="Kiyo jeune">
+      <img class="ch03-personnage ch03-garcon-jeune" src="documentation/medias/chap-03/garcon_jeune.webp" alt="Shin jeune">
+      <img class="ch03-personnage ch03-fille-adulte" src="documentation/medias/chap-03/fille_adulte.webp" alt="Kiyo adulte">
+      <img class="ch03-personnage ch03-garcon-adulte" src="documentation/medias/chap-03/garcon_adulte.webp" alt="Shin adulte">
+      <img class="ch03-pretendants" src="documentation/medias/chap-03/5_pretendant.webp" alt="Les cinq prétendants">
+      <img class="ch03-noble ch03-noble-jaune" src="documentation/medias/chap-03/jaune.webp" alt="">
+      <img class="ch03-noble ch03-noble-mauve" src="documentation/medias/chap-03/mauve.webp" alt="">
+      <img class="ch03-noble ch03-noble-rouge" src="documentation/medias/chap-03/rouge.webp" alt="">
+      <img class="ch03-noble ch03-noble-verte" src="documentation/medias/chap-03/verte.webp" alt="">
+      <img class="ch03-noble ch03-noble-bleu" src="documentation/medias/chap-03/bleu.webp" alt="">
+      <img class="ch03-riviere ch03-riviere-seule" src="documentation/medias/chap-03/riviere_seul.webp" alt="">
+      <img class="ch03-riviere ch03-riviere-ensemble" src="documentation/medias/chap-03/riviere_enssemble.webp" alt="">
 
       <!-- Les textes sont sur des rouleaux de papier (classe « ch03-rouleau », style dans ch-03.css) ;
            chaque ligne (.ch03-ligne) apparaît l'une après l'autre. -->
@@ -54,23 +54,23 @@ export function createMedia(chapter) {
         <p class="ch03-ligne">Pour les décourager, elle leur donna des épreuves impossibles :</p>
         <p class="ch03-epreuves">
           <span class="ch03-epreuve">
-            <img class="ch03-objet" src="documentation/medias/chap-03/bol.png" alt="">
+            <img class="ch03-objet" src="documentation/medias/chap-03/bol.webp" alt="">
             <span class="ch03-epreuve-texte">le bol de pierre de Bouddha</span>
           </span>
           <span class="ch03-epreuve">
-            <img class="ch03-objet" src="documentation/medias/chap-03/branche.png" alt="">
+            <img class="ch03-objet" src="documentation/medias/chap-03/branche.webp" alt="">
             <span class="ch03-epreuve-texte">une branche aux fruits de perles</span>
           </span>
           <span class="ch03-epreuve">
-            <img class="ch03-objet" src="documentation/medias/chap-03/robe.png" alt="">
+            <img class="ch03-objet" src="documentation/medias/chap-03/robe.webp" alt="">
             <span class="ch03-epreuve-texte">une robe en peau de rat de feu</span>
           </span>
           <span class="ch03-epreuve">
-            <img class="ch03-objet" src="documentation/medias/chap-03/joyaux.png" alt="">
+            <img class="ch03-objet" src="documentation/medias/chap-03/joyaux.webp" alt="">
             <span class="ch03-epreuve-texte">le joyau du cou d’un dragon</span>
           </span>
           <span class="ch03-epreuve">
-            <img class="ch03-objet" src="documentation/medias/chap-03/coquillage.png" alt="">
+            <img class="ch03-objet" src="documentation/medias/chap-03/coquillage.webp" alt="">
             <span class="ch03-epreuve-texte">le coquillage d’une hirondelle</span>
           </span>
         </p>
