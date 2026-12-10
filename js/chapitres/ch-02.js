@@ -6,7 +6,7 @@ export function createMedia(chapter) {
     const index = String(i).padStart(3, "0");
     return `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/chap-02/spritesheet/spritesheet${index}.webp" alt="">`;
   }).join("");
-
+// firefox bug sprite return # 46 `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/chap-02/spritesheet/spritesheet${index}.webp" decoding="sync" alt="">`;
   return `
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
     <div class="ch02-scene" role="img" aria-label="Shin fait découvrir le monde à Kiyo">

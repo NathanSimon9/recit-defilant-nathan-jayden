@@ -96,6 +96,7 @@ html.ch02-background-pinned {
   visibility: hidden;                   /* cachée en dehors de son moment */
   animation: ch02-sprite-frame 5s infinite;
   animation-delay: calc(var(--i) * 0.05s);  /* l'image n° i passe après i × 0,1 s */
+  
 }
 
 /* Visible au tout début de son tour (1 % de 11 s ≈ 0,11 s), puis cachée.
