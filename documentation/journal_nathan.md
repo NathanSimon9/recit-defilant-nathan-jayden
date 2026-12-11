@@ -70,4 +70,11 @@ comment integrer une api qui fonctionne
 terminer la version beta
 
 ### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+
 firefly pour tout les medias
+
+## QA croisée (QA que j'ai fait du récit d'une autre équipe)
+
+- Dépôt testé (Dépot GitHub du récit de l'autre équipe) : https://github.com/NicolasCruzzz/recit_defilant_nicolas_cristian
+- Récit testé (Site web live du récit de l'autre équipe) : https://nicolascruzzz.github.io/recit_defilant_nicolas_cristian/
+- Mon rapport de tests croisés : (le lien de l'issue « Rapport de tests : Prénom ») https://github.com/NicolasCruzzz/recit_defilant_nicolas_cristian/issues/12
