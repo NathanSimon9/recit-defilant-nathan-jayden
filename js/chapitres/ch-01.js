@@ -1,9 +1,9 @@
 // Chapitre 1 : la tige de lumière
 
 export function createMedia(chapter) {
-  const rideauBambous = Array.from({ length: 30 }, (_, index) => {
-    const positionGauche = index * (50 / 30);
-    const positionDroit = 50 + index * (50 / 30);
+  const rideauBambous = Array.from({ length: 40 }, (_, index) => {
+    const positionGauche = index * (50 / 40);
+    const positionDroit = 50 + index * (50 / 40);
     const profondeur = ["rideau-loin", "rideau-milieu", "rideau-proche"][index % 3];
     return `
       <img class="ch01-rideau-bambou ${profondeur} rideau-gauche" style="left: ${positionGauche}%;" src="documentation/medias/chap-01/Bambo_decouper.webp" alt="">
