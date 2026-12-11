@@ -1,12 +1,11 @@
 // Chapitre 2 : une enfant extraordinaire
 
 export function createMedia(chapter) {
- 
   const spriteFrames = Array.from({ length: 110 }, (_, i) => {
     const index = String(i).padStart(3, "0");
     return `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/chap-02/spritesheet/spritesheet${index}.webp" alt="">`;
   }).join("");
-// firefox bug sprite return # 46 `<img class="ch02-sprite-frame" style="--i: ${i};" src="documentation/medias/chap-02/spritesheet/spritesheet${index}.webp" decoding="sync" alt="">`;
+
   return `
     <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
     <div class="ch02-scene" role="img" aria-label="Shin fait découvrir le monde à Kiyo">
@@ -58,22 +57,12 @@ export function createMedia(chapter) {
   `;
 }
 
-
-
 export function animate(section, chapter) {
 
   const q = gsap.utils.selector(section);
   const mm = gsap.matchMedia();
 
-
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    ScrollTrigger.create({
-      trigger: section,
-      start: "top bottom",
-      end: "bottom top",
-      toggleClass: { targets: "html", className: "ch02-title-active" },
-    });
-
     const titleMorph = { t: 0 };
     const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
@@ -95,28 +84,25 @@ export function animate(section, chapter) {
     // Les lignes de texte sont cachées au départ
     gsap.set(q(".ch02-ligne"), { opacity: 0 });
 
-
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch02-scene"),
-        start: "top top",         
-        end: "+=1200%",           
-        pin: true,                
-        scrub: 2,                  
-        toggleClass: {            
-          targets: "html",        
+        start: "top top",
+        end: "+=1200%",
+        pin: true,
+        scrub: 2,
+        toggleClass: {
+          targets: "html",
           className: "ch02-background-pinned",
         },
       },
     });
-
 
     tl.to(q(".ch02-intro-title"), { opacity: 1, duration: 7 })
       .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
       .to(titleMorph, { t: 1, duration: 4, ease: "power2.inOut", onUpdate: appliquerMorphTitre })
       .to(q(".ch02-intro-title"), { opacity: 1, duration: 8 })
       .to(q(".ch02-intro-title"), { opacity: 0, duration: 3 })
-
 
       // ----- SCÈNE 1 : Ume accueille Kiyo -----
       .to(q(".ch02-scene-1"), { opacity: 1, duration: 8 })

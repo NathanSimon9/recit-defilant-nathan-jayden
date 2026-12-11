@@ -45,12 +45,6 @@
     0 0 2.5rem rgba(255, 190, 140, 0.9),
     0 0 6rem rgba(230, 120, 80, 0.6);
   transform: translate(-50%, -50%);
-  visibility: hidden; /* caché tant que le chapitre 4 n'est pas épinglé */
-}
-
-html.ch04-background-pinned .ch04-intro-title,
-html.ch04-title-active .ch04-intro-title {
-  visibility: visible;
 }
 
 html.ch04-background-pinned {
@@ -90,7 +84,6 @@ html.ch04-background-pinned {
 .ch04-scene-5 { z-index: 5; }
 .ch04-scene-6 { z-index: 6; }
 
-
 /* ------------------------------------------------------------------
    Les rouleaux de papier de ce chapitre (style propre au chapitre 4)
    - fond de papier : toujours lisible
@@ -102,13 +95,6 @@ html.ch04-background-pinned {
   z-index: 10;
   margin: 0;
   padding: 0.8rem 2.4rem;
-  background-color: #f3ead6;
-  background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
-  background-size: cover;
-  border-left: 0.7rem solid #8e3326;   /* baguette, rouge érable foncé */
-  border-right: 0.7rem solid #8e3326;  /* baguette, rouge érable foncé */
-  border-radius: 0.3rem;
-  box-shadow: 0 0.4rem 1.5rem rgba(110, 40, 30, 0.3);
   color: #5a231b;                      /* texte brun-rouge foncé, lisible sur le papier */
   font-family: var(--police-recit);
   font-size: clamp(1rem, 1.5vw, 1.6rem);
@@ -118,18 +104,12 @@ html.ch04-background-pinned {
   pointer-events: none;
 }
 
-.ch04-rouleau {
-  background: none;
-  border-color: transparent;
-  box-shadow: none;
-}
-
 .ch04-rouleau::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-left: 0.7rem solid #8e3326;
-  border-right: 0.7rem solid #8e3326;
+  border-left: 0.7rem solid #8e3326;   /* baguette, rouge érable foncé */
+  border-right: 0.7rem solid #8e3326;  /* baguette, rouge érable foncé */
   border-radius: 0.3rem;
   background: #f3ead6 url(../../documentation/medias/commun/clean-gray-paper.webp) center / cover;
   box-shadow: 0 0.4rem 1.5rem rgba(110, 40, 30, 0.3);
@@ -141,8 +121,6 @@ html.ch04-background-pinned {
 .ch04-rouleau p {
   margin: 0;
 }
-
-
 
 /* ------------------------------------------------------------------
    Placement des rouleaux (les rouleaux a, b, c d'une même scène
@@ -193,7 +171,6 @@ html.ch04-background-pinned {
   transform: translateX(-50%);
 }
 
-
 /* ------------------------------------------------------------------
    Scènes 4 et 6 : texte simple, sans parchemin
    Encre rouge-brun foncée, en gras, avec un halo couleur papier.
@@ -202,7 +179,7 @@ html.ch04-background-pinned {
   position: absolute;
   z-index: 10;
   margin: 0;
-  color: #5a231b;
+  color: #1b2c5a;
   font-family: var(--police-recit);
   font-size: clamp(1.15rem, 1.9vw, 2rem);
   font-weight: 700;
