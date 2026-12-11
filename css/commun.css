@@ -62,9 +62,7 @@ html.ch01-background-pinned {
   
 }
 
-/* ------------------------------------------------------------------
-   Navigation des chapitres (Vue) : barre fixe en haut de la page
-   ------------------------------------------------------------------ */
+/*   Navigation des chapitres (Vue) : barre fixe en haut de la page */
 #navigation {
   position: fixed;
   top: 0;

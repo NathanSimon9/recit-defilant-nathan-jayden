@@ -1,4 +1,6 @@
-/* Cacher le titre et le paragraphe venant du JSON (comme au chapitre 1) */
+/* Chapitre 2 : Une enfant extraordinaire */
+
+/* Je cache le titre et le texte qui viennent du JSON, mon chapitre a son propre titre */
 .chapitre#une-enfant-extraordinaire {
   min-height: 100vh;
 }
@@ -8,7 +10,7 @@
   display: none;
 }
 
-/* La scène épinglée : prend tout l'écran */
+/* La scène prend tout l'écran et reste fixée pendant qu'on défile */
 .ch02-scene {
   position: relative;
   z-index: 1;
@@ -21,7 +23,7 @@
   background: transparent;
 }
 
-/* Le grand titre */
+/* Le grand titre, centré au milieu de l'écran */
 .ch02-intro-title {
   position: absolute;
   top: 50%;
@@ -43,69 +45,56 @@
   transform: translate(-50%, -50%);
 }
 
+/* Le fond de papier ne bouge pas pendant que le chapitre est fixé */
 html.ch02-background-pinned {
   background-attachment: fixed;
 }
 
-/* Les 3 scènes : plein écran, l'une sur l'autre, cachées au départ */
+/* Mes 3 images : plein écran, empilées, cachées au départ */
 .ch02-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* les scènes remplissent l'écran sans se déformer */
+  object-fit: cover; /* remplit l'écran sans déformer l'image */
   opacity: 0;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
-  pointer-events: none; /* la souris passe à travers : le navigateur ne voit plus d'image à survoler */
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); /* les bords se fondent dans le papier */
+  pointer-events: none; /* la souris passe à travers */
 }
 
+/* La nouvelle image passe toujours par-dessus l'ancienne */
 .ch02-scene-1 { z-index: 1; }
 .ch02-scene-2 { z-index: 2; }
 .ch02-scene-3 { z-index: 3; }
 
-/* ------------------------------------------------------------------
-   Animation image par image avec les 110 images
-   - les 110 images sont EMPILÉES au même endroit
-   - chaque image est cachée, sauf pendant SON moment : 0,05 s
-   - l'image n° i attend i × 0,05 s avant son tour (animation-delay)
-   - 110 images × 0,05 s = 5,5 s pour un tour complet, puis ça recommence
-   ⚠️ Pour changer la vitesse, change les DEUX valeurs ensemble :
-      0.05s (durée d'une image) et 5.5s (= 110 × durée d'une image)
-   ------------------------------------------------------------------ */
+/* L'animation du cerisier : 110 images empilées,
+   chacune s'affiche à son tour pendant 0,05 s (110 × 0,05 = 5,5 s) */
 .ch02-sprite-frame {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;                    /* remplit la scène sans se déformer */
-  visibility: hidden;                   /* cachée en dehors de son moment */
+  object-fit: cover;
+  visibility: hidden;                   /* cachée sauf pendant son tour */
   animation: ch02-sprite-frame 5.5s infinite;
-  animation-delay: calc(var(--i) * 0.05s);  /* l'image n° i passe après i × 0,05 s */
+  animation-delay: calc(var(--i) * 0.05s);  /* l'image n° i attend son tour */
 }
 
-/* Visible au tout début de son tour (1 % de 5,5 s ≈ 0,055 s), puis cachée.
-   Un tout petit peu plus que 0,05 s pour que l'image suivante arrive
-   AVANT que celle-ci disparaisse : jamais de trou entre deux images. */
+/* Visible au tout début de la boucle, puis cachée */
 @keyframes ch02-sprite-frame {
   0%   { visibility: visible; }
   1%   { visibility: hidden; }
   100% { visibility: hidden; }
 }
 
-/* ------------------------------------------------------------------
-   Les rouleaux de papier (emaki) qui portent le texte de ce chapitre
-   - fond de papier (la même texture que la page) : toujours lisible
-   - baguettes et texte aux couleurs du titre du chapitre (bleu-cyan),
-     en plus foncé pour que le texte reste lisible sur le papier
-   - le JS déroule le papier sans mettre le texte à l'échelle
-   ------------------------------------------------------------------ */
+/* Le rouleau : une boîte invisible qui porte le texte */
 .ch02-rouleau {
   position: absolute;
   z-index: 10;
   margin: 0;
   padding: 1.2rem 2.8rem;
-  color: #1d5a66;                      /* texte bleu-cyan foncé (le cyan du titre serait illisible sur le papier) */
+  color: #1d5a66;                      /* bleu foncé, plus lisible que le cyan du titre */
   font-family: var(--police-recit);
   font-size: clamp(1.1rem, 1.8vw, 1.9rem);
   font-weight: 500;
@@ -114,6 +103,8 @@ html.ch02-background-pinned {
   pointer-events: none;
 }
 
+/* Le papier du rouleau, derrière le texte.
+   Seul le papier s'étire avec --roll-progress, le texte ne se déforme pas. */
 .ch02-rouleau::before {
   position: absolute;
   inset: 0;
@@ -132,14 +123,12 @@ html.ch02-background-pinned {
   margin: 0;
 }
 
-/* Un peu d'espace entre deux phrases d'un même rouleau */
+/* Un peu d'espace entre deux phrases */
 .ch02-rouleau .ch02-ligne + .ch02-ligne {
   margin-top: 0.4rem;
 }
 
-/* Scène 1 : deux rouleaux au même endroit, l'un après l'autre.
-   En haut, centrés sur l'écran, juste sous la barre de navigation
-   et au-dessus des têtes d'Ume et du père. */
+/* Scène 1 : en haut au centre, au-dessus des têtes d'Ume et du père */
 .ch02-texte-1 {
   top: 7%;
   left: 50%;
@@ -150,7 +139,7 @@ html.ch02-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Scène 2 : texte simple, au milieu de l'image, entre Kiyo (à gauche) et Shin (à droite) */
+/* Scène 2 : au milieu, entre Kiyo et Shin */
 .ch02-texte-2,
 .ch02-texte-3 {
   top: 50%;
@@ -159,10 +148,7 @@ html.ch02-background-pinned {
   transform: translate(-50%, -50%);
 }
 
-/* ------------------------------------------------------------------
-   Scènes 2 et 3 : texte simple, sans parchemin
-   Encre bleu-cyan foncé comme les rouleaux, halo couleur papier.
-   ------------------------------------------------------------------ */
+/* Les textes simples, sans papier : en gras avec un halo clair pour rester lisibles */
 .ch02-texte {
   position: absolute;
   z-index: 10;
@@ -170,7 +156,7 @@ html.ch02-background-pinned {
   color: #1d5a66;
   font-family: var(--police-recit);
   font-size: clamp(1.15rem, 1.9vw, 2rem);
-  font-weight: 700;   /* plus gras : se lit mieux sur le ciel et les branches */
+  font-weight: 700;
   line-height: 1.55;
   letter-spacing: 0.01em;
   text-align: center;
@@ -181,7 +167,7 @@ html.ch02-background-pinned {
   opacity: 0;
 }
 
-/* Scène 3 : à gauche, centré en hauteur, dans le ciel rose sous la lune */
+/* Scène 3 : à gauche, dans le ciel rose sous la lune */
 .ch02-texte-4,
 .ch02-texte-final {
   top: 42%;
@@ -190,7 +176,7 @@ html.ch02-background-pinned {
   transform: translate(-50%, -50%);
 }
 
-/* Morph CSS stable sans filtre SVG instable. */
+/* Le titre japonais et le titre français sont l'un sur l'autre*/
 .ch02-title-morph {
   display: grid;
   place-items: center;
@@ -202,10 +188,3 @@ html.ch02-background-pinned {
   width: 100%;
 }
 
-.ch02-titre-jp {
-  opacity: 1;
-}
-
-.ch02-titre-fr {
-  opacity: 0;
-}

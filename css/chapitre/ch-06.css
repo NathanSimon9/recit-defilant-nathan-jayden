@@ -1,8 +1,6 @@
-/* =====================================================================
-   Chapitre 6 : la nuit du départ (Jayden)
-   ===================================================================== */
+/* Chapitre 6 : La nuit du départ */
 
-/* Cacher le titre et le paragraphe venant du JSON (comme aux chapitres 1 à 4) */
+/* Je cache le titre et le texte qui viennent du JSON, mon chapitre a son propre titre */
 .chapitre#la-nuit-du-depart {
   min-height: 100vh;
 }
@@ -12,7 +10,7 @@
   display: none;
 }
 
-/* La scène épinglée : prend tout l'écran */
+/* La scène prend tout l'écran et reste fixée pendant qu'on défile */
 .ch06-scene {
   position: relative;
   z-index: 1;
@@ -25,7 +23,7 @@
   background: transparent;
 }
 
-/* Le grand titre (violet, avec un halo or pâle comme la lumière de la lune) */
+/* Le grand titre en violet, avec un halo doré comme la lumière de la lune */
 .ch06-intro-title {
   position: absolute;
   top: 50%;
@@ -45,19 +43,21 @@
     0 0 2.5rem rgba(255, 236, 180, 0.95),
     0 0 6rem rgba(220, 190, 240, 0.8);
   transform: translate(-50%, -50%);
-  visibility: hidden; /* caché tant que le chapitre 6 n'est pas épinglé */
+  visibility: hidden; /* caché tant que le chapitre n'est pas à l'écran */
 }
 
+/* Le titre devient visible quand le chapitre arrive à l'écran */
 html.ch06-background-pinned .ch06-intro-title,
 html.ch06-title-active .ch06-intro-title {
   visibility: visible;
 }
 
+/* Le fond de papier ne bouge pas pendant que le chapitre est fixé */
 html.ch06-background-pinned {
   background-attachment: fixed;
 }
 
-/* Le morph du titre : japonais et français au même endroit */
+/* Le titre japonais et le titre français sont l'un sur l'autre, dans la même case */
 .ch06-title-morph {
   display: grid;
   place-items: center;
@@ -68,19 +68,20 @@ html.ch06-background-pinned {
   grid-area: 1 / 1;
 }
 
-/* Les 5 images : plein écran, l'une sur l'autre, cachées au départ */
+/* Mes 5 images : plein écran, empilées, cachées au départ */
 .ch06-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* remplit l'écran sans déformer l'image */
   opacity: 0;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
-  pointer-events: none; /* la souris passe à travers les images */
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); /* les bords se fondent dans le papier */
+  pointer-events: none; /* la souris passe à travers */
 }
 
+/* La nouvelle image passe toujours par-dessus l'ancienne */
 .ch06-scene-1 { z-index: 1; }
 .ch06-scene-2 { z-index: 2; }
 .ch06-scene-3 { z-index: 3; }
@@ -88,12 +89,7 @@ html.ch06-background-pinned {
 .ch06-scene-5 { z-index: 5; }
 
 
-/* ------------------------------------------------------------------
-   Les rouleaux de papier de ce chapitre (style propre au chapitre 6)
-   - fond de papier : toujours lisible, même sur le ciel de nuit
-   - deux baguettes violettes à gauche et à droite
-   - le JS déroule le papier sans mettre le texte à l'échelle
-   ------------------------------------------------------------------ */
+/* Le rouleau : la boîte qui porte le texte */
 .ch06-rouleau {
   position: absolute;
   z-index: 10;
@@ -102,11 +98,11 @@ html.ch06-background-pinned {
   background-color: #f3ead6;
   background-image: url(../../documentation/medias/commun/clean-gray-paper.webp);
   background-size: cover;
-  border-left: 0.7rem solid #5e4a86;   /* baguette, violet */
-  border-right: 0.7rem solid #5e4a86;  /* baguette, violet */
+  border-left: 0.7rem solid #5e4a86;
+  border-right: 0.7rem solid #5e4a86;
   border-radius: 0.3rem;
   box-shadow: 0 0.4rem 1.5rem rgba(50, 35, 75, 0.4);
-  color: #3c2f57;                      /* texte violet foncé, lisible sur le papier */
+  color: #3c2f57;                      /* violet foncé, lisible sur le papier */
   font-family: var(--police-recit);
   font-size: clamp(1rem, 1.5vw, 1.6rem);
   font-weight: 500;
@@ -115,12 +111,15 @@ html.ch06-background-pinned {
   pointer-events: none;
 }
 
+/* J'enlève le fond de la boîte : le papier est dessiné par le ::before juste en dessous */
 .ch06-rouleau {
   background: none;
   border-color: transparent;
   box-shadow: none;
 }
 
+/* Le papier du rouleau, derrière le texte, avec des baguettes violettes.
+   Seul le papier s'étire avec --roll-progress, le texte ne se déforme pas. */
 .ch06-rouleau::before {
   position: absolute;
   inset: 0;
@@ -139,18 +138,15 @@ html.ch06-background-pinned {
   margin: 0;
 }
 
-/* Un peu d'espace entre deux phrases d'un même rouleau */
+/* Un peu d'espace entre deux phrases */
 .ch06-rouleau .ch06-ligne + .ch06-ligne {
   margin-top: 0.4rem;
 }
 
 
-/* ------------------------------------------------------------------
-   Placement des rouleaux (les rouleaux a, b d'une même scène
-   sont au même endroit et apparaissent l'un après l'autre)
-   ------------------------------------------------------------------ */
+/* Où sont placés les rouleaux. Les rouleaux a et b d'une scène sont au même endroit. */
 
-/* Scène 1 : en bas à droite, sur le plancher du couloir (Ume et Kiyo sont à gauche) */
+/* Scène 1 : en bas à droite, sur le plancher (Ume et Kiyo sont à gauche) */
 .ch06-texte-1 {
   bottom: 4%;
   left: 74%;
@@ -158,7 +154,7 @@ html.ch06-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Scène 2 : en haut à gauche, sur le feuillage de l'arbre (la lune est à droite) */
+/* Scène 2 : en haut à gauche, sur l'arbre (la lune est à droite) */
 .ch06-texte-2 {
   top: 5%;
   left: 30%;
@@ -166,7 +162,7 @@ html.ch06-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Scène 3 : en haut à gauche, sur le toit de la maison, à gauche de la tête de Shin */
+/* Scène 3 : en haut à gauche, sur le toit, à côté de Shin */
 .ch06-texte-3 {
   top: 4%;
   left: 15%;
@@ -175,7 +171,7 @@ html.ch06-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Scène 4 : en haut, dans le ciel violet entre le toit et la lune */
+/* Scène 4 : en haut, entre le toit et la lune */
 .ch06-texte-4 {
   top: 4%;
   left: 49%;
@@ -183,7 +179,7 @@ html.ch06-background-pinned {
   transform: translateX(-50%);
 }
 
-/* Scène 5 : en haut à gauche, dans le grand ciel violet */
+/* Scène 5 : en haut à gauche, dans le ciel violet */
 .ch06-texte-5 {
   top: 8%;
   left: 28%;

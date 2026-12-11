@@ -1,37 +1,35 @@
-// Chapitre 4 : un amour impossible (Jayden)
+// Chapitre 4 : Un amour impossible
 
 export function createMedia(chapter) {
   return `
-    <!-- La scène : la « boîte » qui reste épinglée à l'écran pendant le défilement -->
+    <!-- La scène qui reste fixée à l'écran pendant qu'on défile -->
     <div class="ch04-scene" role="img" aria-label="Kiyo refuse le Mikado, puis rentre avec Shin">
       <h3 class="ch04-intro-title ch04-title-morph">
         <span class="ch04-titre-jp" lang="ja">叶わぬ恋</span>
         <span class="ch04-titre-fr">Un amour impossible</span>
       </h3>
 
-      <!-- Les 8 images, l'une sur l'autre. Elles apparaissent dans l'ordre en défilant. -->
-      <!-- Scène 1 : le Mikado de Kyoto vient au village -->
+      <!-- Mes 8 images, empilées. Elles apparaissent l'une après l'autre. -->
+      <!-- Scène 1 : le Mikado arrive au village -->
       <img class="ch04-image ch04-scene-1" src="documentation/medias/chap-04/chap4_scene1.webp" alt="">
       <!-- Scène 2 : l'empereur tient Kiyo de force -->
       <img class="ch04-image ch04-scene-2" src="documentation/medias/chap-04/chap4_scene2.webp" alt="">
-      <!-- Scène 2 bis : l'empereur repart à toute vitesse dans son carrosse -->
+      <!-- Scène 2 bis : l'empereur repart en carrosse -->
       <img class="ch04-image ch04-scene-depart" src="documentation/medias/chap-04/chap4_scene2_depart.webp" alt="">
-      <!-- Scène 3 : Kiyo explique à Shin ce qui s'est passé (même décor que la scène suivante) -->
+      <!-- Scène 3 : Kiyo explique tout à Shin -->
       <img class="ch04-image ch04-scene-explication" src="documentation/medias/chap-04/chap4_scene3_explication.webp" alt="">
       <!-- Scène 3 bis : Kiyo garde la feuille rouge -->
       <img class="ch04-image ch04-scene-3" src="documentation/medias/chap-04/chap4_scene3.webp" alt="">
-      <!-- Scène 4 : les ombres sur le chemin -->
+      <!-- Scène 4 : leurs ombres sur le chemin -->
       <img class="ch04-image ch04-scene-4" src="documentation/medias/chap-04/chap4_scene4.webp" alt="">
       <!-- Scène 5 : Ume passe devant la chambre de Kiyo -->
       <img class="ch04-image ch04-scene-5" src="documentation/medias/chap-04/chap4_scene5.webp" alt="">
-      <!-- Scène 6 : gros plan sur la feuille d'érable (fin du chapitre) -->
+      <!-- Scène 6 : gros plan sur la feuille d'érable -->
       <img class="ch04-image ch04-scene-6" src="documentation/medias/chap-04/chap4_scene6.webp" alt="">
 
-      <!-- Les textes sont sur des rouleaux de papier (classe « ch04-rouleau », style dans ch-04.css) ;
-           chaque phrase (.ch04-ligne) apparaît l'une après l'autre.
-           Quand un texte est long, il est coupé en plusieurs rouleaux (a, b, c) au même endroit. -->
+      <!-- Les rouleaux : quand le texte est long, je le coupe en a, b, c au même endroit -->
 
-      <!-- Scène 1 : en haut, à gauche du chapeau de l'empereur, sur le feuillage de l'érable -->
+      <!-- Scène 1 : en haut, sur le feuillage de l'érable -->
       <div class="ch04-rouleau ch04-texte-1 ch04-texte-1a">
         <p class="ch04-ligne">La rumeur de la beauté de Kiyo traversa les montagnes jusqu’à Kyoto, la capitale impériale.</p>
         <p class="ch04-ligne">Le Mikado lui-même, l’empereur que l’on disait descendant de la déesse du Soleil, vint au village.</p>
@@ -41,7 +39,7 @@ export function createMedia(chapter) {
         <p class="ch04-ligne">Kiyo s’inclina doucement et refusa.</p>
       </div>
 
-      <!-- Scène 2 : en haut, entre la tête de Kiyo et celle de l'empereur -->
+      <!-- Scène 2 : en haut, entre Kiyo et l'empereur -->
       <div class="ch04-rouleau ch04-texte-2 ch04-texte-2a">
         <p class="ch04-ligne">Alors l’empereur voulut l’emmener de force et lui saisit le poignet.</p>
         <p class="ch04-ligne">Le visage de Kiyo changea : la douceur quitta ses traits, et une colère froide passa dans son regard.</p>
@@ -51,13 +49,13 @@ export function createMedia(chapter) {
         <p class="ch04-ligne">Le Mikado devint pâle. Il lâcha sa main et comprit qu’elle n’appartenait pas à ce monde.</p>
       </div>
 
-      <!-- Scène 2 bis (le carrosse s'enfuit) : en haut, au centre, dans le grand ciel vide -->
+      <!-- Scène 2 bis : en haut, dans le ciel au-dessus du carrosse -->
       <div class="ch04-rouleau ch04-texte-depart">
         <p class="ch04-ligne">Il s’enfuit sans un mot, en laissant ses présents derrière lui.</p>
         <p class="ch04-ligne">Sous l’érable rouge, Shin avait tout vu. Pour la première fois, il se demanda qui était vraiment Kiyo.</p>
       </div>
 
-      <!-- Scène 3 (Kiyo explique) : à gauche, dans le ciel libre à côté de Shin -->
+      <!-- Scène 3 : à gauche, à côté de Shin -->
       <div class="ch04-rouleau ch04-texte-3 ch04-texte-3a">
         <p class="ch04-ligne">Le soir venu, Shin taillait un bout de bois sous le grand érable, sur la colline. Il ne cessait de repenser à ce qu’il avait vu.</p>
         <p class="ch04-ligne">Kiyo vint s’asseoir près de lui. Elle devina ses questions avant même qu’il ne les pose.</p>
@@ -67,18 +65,18 @@ export function createMedia(chapter) {
         <p class="ch04-ligne">Elle ne pouvait pas le suivre, dit-elle. Sa place n’était pas là-bas. Sur le reste, elle garda le silence.</p>
       </div>
 
-      <!-- Scène 3 bis (la feuille rouge) : même endroit -->
+      <!-- Scène 3 bis : au même endroit -->
       <div class="ch04-rouleau ch04-texte-3 ch04-texte-3c">
         <p class="ch04-ligne">Puis, sans un mot, elle retira une feuille rouge prise dans les cheveux de Shin. Il rougit et ne trouva rien à répondre.</p>
         <p class="ch04-ligne">Elle ne la laissa pas tomber : elle la garda contre elle, comme on garde quelque chose de précieux.</p>
       </div>
 
-      <!-- Scène 4 : texte simple, sans parchemin, dans le grand ciel du couchant -->
+      <!-- Scène 4 : texte simple dans le ciel du coucher de soleil -->
       <p class="ch04-texte ch04-texte-4">
         Ils rentrèrent par le chemin le plus long, sans un mot, un pas d’écart entre eux. Mais sur le sol, leurs ombres allongées par le couchant se touchaient.
       </p>
 
-      <!-- Scène 5 : en haut à gauche, sur les poutres du plafond (au-dessus du kimono et de la fenêtre) -->
+      <!-- Scène 5 : en haut, sur les poutres du plafond -->
       <div class="ch04-rouleau ch04-texte-5 ch04-texte-5a">
         <p class="ch04-ligne">Le lendemain matin, en passant devant la chambre de Kiyo, Ume aperçut les soies de l’empereur rangées dans un coin, intactes.</p>
       </div>
@@ -89,7 +87,7 @@ export function createMedia(chapter) {
         <p class="ch04-ligne">Ume ne s’arrêta pas et ne dit rien. Elle continua son chemin avec un petit sourire : elle avait compris.</p>
       </div>
 
-      <!-- Scène 6 : texte simple, sans parchemin, sur le mur vide à droite de la feuille -->
+      <!-- Scène 6 : texte simple sur le mur, à droite de la feuille -->
       <p class="ch04-texte ch04-texte-6">
         Parmi tous les trésors de Kiyo, c’était désormais le plus précieux.
       </p>
@@ -99,14 +97,14 @@ export function createMedia(chapter) {
 
 
 export function animate(section, chapter) {
-  // q(".classe") cherche seulement DANS ce chapitre
+  // q() cherche seulement dans mon chapitre
   const q = gsap.utils.selector(section);
   const mm = gsap.matchMedia();
 
+  // Les animations se lancent seulement si la personne n'a pas demandé moins d'animations
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
-    // --- Morph du titre : le japonais devient le français ---
-    // t = 0 : japonais / t = 1 : français
+    // Ajoute une classe sur <html> tant que le chapitre est à l'écran
     ScrollTrigger.create({
       trigger: section,
       start: "top bottom",
@@ -114,6 +112,7 @@ export function animate(section, chapter) {
       toggleClass: { targets: "html", className: "ch04-title-active" },
     });
 
+    // Le titre passe du japonais au français : t va de 0 à 1
     const titleMorph = { t: 0 };
     const flouTitre = (value) => (value <= 0 ? 20 : Math.min(8 / value - 8, 20));
 
@@ -128,20 +127,20 @@ export function animate(section, chapter) {
       });
     }
 
-    // État de départ : japonais net, français caché et flou
+    // Au départ : japonais visible, français caché
     gsap.set(q(".ch04-titre-jp"), { opacity: 1, filter: "blur(0px)" });
     gsap.set(q(".ch04-titre-fr"), { opacity: 0, filter: "blur(20px)" });
-    // Les rouleaux sont enroulés au départ (largeur 0, ils se dérouleront depuis la gauche)
+    // Les rouleaux sont fermés et s'ouvriront depuis la gauche
     gsap.set(q(".ch04-rouleau"), { "--roll-progress": 0, "--roll-origin": "left center" });
-    // Les lignes de texte sont cachées au départ
+    // Les phrases sont cachées
     gsap.set(q(".ch04-ligne"), { opacity: 0 });
 
-    // --- La timeline liée au défilement ---
+    // La timeline avance quand on défile
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: q(".ch04-scene"),
         start: "top top",
-        end: "+=3000%",            // 8 images et plus de texte
+        end: "+=3000%",            // plus long, parce qu'il y a 8 images
         pin: true,
         scrub: 2,
         toggleClass: {
@@ -151,120 +150,117 @@ export function animate(section, chapter) {
       },
     });
 
-    // ----- TITRE : visible dès l'arrivée, passe au français, puis disparaît -----
+    // Le titre
     tl.to(q(".ch04-intro-title"), { opacity: 1, duration: 7 })                 // pause en japonais
       .set(titleMorph, { t: 0, onUpdate: appliquerMorphTitre })
       .to(titleMorph, { t: 1, duration: 4, ease: "power2.inOut", onUpdate: appliquerMorphTitre })
       .to(q(".ch04-intro-title"), { opacity: 1, duration: 8 })                 // pause en français
       .to(q(".ch04-intro-title"), { opacity: 0, duration: 3 })
 
-      // ----- SCÈNE 1 : le Mikado de Kyoto -----
+      // Scène 1 : le Mikado arrive
       .to(q(".ch04-scene-1"), { opacity: 1, duration: 8 })
-      .to(q(".ch04-texte-1a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      // Premier rouleau : il s'ouvre, on lit, il se ferme
+      .to(q(".ch04-texte-1a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-1a .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-1a"), { "--roll-progress": 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-1a"), { "--roll-progress": 1, duration: 6 })   // pause pour lire
       .to(q(".ch04-texte-1a .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-1a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
-      // Deuxième rouleau, au même endroit : il se déplie quand on continue de défiler
-      .to(q(".ch04-texte-1b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-1a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
+      // Deuxième rouleau, au même endroit
+      .to(q(".ch04-texte-1b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-1b .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-1b"), { "--roll-progress": 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-1b"), { "--roll-progress": 1, duration: 5 })   // pause pour lire
       .to(q(".ch04-texte-1b .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-1b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-1b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
-      // ----- SCÈNE 2 : l'empereur tient Kiyo de force -----
-      // La scène 1 disparaît pendant que la scène 2 apparaît (même étiquette = en même temps)
+      // Scène 2 : l'empereur tient Kiyo. Les deux images changent en même temps.
       .add("scene-2")
       .to(q(".ch04-scene-1"), { autoAlpha: 0, duration: 2 }, "scene-2")
       .to(q(".ch04-scene-2"), { opacity: 1, duration: 2 }, "scene-2")
-      .to(q(".ch04-texte-2a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-2a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-2a .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-2a"), { "--roll-progress": 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-2a"), { "--roll-progress": 1, duration: 6 })   // pause pour lire
       .to(q(".ch04-texte-2a .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-2a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
-      .to(q(".ch04-texte-2b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-2a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch04-texte-2b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-2b .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-2b"), { "--roll-progress": 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-2b"), { "--roll-progress": 1, duration: 6 })   // pause pour lire
       .to(q(".ch04-texte-2b .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-2b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-2b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
-      // ----- SCÈNE 2 bis : l'empereur repart à toute vitesse -----
+      // Scène 2 bis : l'empereur s'enfuit
       .add("scene-depart")
       .to(q(".ch04-scene-2"), { autoAlpha: 0, duration: 2 }, "scene-depart")
       .to(q(".ch04-scene-depart"), { opacity: 1, duration: 2 }, "scene-depart")
-      .to(q(".ch04-texte-depart"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-depart"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-depart .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-depart"), { "--roll-progress": 1, duration: 6 })   // pause : le temps de lire
+      .to(q(".ch04-texte-depart"), { "--roll-progress": 1, duration: 6 })   // pause pour lire
       .to(q(".ch04-texte-depart .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-depart"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-depart"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
-      // ----- SCÈNE 3 : Kiyo explique à Shin ce qui s'est passé -----
+      // Scène 3 : Kiyo explique tout à Shin
       .add("scene-explication")
       .to(q(".ch04-scene-depart"), { autoAlpha: 0, duration: 2 }, "scene-explication")
       .to(q(".ch04-scene-explication"), { opacity: 1, duration: 2 }, "scene-explication")
-      .to(q(".ch04-texte-3a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-3a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-3a .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-3a"), { "--roll-progress": 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3a"), { "--roll-progress": 1, duration: 7 })   // pause pour lire
       .to(q(".ch04-texte-3a .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-3a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
-      // Deuxième rouleau, au même endroit : ce qu'elle lui raconte
-      .to(q(".ch04-texte-3b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-3a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch04-texte-3b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-3b .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-3b"), { "--roll-progress": 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3b"), { "--roll-progress": 1, duration: 7 })   // pause pour lire
       .to(q(".ch04-texte-3b .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-3b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-3b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
-      // ----- SCÈNE 3 bis : la feuille rouge -----
-      // Même décor : seule l'expression change, l'image passe en fondu
+      // Scène 3 bis : même décor, seule l'expression de Kiyo change
       .add("scene-3")
       .to(q(".ch04-scene-explication"), { autoAlpha: 0, duration: 2 }, "scene-3")
       .to(q(".ch04-scene-3"), { opacity: 1, duration: 2 }, "scene-3")
-      .to(q(".ch04-texte-3c"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-3c"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-3c .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-3c"), { "--roll-progress": 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-3c"), { "--roll-progress": 1, duration: 7 })   // pause pour lire
       .to(q(".ch04-texte-3c .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-3c"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-3c"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
-      // ----- SCÈNE 4 : les ombres (texte simple : fondu, pause, fondu) -----
+      // Scène 4 : les ombres. Texte simple : apparaît, pause, disparaît.
       .add("scene-4")
       .to(q(".ch04-scene-3"), { autoAlpha: 0, duration: 2 }, "scene-4")
       .to(q(".ch04-scene-4"), { opacity: 1, duration: 2 }, "scene-4")
       .to(q(".ch04-texte-4"), { opacity: 1, duration: 2 })
-      .to(q(".ch04-texte-4"), { opacity: 1, duration: 7 })   // pause : le temps de lire
+      .to(q(".ch04-texte-4"), { opacity: 1, duration: 7 })   // pause pour lire
       .to(q(".ch04-texte-4"), { opacity: 0, duration: 2 })
 
-      // ----- SCÈNE 5 : Ume passe devant la chambre de Kiyo -----
+      // Scène 5 : Ume passe devant la chambre (3 rouleaux)
       .add("scene-5")
       .to(q(".ch04-scene-4"), { autoAlpha: 0, duration: 2 }, "scene-5")
       .to(q(".ch04-scene-5"), { opacity: 1, duration: 2 }, "scene-5")
-      .to(q(".ch04-texte-5a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-5a"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-5a .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-5a"), { "--roll-progress": 1, duration: 4 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5a"), { "--roll-progress": 1, duration: 4 })   // pause pour lire
       .to(q(".ch04-texte-5a .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-5a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
-      .to(q(".ch04-texte-5b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-5a"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch04-texte-5b"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-5b .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-5b"), { "--roll-progress": 1, duration: 8 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5b"), { "--roll-progress": 1, duration: 8 })   // pause plus longue, le texte est long
       .to(q(".ch04-texte-5b .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-5b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
-      .to(q(".ch04-texte-5c"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })   // le rouleau se déroule
+      .to(q(".ch04-texte-5b"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
+      .to(q(".ch04-texte-5c"), { "--roll-progress": 1, duration: 2, ease: "power2.inOut" })
       .to(q(".ch04-texte-5c .ch04-ligne"), { opacity: 1, duration: 1, stagger: 0.8 })
-      .to(q(".ch04-texte-5c"), { "--roll-progress": 1, duration: 5 })   // pause : le temps de lire
+      .to(q(".ch04-texte-5c"), { "--roll-progress": 1, duration: 5 })   // pause pour lire
       .to(q(".ch04-texte-5c .ch04-ligne"), { opacity: 0, duration: 1 })
-      .to(q(".ch04-texte-5c"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })   // il s'enroule
+      .to(q(".ch04-texte-5c"), { "--roll-progress": 0, "--roll-origin": "right center", duration: 1.5, ease: "power2.inOut" })
 
-      // ----- SCÈNE 6 : gros plan sur la feuille d'érable -----
-      // La chambre disparaît pendant que le gros plan apparaît, un peu agrandi
+      // Scène 6 : le gros plan arrive un peu zoomé puis revient à sa taille
       .add("scene-6")
       .to(q(".ch04-scene-5"), { autoAlpha: 0, duration: 3 }, "scene-6")
       .fromTo(q(".ch04-scene-6"), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 3 }, "scene-6")
-      // Zoom très lent vers la feuille pendant que le dernier texte apparaît
+      // Zoom très lent sur la feuille, le dernier texte passe pendant le zoom
       .add("zoom-feuille")
       .to(q(".ch04-scene-6"), { scale: 1.06, duration: 12, ease: "none" }, "zoom-feuille")
       .to(q(".ch04-texte-6"), { opacity: 1, duration: 2 }, "zoom-feuille+=1")
       .to(q(".ch04-texte-6"), { opacity: 0, duration: 2 }, "zoom-feuille+=10")
 
-      // ----- FIN : la feuille reste un peu avant le chapitre suivant -----
+      // La feuille reste un peu avant le chapitre suivant
       .to(q(".ch04-scene-6"), { opacity: 1, duration: 2 });
   });
 }

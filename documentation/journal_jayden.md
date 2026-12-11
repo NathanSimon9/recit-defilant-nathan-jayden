@@ -28,3 +28,20 @@ apprendre à animer les médias
 
 ### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
 à aligner les projet avec le scroll
+
+# Bloc 3
+
+### 1:  Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+rouleau
+
+### 2:  Quelle a été ma principale difficulté et comment je l'ai surmontée?
+appliquer le rouleau
+
+### 3:  Qu'est-ce que j'ai appris que je ne savais pas avant?
+rien pour cette parti
+
+### 4:  Quelle est ma prochaine étape concrète?
+faire les autres chapitres et integrer un api
+
+### 5:  Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+firefly pour tout les medias
