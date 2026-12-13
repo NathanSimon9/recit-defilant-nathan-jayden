@@ -148,40 +148,41 @@ html.ch06-background-pinned {
 
 /* Scène 1 : en bas à droite, sur le plancher (Ume et Kiyo sont à gauche) */
 .ch06-texte-1 {
-  bottom: 4%;
-  left: 74%;
-  width: min(40%, 38rem);
+ top: 10%;
+  left: 17%;
+  width: min(24%, 24rem);
+    padding: 0.8rem 1.4rem;
   transform: translateX(-50%);
 }
 
 /* Scène 2 : en haut à gauche, sur l'arbre (la lune est à droite) */
 .ch06-texte-2 {
-  top: 5%;
-  left: 30%;
-  width: min(38%, 36rem);
-  transform: translateX(-50%);
-}
-
-/* Scène 3 : en haut à gauche, sur le toit, à côté de Shin */
-.ch06-texte-3 {
-  top: 4%;
-  left: 15%;
-  width: min(22%, 22rem);
+  top: 10%;
+  left: 18%;
+  width: min(26%, 26rem);
   padding: 0.8rem 1.4rem;
   transform: translateX(-50%);
 }
 
+/* Scène 3 : en haut à gauche, sur le toit, à côté de Shin (sans toucher son visage) */
+.ch06-texte-3 {
+  top: 10%;
+  left: 18%;
+  width: min(26%, 26rem);
+  padding: 0.8rem 1.4rem;
+  transform: translateX(-50%);
+}
 /* Scène 4 : en haut, entre le toit et la lune */
 .ch06-texte-4 {
-  top: 4%;
-  left: 49%;
-  width: min(30%, 30rem);
+  top: 9%;
+  left: 34%;
+  width: min(54%, 52rem);
   transform: translateX(-50%);
 }
 
 /* Scène 5 : en haut à gauche, dans le ciel violet */
 .ch06-texte-5 {
-  top: 8%;
+ top: 10%;
   left: 28%;
   width: min(36%, 34rem);
   transform: translateX(-50%);
