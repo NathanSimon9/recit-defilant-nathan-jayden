@@ -78,3 +78,13 @@ firefly pour tout les medias
 - Dépôt testé (Dépot GitHub du récit de l'autre équipe) : https://github.com/NicolasCruzzz/recit_defilant_nicolas_cristian
 - Récit testé (Site web live du récit de l'autre équipe) : https://nicolascruzzz.github.io/recit_defilant_nicolas_cristian/
 - Mon rapport de tests croisés : (le lien de l'issue « Rapport de tests : Prénom ») https://github.com/NicolasCruzzz/recit_defilant_nicolas_cristian/issues/12
+
+## Bilan final
+- ### Mon plus grand défi dans ce projet, et comment je l'ai surmonté.
+L'animation du bambou gsap je lai surmonter en regardant les note de cours et essayant plein de differente maniere d'y parvenir
+- ### Ma plus grande fierté personnelle (un chapitre, une animation, un bout de code), et pourquoi.
+Mon animation de bambou gsap car j'ai pris enormement de temps a essayer de le faire fonctionner bien et au final le resultats est mieu que je limaginais. 
+- ### Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement.
+la communication etait tres bien on etais tres souvant disponnible pour saider et avancer.
+- ### Ce que j'ai appris dans ce projet et que je vais réutiliser.
+GSAP
