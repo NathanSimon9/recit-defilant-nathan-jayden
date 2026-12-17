@@ -10,3 +10,16 @@
 | Média | Chapitre | Source | Auteur | Licence | Modifié? |
 Tous les médias du récit ont été générés par Firefly 
 https://nathansimon9.github.io/recit-defilant-nathan-jayden/
+
+## Où trouver quoi
+
+| Élément | Chapitre | Fichier et ligne | Qui |
+|---|---|---|---|
+| La dataviz et l'appel à l'API | 5| | nathan |
+| L'extension GSAP |1 | | nathan |
+| Le moment surprenant | 5 | | nathan |
+| Le navigateur de chapitres (Vue) | | | jayden |
+| La barre de progression (Vue) | | | nathan |
+| Le panneau de l'équipe (Vue, équipe de 3) | | | |
+| Le média animable de chacun | | | nathan jayden|
+| Le mouvement réduit | | | nathan|
